@@ -50,6 +50,7 @@ const SKIP_DIRS = new Set([
   'digitalliteracy',   // legacy Tennant Creek path; duplicates /digital-literacy/
   'node_modules',
   'assets',
+  'cyber-city',        // noindex Cyber City Darwin project; keeps relative icon links intact
 ]);
 
 const SKIP_PATTERNS = [

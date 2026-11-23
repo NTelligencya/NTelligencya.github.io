@@ -76,6 +76,7 @@ const SKIP_DIRS = new Set([
   'simulations_downloads',
   'downloads_RGRC',
   'image_gen_assets',
+  'cyber-city',        // noindex Cyber City Darwin project; kept out of sitemap.xml and public search
 ]);
 
 // Individual files excluded by URL.

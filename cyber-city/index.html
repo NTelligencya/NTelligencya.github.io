@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Cyber City Darwin: The City at a Glance &middot; NTell World Ink</title>
+<meta name="description" content="Interactive network topology, Trotec 3 mm MDF model catalogue, and laser-cut build hub for Cyber City Darwin across six security zones.">
+<link rel="stylesheet" href="../styles.css">
+<style>
+  /* ============================================================
+     Cyber City Darwin Master Hub
+     Uses shared tokens from /styles.css. Non-neutral colours are
+     strictly reserved for the six Cyber City security zones.
+     ============================================================ */
+
+  :root {
+    --zone-ot:    #f472b6;
+    --zone-gov:   #a78bfa;
+    --zone-comm:  #60a5fa;
+    --zone-cloud: #fb923c;
+    --zone-mgmt:  #facc15;
+    --zone-out:   #f5f5f7;
+  }
+
+  .container-hub {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .zone-legend {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+    margin: 24px 0 8px;
+  }
+
+  .zone-legend-item {
+    background: var(--bg-2);
+    border: 1px solid var(--rule-2);
+    border-radius: 8px;
+    padding: 12px 14px;
+  }
+
+  .zone-legend-head {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .z-dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .zone-legend-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-3);
+    line-height: 1.45;
+  }
+
+  .part {
+    padding-top: 52px;
+    margin-bottom: 16px;
+  }
+
+  .part-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    margin-bottom: 8px;
+  }
+
+  .part-header .part-tag {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  /* Topology + Inspector Split */
+  .hub-workbench {
+    display: grid;
+    grid-template-columns: 1.25fr 0.95fr;
+    gap: 22px;
+    align-items: start;
+    margin: 24px 0 18px;
+  }
+
+  .map-panel,
+  .inspector-panel {
+    background: var(--bg-2);
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .panel-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    padding: 14px 18px;
+    background: var(--bg-3);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .panel-bar-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .btn-group {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+
+  .mode-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 7px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--rule-2);
+    background: var(--bg);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .mode-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .mode-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  .map-svg-wrap {
+    padding: 14px;
+    background: #080a0c;
+  }
+
+  .map-svg-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .map-node {
+    cursor: pointer;
+    transition: opacity 0.18s;
+  }
+
+  .map-node rect {
+    transition: stroke-width 0.18s, fill 0.18s;
+  }
+
+  .map-node:hover rect,
+  .map-node.is-selected rect {
+    stroke-width: 2.4;
+    fill: #1c2028;
+  }
+
+  .map-foot-note {
+    padding: 13px 18px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  /* Inspector details */
+  .insp-photo-wrap {
+    background: #080a0c;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .insp-photo-wrap img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+
+  .insp-photo-cap {
+    padding: 9px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-3);
+    border-top: 1px solid var(--rule);
+  }
+
+  .insp-body {
+    padding: 20px 22px 22px;
+  }
+
+  .insp-zone-line {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    margin-bottom: 8px;
+  }
+
+  .insp-body h3 {
+    font-size: 26px;
+    margin: 0 0 8px;
+    color: var(--text);
+  }
+
+  .insp-meta-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    margin: 12px 0 16px;
+    padding: 10px 12px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+  }
+
+  .insp-meta-cell span {
+    display: block;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 9.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
+
+  .insp-meta-cell strong {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .insp-row {
+    margin-bottom: 12px;
+  }
+
+  .insp-row-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 3px;
+  }
+
+  .insp-row p {
+    font-size: 13.8px;
+    line-height: 1.6;
+    color: var(--text-2);
+    margin: 0;
+  }
+
+  .insp-code {
+    margin: 14px 0 16px;
+    padding: 12px 14px;
+    font-size: 11.5px;
+    line-height: 1.55;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .insp-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  /* Trotec Laser SVG Shelf */
+  .svg-shelf {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 22px 0 24px;
+  }
+
+  .svg-card {
+    background: var(--bg-2);
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .svg-preview {
+    background: #ffffff;
+    padding: 14px;
+    aspect-ratio: 16 / 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-bottom: 1px solid var(--rule-2);
+  }
+
+  .svg-preview img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+  }
+
+  .svg-card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .svg-card-body h3 {
+    font-size: 21px;
+    margin: 0 0 8px;
+  }
+
+  .svg-card-body p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-2);
+    margin-bottom: 16px;
+    flex: 1;
+  }
+
+  /* 3 mm MDF Model Asset Gallery */
+  .asset-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin: 22px 0 28px;
+  }
+
+  .asset-card {
+    background: var(--bg-2);
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color 0.2s, transform 0.2s;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .asset-card:hover,
+  .asset-card.is-selected {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .asset-card img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .asset-card-body {
+    padding: 16px 18px 18px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+  }
+
+  .asset-zone-tag {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-2);
+    margin-bottom: 6px;
+  }
+
+  .asset-card-body h3 {
+    font-size: 20px;
+    margin: 0 0 6px;
+    color: var(--text);
+  }
+
+  .asset-card-body p {
+    font-size: 13.5px;
+    line-height: 1.58;
+    color: var(--text-2);
+    margin-bottom: 12px;
+    flex: 1;
+  }
+
+  .asset-file-line {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--accent-2);
+    border-top: 1px solid var(--rule);
+    padding-top: 9px;
+  }
+
+  .checklist-progress {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 1020px) {
+    .zone-legend { grid-template-columns: repeat(3, 1fr); }
+    .hub-workbench { grid-template-columns: 1fr; }
+    .svg-shelf, .asset-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  @media (max-width: 640px) {
+    .container-hub { padding: 0 20px; }
+    .zone-legend { grid-template-columns: 1fr 1fr; }
+    .svg-shelf, .asset-grid { grid-template-columns: 1fr; }
+    .insp-meta-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Home</a>
+      <a href="connected-ev/index.html">Connected EV Lab</a>
+      <a href="starlink-satellite/index.html">Starlink LEO</a>
+      <a href="../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../simulations/index.html">Tools</a>
+      <a href="../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-hub">
+  <nav class="breadcrumb">
+    <a href="../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../simulations/index.html">Simulations</a>
+    <span class="sep">/</span>
+    <span>Cyber City Darwin</span>
+  </nav>
+</div>
+
+<section class="page-masthead container-hub">
+  <div class="series-label">Cyber City Darwin &middot; Architecture, Trotec Cut Sheets &amp; Station Reference</div>
+  <h1>The City at a Glance</h1>
+  <p class="subtitle">A 3 m by 1.5 m tabletop model of Darwin and desk-sized Mini District built in laser-cut 3 mm MDF, mapping real Raspberry Pi, OpenPLC, and Arduino CAN controllers across six network trust zones.</p>
+
+  <div class="page-meta">
+    <span class="page-meta-item">ADDRESSING &middot; <strong>10.zone.site.0/24 + 203.0.113.0/24</strong></span>
+    <span class="page-meta-item">MATERIAL &middot; <strong>3 mm MDF on Trotec Speedy 360</strong></span>
+    <span class="page-meta-item">GROUNDING &middot; <strong>ASD CI Fortify, Essentials for OT &amp; ISM (Sept 2026)</strong></span>
+  </div>
+
+  <div class="cta-row" style="margin-bottom: 22px;">
+    <a class="btn btn-primary" href="connected-ev/index.html">Open Connected EV Scenario Lab &rarr;</a>
+    <a class="btn btn-ghost" href="starlink-satellite/index.html">Open Starlink LEO Satellite Page &rarr;</a>
+    <a class="btn btn-download" href="assets/trotec%20city%20models/mock%20ups%20catalogue.pdf" target="_blank" rel="noopener">
+      3 mm MDF Mock-Ups Catalogue (.pdf)
+    </a>
+  </div>
+
+  <div class="zone-legend" aria-label="Six Cyber City security zones">
+    <div class="zone-legend-item">
+      <div class="zone-legend-head"><span class="z-dot" style="background:var(--zone-ot)"></span><span>Vital OT</span></div>
+      <div class="zone-legend-sub">10.10.x.0/24 &middot; Highest trust, isolatable</div>
+    </div>
+    <div class="zone-legend-item">
+      <div class="zone-legend-head"><span class="z-dot" style="background:var(--zone-gov)"></span><span>Gov &amp; Defence</span></div>
+      <div class="zone-legend-sub">10.20.x.0/24 &middot; Enclave &amp; SOC</div>
+    </div>
+    <div class="zone-legend-item">
+      <div class="zone-legend-head"><span class="z-dot" style="background:var(--zone-comm)"></span><span>Community</span></div>
+      <div class="zone-legend-sub">10.30.x.0/24 &middot; Open low-trust</div>
+    </div>
+    <div class="zone-legend-item">
+      <div class="zone-legend-head"><span class="z-dot" style="background:var(--zone-cloud)"></span><span>Data &amp; Cloud</span></div>
+      <div class="zone-legend-sub">10.40.x.0/24 &middot; Colocation</div>
+    </div>
+    <div class="zone-legend-item">
+      <div class="zone-legend-head"><span class="z-dot" style="background:var(--zone-mgmt)"></span><span>Network Core</span></div>
+      <div class="zone-legend-sub">10.99.0.0/24 &middot; Switches &amp; firewall</div>
+    </div>
+    <div class="zone-legend-item">
+      <div class="zone-legend-head"><span class="z-dot" style="background:var(--zone-out)"></span><span>Outside City</span></div>
+      <div class="zone-legend-sub">203.0.113.0/24 &middot; Homes, Starlink, EV</div>
+    </div>
+  </div>
+</section>
+
+<main class="content-body">
+
+  <!-- INTERACTIVE TOPOLOGY + TECHNICAL INSPECTOR -->
+  <section class="container-hub" id="topology">
+    <div class="section-eyebrow">// interactive topology and station inspector</div>
+    <h2>Click any Darwin site to inspect its network, controller, and 3 mm MDF model</h2>
+
+    <div class="hub-workbench">
+      <div class="map-panel">
+        <div class="panel-bar">
+          <span class="panel-bar-label">// tabletop &amp; ceiling map</span>
+          <div class="btn-group">
+            <button type="button" class="mode-btn is-active" data-mapview="physical">Physical &amp; Dependencies</button>
+            <button type="button" class="mode-btn" data-mapview="vlan">10.zone.site.0/24 VLANs</button>
+            <button type="button" class="mode-btn" data-mapview="fortify">Pull OT Isolation Plinth</button>
+          </div>
+        </div>
+
+        <div class="map-svg-wrap">
+          <svg viewBox="0 0 700 540" role="img" aria-label="Interactive Cyber City Darwin six-zone topology map">
+            <!-- Ceiling LEO band -->
+            <rect x="12" y="10" width="676" height="62" rx="6" fill="#0d1015" stroke="#262b33" stroke-width="1" stroke-dasharray="4,4"/>
+            <text x="24" y="27" fill="#6b6b70" font-family="JetBrains Mono, monospace" font-size="9">// CEILING LAYER: 5 TO 7 LASER-CUT STARLINK LEO SATELLITES (~550 KM SHELL)</text>
+
+            <g class="map-node is-selected" data-station="starlink">
+              <rect x="440" y="20" width="234" height="42" rx="5" fill="#141820" stroke="#f5f5f7" stroke-width="1.6"/>
+              <text x="557" y="38" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">STARLINK LEO SATELLITES (x5-7)</text>
+              <text x="557" y="52" fill="#4ddcdc" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">110&deg; CONE &middot; 200 GBPS ISL &middot; NO VULNERABILITIES</text>
+            </g>
+
+            <!-- Backbone & zone connector lines -->
+            <!-- Vital OT Trunk -->
+            <line x1="120" y1="138" x2="120" y2="274" stroke="#f472b6" stroke-width="1.8"/>
+            <line id="otTrunkLine" x1="120" y1="274" x2="345" y2="274" stroke="#facc15" stroke-width="2.4" stroke-dasharray="6,4"/>
+
+            <!-- Isolation Alert Badge -->
+            <g id="isolationBanner" opacity="0">
+              <rect x="166" y="256" width="145" height="22" rx="4" fill="#2a121f" stroke="#f472b6" stroke-width="1.2"/>
+              <text x="238" y="270" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">OT ISOLATED (LOCAL RUN)</text>
+            </g>
+
+            <!-- Core Switch Trunks -->
+            <line x1="345" y1="296" x2="345" y2="392" stroke="#facc15" stroke-width="1.8"/>
+            <line x1="400" y1="274" x2="565" y2="165" stroke="#a78bfa" stroke-width="1.6"/>
+            <line x1="345" y1="365" x2="565" y2="235" stroke="#a78bfa" stroke-width="1.4" stroke-dasharray="4,3"/>
+            <line x1="345" y1="365" x2="565" y2="345" stroke="#60a5fa" stroke-width="1.5"/>
+            <line x1="345" y1="365" x2="225" y2="365" stroke="#fb923c" stroke-width="1.5"/>
+
+            <!-- Outside / Internet / Starlink Lines -->
+            <line x1="345" y1="296" x2="345" y2="462" stroke="#9b9ba0" stroke-width="1.5" stroke-dasharray="4,4"/>
+            <line x1="557" y1="62" x2="132" y2="458" stroke="#1ac9c9" stroke-width="1.6" stroke-dasharray="4,3"/>
+            <line id="subseaLine" x1="225" y1="388" x2="575" y2="480" stroke="#9b9ba0" stroke-width="1.5" stroke-dasharray="3,4"/>
+
+            <!-- PINK ZONE: VITAL OT (Left Column) -->
+            <text x="22" y="96" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">// VITAL OT (10.10.X.0/24)</text>
+
+            <g class="map-node" data-station="port">
+              <rect x="20" y="106" width="200" height="38" rx="5" fill="#13151a" stroke="#f472b6" stroke-width="1.4"/>
+              <text x="30" y="123" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Port of Darwin</text>
+              <text x="30" y="136" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">10.10.1.0/24 &middot; VLAN 101 &middot; Crane &amp; Gate</text>
+            </g>
+
+            <g class="map-node" data-station="power">
+              <rect x="20" y="150" width="200" height="38" rx="5" fill="#13151a" stroke="#f472b6" stroke-width="1.4"/>
+              <text x="30" y="167" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Power &amp; Water (Bagot Tower)</text>
+              <text x="30" y="180" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">10.10.3.0/24 &middot; VLAN 103 &middot; Feeds All Sites</text>
+            </g>
+
+            <g class="map-node" data-station="hospital">
+              <rect x="20" y="194" width="200" height="38" rx="5" fill="#13151a" stroke="#f472b6" stroke-width="1.4"/>
+              <text x="30" y="211" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Royal Darwin Hospital</text>
+              <text x="30" y="224" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">10.10.4.0/24 &middot; VLAN 104 &middot; Generator ATS</text>
+            </g>
+
+            <g class="map-node" data-station="bus">
+              <rect x="20" y="238" width="200" height="38" rx="5" fill="#13151a" stroke="#f472b6" stroke-width="1.4"/>
+              <text x="30" y="255" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Darwinbus &amp; Airport</text>
+              <text x="30" y="268" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">VLAN 105 &amp; 102 &middot; Signals &amp; Shared Runway</text>
+            </g>
+
+            <!-- YELLOW ZONE: NETWORK CORE (Centre) -->
+            <g class="map-node" data-station="core">
+              <rect x="275" y="252" width="142" height="46" rx="5" fill="#161612" stroke="#facc15" stroke-width="1.6"/>
+              <text x="346" y="271" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">CITY FIREWALL &amp; CORE</text>
+              <text x="346" y="286" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">10.99.0.0/24 &middot; OT Plinth</text>
+            </g>
+
+            <!-- ORANGE ZONE: DATA & CLOUD -->
+            <g class="map-node" data-station="datacentre">
+              <rect x="20" y="344" width="205" height="46" rx="5" fill="#161412" stroke="#fb923c" stroke-width="1.5"/>
+              <text x="30" y="363" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Data Centre &amp; Subsea CLS</text>
+              <text x="30" y="378" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">10.40.1.0/24 + OT Cooling 10.10.6.0/24</text>
+            </g>
+
+            <!-- PURPLE ZONE: GOV & DEFENCE (Top Right) -->
+            <text x="480" y="96" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="9.5">// GOV &amp; DEFENCE (10.20.X.0/24)</text>
+
+            <g class="map-node" data-station="defence">
+              <rect x="478" y="106" width="202" height="40" rx="5" fill="#14131a" stroke="#a78bfa" stroke-width="1.5"/>
+              <text x="488" y="123" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Defence Base (Own Port)</text>
+              <text x="488" y="137" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">10.20.1.0/24 &middot; PIR Gate &amp; AD DC</text>
+            </g>
+
+            <g class="map-node" data-station="parliament">
+              <rect x="478" y="154" width="202" height="40" rx="5" fill="#14131a" stroke="#a78bfa" stroke-width="1.4"/>
+              <text x="488" y="171" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Parliament House &amp; Police</text>
+              <text x="488" y="185" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">VLAN 203 &amp; 202 &middot; Shared Core Switch</text>
+            </g>
+
+            <g class="map-node" data-station="soc">
+              <rect x="478" y="202" width="202" height="40" rx="5" fill="#14131a" stroke="#a78bfa" stroke-width="1.4"/>
+              <text x="488" y="219" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Security Operations (SOC)</text>
+              <text x="488" y="233" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">10.20.9.10 &middot; rsyslog + Suricata Taps</text>
+            </g>
+
+            <!-- BLUE ZONE: COMMUNITY (Mid Right) -->
+            <text x="480" y="268" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">// COMMUNITY (10.30.X.0/24)</text>
+
+            <g class="map-node" data-station="university">
+              <rect x="478" y="278" width="202" height="38" rx="5" fill="#12161c" stroke="#60a5fa" stroke-width="1.4"/>
+              <text x="488" y="295" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Charles Darwin University</text>
+              <text x="488" y="308" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">VLAN 301 &amp; DMZ 310 &middot; Initial Foothold</text>
+            </g>
+
+            <g class="map-node" data-station="shopping">
+              <rect x="478" y="322" width="202" height="38" rx="5" fill="#12161c" stroke="#60a5fa" stroke-width="1.4"/>
+              <text x="488" y="339" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Casuarina &amp; Supermarket</text>
+              <text x="488" y="352" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">VLAN 302 -&gt; 303 &middot; Freezer Port 8081</text>
+            </g>
+
+            <g class="map-node" data-station="carousel">
+              <rect x="478" y="366" width="202" height="38" rx="5" fill="#12161c" stroke="#60a5fa" stroke-width="1.4"/>
+              <text x="488" y="383" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Waterfront Carousel</text>
+              <text x="488" y="396" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">VLAN 304 &middot; 28BYJ-48 + Physical E-Stop</text>
+            </g>
+
+            <!-- WHITE ZONE: OUTSIDE THE CITY NETWORK (Bottom Band) -->
+            <rect x="12" y="428" width="676" height="100" rx="6" fill="#0d0e11" stroke="#3a3d45" stroke-width="1"/>
+            <text x="24" y="446" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9">// WHITE ZONE: OUTSIDE THE CITY NETWORK (203.0.113.0/24 &amp; OVERSEAS 198.51.100.0/24)</text>
+
+            <g class="map-node" data-station="residences">
+              <rect x="24" y="458" width="206" height="56" rx="5" fill="#15171c" stroke="#f5f5f7" stroke-width="1.3"/>
+              <text x="34" y="476" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Residences 1 to 3</text>
+              <text x="34" y="490" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">192.168.1.0/24 &middot; Res 2 Starlink Dishy</text>
+              <text x="34" y="503" fill="#4ddcdc" font-family="JetBrains Mono, monospace" font-size="8.5">Res 3 Exposed Camera (.13)</text>
+            </g>
+
+            <g class="map-node" data-station="vendor">
+              <rect x="246" y="458" width="198" height="56" rx="5" fill="#15171c" stroke="#f5f5f7" stroke-width="1.3"/>
+              <text x="256" y="476" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Internet &amp; Vendor VPN</text>
+              <text x="256" y="490" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">203.0.113.0/24 &middot; Jump Host MFA</text>
+              <text x="256" y="503" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">PRO-20 / ISM-1387</text>
+            </g>
+
+            <g class="map-node" data-station="ev">
+              <rect x="460" y="458" width="214" height="56" rx="5" fill="#15171c" stroke="#f5f5f7" stroke-width="1.3"/>
+              <text x="470" y="476" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Connected EV &amp; Overseas</text>
+              <text x="470" y="490" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">4G -&gt; 198.51.100.20 MQTT/CAN</text>
+              <text x="470" y="503" fill="#4ddcdc" font-family="JetBrains Mono, monospace" font-size="8.5">ISM-2099 to 2101 &middot; 5-Stop Lab</text>
+            </g>
+          </svg>
+        </div>
+
+        <div class="map-foot-note" id="mapViewNote">
+          // PHYSICAL BOARD &amp; DEPENDENCIES: Power &amp; Water feeds all sites; Port supplies Defence; Airport shares its runway with Defence; Residence 2 links overhead via 5 to 7 ceiling Starlink cutouts; Connected EV reports overseas via the Cable Landing Station.
+        </div>
+      </div>
+
+      <!-- LIVE STATION INSPECTOR -->
+      <aside class="inspector-panel" id="stationInspector" aria-live="polite">
+        <div class="panel-bar">
+          <span class="panel-bar-label">// technical &amp; trotec build inspector</span>
+        </div>
+
+        <div class="insp-photo-wrap">
+          <img id="inspImg" src="assets/trotec%20city%20models/home2.jpeg" alt="Selected station 3 mm MDF model">
+          <div class="insp-photo-cap" id="inspImgCaption">// ASSET: Residence 2 elevated Darwin stilt house (home2.jpeg).</div>
+        </div>
+
+        <div class="insp-body">
+          <div class="insp-zone-line">
+            <span class="z-dot" id="inspZoneDot" style="background:#f5f5f7"></span>
+            <span id="inspZoneName">Outside the City Network &middot; 192.168.1.0/24</span>
+          </div>
+          <h3 id="inspTitle">Starlink LEO Satellite Internet (Residence 2)</h3>
+
+          <div class="insp-meta-grid">
+            <div class="insp-meta-cell">
+              <span>Subnet / VLAN</span>
+              <strong id="inspSubnet">192.168.1.0/24 -&gt; 203.0.113.12</strong>
+            </div>
+            <div class="insp-meta-cell">
+              <span>Key Endpoints</span>
+              <strong id="inspAddress">5 to 7 Ceiling LEO Cutouts</strong>
+            </div>
+          </div>
+
+          <div class="insp-row">
+            <span class="insp-row-label">// role on the model</span>
+            <p id="inspSummary"></p>
+          </div>
+
+          <div class="insp-row">
+            <span class="insp-row-label">// hardware &amp; laser-cut parts</span>
+            <p id="inspHardware"></p>
+          </div>
+
+          <div class="insp-row">
+            <span class="insp-row-label">// seeded weakness or scope</span>
+            <p id="inspWeakness"></p>
+          </div>
+
+          <div class="insp-row">
+            <span class="insp-row-label">// control or architecture takeaway</span>
+            <p id="inspControl"></p>
+          </div>
+
+          <pre class="insp-code" id="inspCode"></pre>
+
+          <div class="insp-actions" id="inspActions"></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <!-- LASER FILES SHELF (ALL 12 MACHINE-READY TROTEC SVGS) -->
+  <section class="container-hub part" id="laser-files">
+    <div class="part-header">
+      <span class="part-tag">Laser files</span>
+      <span>12 machine-ready SVGs for Trotec Speedy 360 (all 11 folder models + ceiling Starlink batch)</span>
+    </div>
+    <h2>Trotec Speedy 360 vector cut sheets in assets/Laser files</h2>
+    <p>Red hairlines (<code>#ff0000</code>) cut right through 3 mm MDF, blue hairlines (<code>#0000ff</code>) score surface fold or window lines, black fills (<code>#000000</code>) engrave outlined lettering and graphics, and green labels (<code>#00aa00</code>) switch off inside Trotec Ruby. Every sheet fits inside an 800 &times; 500 mm bed; the Waterfront Carousel is intentionally held back for custom fairground design.</p>
+
+    <div class="svg-shelf">
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/bus-cutsheet.svg" alt="Darwinbus 3 mm MDF finger-jointed vector cut sheet">
+        </div>
+        <div class="svg-card-body">
+          <h3>Darwinbus Route 111</h3>
+          <p>150 &times; 55 &times; 60 mm finger-jointed box sized for 5 mm headlight LEDs or a Pi Zero, lift-off roof locator, and 12 mm floor cable port.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/bus-cutsheet.svg" download>Download bus-cutsheet.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/public-building-cutsheet.svg" alt="NT Parliament House and public building 3 mm MDF vector cut sheet">
+        </div>
+        <div class="svg-card-body">
+          <h3>NT Parliament House</h3>
+          <p>180 &times; 100 &times; 80 mm civic building with 7-bay lattice screen scoring, colonnade overlay, M2.5 Pi 4 mounts (58 &times; 49 mm), and slot-in palms.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/public-building-cutsheet.svg" download>Download public-building-cutsheet.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/starlink-leo-trotec-batch.svg" alt="Six-up Starlink LEO satellite and rooftop Dishy 3 mm MDF cut sheet">
+        </div>
+        <div class="svg-card-body">
+          <h3>Starlink LEO 6-Up Ceiling Batch</h3>
+          <p>Six two-piece slot-fit LEO satellites (170 &times; 40 mm solar sail + 112 &times; 42 mm deck, no glue), three 18 &times; 12 mm rooftop Dishy kits, and a kerf gauge.</p>
+          <a class="btn btn-download" href="assets/starlink-leo-trotec-batch.svg" download>Download starlink-leo-trotec-batch.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/home2-stilt-house-cutsheet.svg" alt="Residence 2 elevated Darwin stilt house 3 mm MDF cut sheet" loading="lazy">
+        </div>
+        <div class="svg-card-body">
+          <h3>Residence 2: Elevated Stilt Home</h3>
+          <p>136 &times; 86 mm Darwin stilt house with under-house cable-hiding laundry core, Pi Zero M2.5 mounts, Dishy roof pad, palms, and oval base.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/home2-stilt-house-cutsheet.svg" download>Download home2-stilt-house-cutsheet.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/home1-verandah-house-cutsheet.svg" alt="Residences 1 and 3 Darwin louvred verandah house 3 mm MDF cut sheet" loading="lazy">
+        </div>
+        <div class="svg-card-body">
+          <h3>Residences 1 &amp; 3: Verandah Home</h3>
+          <p>176 &times; 82 mm elevated louvred residence with optional 16 mm HC-SR501 PIR knock-out, Pi Zero M2.5 mounts, corrugated roof, and garden screens.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/home1-verandah-house-cutsheet.svg" download>Download home1-verandah-house-cutsheet.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/data-centre-cutsheet.svg" alt="Darwin Data Centre and BMS 3 mm MDF cut sheet" loading="lazy">
+        </div>
+        <div class="svg-card-body">
+          <h3>Darwin Data Centre &amp; BMS</h3>
+          <p>124 &times; 82 &times; 110 mm hall + 122 mm service tower, 5 vertical facade fins, slotted rooftop chiller cage, 40 mm fan vent, and Pi 4 oval base.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/data-centre-cutsheet.svg" download>Download data-centre-cutsheet.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/hospital-cutsheet.svg" alt="Royal Darwin Hospital and St John Ambulance 3 mm MDF cut sheet" loading="lazy">
+        </div>
+        <div class="svg-card-body">
+          <h3>Royal Darwin Hospital + Ambulance</h3>
+          <p>142 &times; 82 &times; 108 mm ward block + lift tower, Emergency canopy and vertical blade sign, St John Ambulance standee, palms, and Pi 4 base.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/hospital-cutsheet.svg" download>Download hospital-cutsheet.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/watertower-cutsheet.svg" alt="Bagot Road Red-Tailed Black Cockatoo Water Tower 3 mm MDF cut sheet" loading="lazy">
+        </div>
+        <div class="svg-card-body">
+          <h3>Bagot Rd Iconic Water Tower</h3>
+          <p>Living-hinge wraparound drum with engraved Red-Tailed Black Cockatoo mural, 4 cross-braced X-truss frames, handrail, safety ladder, and oval base.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/watertower-cutsheet.svg" download>Download watertower-cutsheet.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/shopping-centre-cutsheet.svg" alt="Casuarina Square and Supermarket 3 mm MDF cut sheet" loading="lazy">
+        </div>
+        <div class="svg-card-body">
+          <h3>Casuarina Square &amp; Supermarket</h3>
+          <p>156 &times; 84 mm arched facade, 2-piece crescent-and-leaf emblem, living-hinge barrel-vault roof, V-strut columns, 4WD standee, and Pi 4 oval base.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/shopping-centre-cutsheet.svg" download>Download shopping-centre-cutsheet.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/police-vehicle-cutsheet.svg" alt="NT Police Hilux utility standee 3 mm MDF cut sheet" loading="lazy">
+        </div>
+        <div class="svg-card-body">
+          <h3>NT Police Utility</h3>
+          <p>Two 136 &times; 54 mm dual-cab canopy standees with engraved Sillitoe chequerboard stripe, four optional 3D wheel rim overlays, and oval bases.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/police-vehicle-cutsheet.svg" download>Download police-vehicle-cutsheet.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/cdu-entrance-sign-cutsheet.svg" alt="Charles Darwin University entrance monument sign 3 mm MDF cut sheet" loading="lazy">
+        </div>
+        <div class="svg-card-body">
+          <h3>CDU Entrance Monument Sign</h3>
+          <p>144 &times; 46 mm arched monument sign with engraved CDU shield crest and wordmark, optional 6 mm backing layer, rear gussets, and oval base.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/cdu-entrance-sign-cutsheet.svg" download>Download cdu-entrance-sign-cutsheet.svg</a>
+        </div>
+      </article>
+
+      <article class="svg-card">
+        <div class="svg-preview">
+          <img src="assets/Laser%20files/hwy-signs-cutsheet.svg" alt="Stuart Highway Route 1 distance and directional signs 3 mm MDF cut sheet" loading="lazy">
+        </div>
+        <div class="svg-card-body">
+          <h3>Stuart Highway Corridor Signs</h3>
+          <p>Southbound and Darwin-bound Route 1 distance signs, chevron directional sign, two One Way signs, and three slotted oval bases.</p>
+          <a class="btn btn-download" href="assets/Laser%20files/hwy-signs-cutsheet.svg" download>Download hwy-signs-cutsheet.svg</a>
+        </div>
+      </article>
+    </div>
+
+    <div class="cta-row">
+      <a class="btn btn-download" href="assets/Laser%20files/Generator/gen.py" download>Download Parametric SVG Generator (gen.py)</a>
+    </div>
+  </section>
+
+  <!-- TROTEC CITY MODELS ASSET GALLERY -->
+  <section class="container-hub part" id="model-gallery">
+    <div class="part-header">
+      <span class="part-tag">Trotec city models</span>
+      <span>All 11 Nano Banana 3 mm MDF renders wired from cyber-city/assets</span>
+    </div>
+    <h2>Darwin landmarks, residences, and fleet in 3 mm MDF</h2>
+    <p>Click any model card below to load its subnet, hardware pinout, and security exercise into the inspector above.</p>
+
+    <div class="btn-group" style="margin: 18px 0 6px;">
+      <button type="button" class="mode-btn is-active" data-zonefilter="all">All Models (11)</button>
+      <button type="button" class="mode-btn" data-zonefilter="ot">Vital OT</button>
+      <button type="button" class="mode-btn" data-zonefilter="gov">Gov &amp; Defence</button>
+      <button type="button" class="mode-btn" data-zonefilter="comm">Community</button>
+      <button type="button" class="mode-btn" data-zonefilter="cloud">Data &amp; Cloud</button>
+      <button type="button" class="mode-btn" data-zonefilter="mgmt">Network Core</button>
+      <button type="button" class="mode-btn" data-zonefilter="out">Outside / Residences</button>
+    </div>
+
+    <div class="asset-grid">
+      <article class="asset-card station-card-select" data-zone="out" data-station="starlink">
+        <img src="assets/trotec%20city%20models/home2.jpeg" alt="Unpainted and painted 3 mm MDF Darwin elevated stilt house">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-out)"></span><span>White &middot; Residence 2 + Starlink</span></div>
+          <h3>Elevated Darwin Home (Residence 2)</h3>
+          <p>Jordan's tropical stilt home (203.0.113.12), hosting the 18 &times; 12 mm rooftop Starlink Dishy linking to 5 to 7 ceiling LEO satellites.</p>
+          <div class="asset-file-line">trotec city models/home2.jpeg</div>
+        </div>
+      </article>
+
+      <article class="asset-card station-card-select" data-zone="out" data-station="residences">
+        <img src="assets/trotec%20city%20models/home1.jpeg" alt="Wide laser-cut 3 mm MDF Darwin tropical verandah residence">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-out)"></span><span>White &middot; Residences 1 &amp; 3</span></div>
+          <h3>Darwin Louvred Residence (Home 1)</h3>
+          <p>Private 192.168.1.0/24 home LANs behind travel routers: front-door PIR buzzer at Residence 1 (.11) and Shodan port-forwarded camera at Residence 3 (.13).</p>
+          <div class="asset-file-line">trotec city models/home1.jpeg</div>
+        </div>
+      </article>
+
+      <article class="asset-card station-card-select" data-zone="ot" data-station="hospital">
+        <img src="assets/trotec%20city%20models/Royal-Darwin-Hospital.jpeg" alt="Unpainted and painted 3 mm MDF Royal Darwin Hospital and ambulance">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-ot)"></span><span>Pink &middot; Vital OT &middot; VLAN 104</span></div>
+          <h3>Royal Darwin Hospital</h3>
+          <p>10.10.4.0/24 OpenPLC backup generator changeover controller and St John Ambulance canopy that continues operating when isolated.</p>
+          <div class="asset-file-line">trotec city models/Royal-Darwin-Hospital.jpeg</div>
+        </div>
+      </article>
+
+      <article class="asset-card station-card-select" data-zone="ot" data-station="power">
+        <img src="assets/trotec%20city%20models/iconic-watertower-bagot-rd.jpeg" alt="Unpainted and painted 3 mm MDF Bagot Road black cockatoo water tower">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-ot)"></span><span>Pink &middot; Vital OT &middot; VLAN 103</span></div>
+          <h3>Bagot Road Iconic Water Tower</h3>
+          <p>10.10.3.0/24 Power and Water station feeding every other zone on the board, with engraved red-tailed black cockatoo mural.</p>
+          <div class="asset-file-line">trotec city models/iconic-watertower-bagot-rd.jpeg</div>
+        </div>
+      </article>
+
+      <article class="asset-card station-card-select" data-zone="ot" data-station="bus">
+        <img src="assets/trotec%20city%20models/bus.jpeg" alt="Unpainted 3 mm MDF Darwinbus Route 111 model">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-ot)"></span><span>Pink &middot; Vital OT &middot; VLAN 105</span></div>
+          <h3>Darwinbus Route 111</h3>
+          <p>10.10.5.0/24 public transit and fail-safe intersection signals, paired directly with Laser files/bus-cutsheet.svg.</p>
+          <div class="asset-file-line">trotec city models/bus.jpeg</div>
+        </div>
+      </article>
+
+      <article class="asset-card station-card-select" data-zone="cloud" data-station="datacentre">
+        <img src="assets/trotec%20city%20models/data-centre.jpeg" alt="Unpainted and painted 3 mm MDF Darwin Data Centre">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-cloud)"></span><span>Orange &amp; Pink &middot; VLAN 401 / 106</span></div>
+          <h3>Darwin Data Centre</h3>
+          <p>Colocation portal and backups in 10.40.1.0/24, hall cooling BMS in 10.10.6.0/24, and subsea Cable Landing Station to 198.51.100.0/24.</p>
+          <div class="asset-file-line">trotec city models/data-centre.jpeg</div>
+        </div>
+      </article>
+
+      <article class="asset-card station-card-select" data-zone="gov" data-station="parliament">
+        <img src="assets/trotec%20city%20models/parliament-house.jpeg" alt="Laser-cut 3 mm MDF NT Parliament House model on workbench">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-gov)"></span><span>Purple &middot; Gov &amp; Defence &middot; VLAN 203</span></div>
+          <h3>NT Parliament House</h3>
+          <p>10.20.3.0/24 office network and CUPS PDF print server on the shared core switch, paired with public-building-cutsheet.svg.</p>
+          <div class="asset-file-line">trotec city models/parliament-house.jpeg</div>
+        </div>
+      </article>
+
+      <article class="asset-card station-card-select" data-zone="gov" data-station="parliament">
+        <img src="assets/trotec%20city%20models/police-vehicle.jpeg" alt="Unpainted and painted 3 mm MDF NT Police Hilux utility">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-gov)"></span><span>Purple &middot; Gov &amp; Defence &middot; VLAN 202</span></div>
+          <h3>NT Police Utility</h3>
+          <p>10.20.2.0/24 public safety fleet and station sharing the core switch via 802.1Q trunking, with engraved chequer livery.</p>
+          <div class="asset-file-line">trotec city models/police-vehicle.jpeg</div>
+        </div>
+      </article>
+
+      <article class="asset-card station-card-select" data-zone="comm" data-station="university">
+        <img src="assets/trotec%20city%20models/Uni-front-entrance.png" alt="Laser-engraved 3 mm MDF Charles Darwin University entrance sign">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-comm)"></span><span>Blue &middot; Community &middot; VLAN 301 / 310</span></div>
+          <h3>Charles Darwin University Entrance</h3>
+          <p>10.30.1.0/24 campus Wi-Fi (FreeRADIUS) and 10.30.10.10 public DMZ web server migrated from HTTP to internal-CA HTTPS.</p>
+          <div class="asset-file-line">trotec city models/Uni-front-entrance.png</div>
+        </div>
+      </article>
+
+      <article class="asset-card station-card-select" data-zone="comm" data-station="shopping">
+        <img src="assets/trotec%20city%20models/shopping-centre.jpeg" alt="Unpainted and painted 3 mm MDF Casuarina Square entrance">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-comm)"></span><span>Blue &middot; Community &middot; VLAN 302 / 303</span></div>
+          <h3>Casuarina Square &amp; Supermarket</h3>
+          <p>Retail tills on 10.30.2.0/24 segmented away from cold-chain freezer controllers on 10.30.3.0/24 with an independent temperature monitor.</p>
+          <div class="asset-file-line">trotec city models/shopping-centre.jpeg</div>
+        </div>
+      </article>
+
+      <article class="asset-card station-card-select" data-zone="mgmt" data-station="core">
+        <img src="assets/trotec%20city%20models/Hwy-signs.png" alt="Laser-engraved 3 mm MDF Stuart Highway distance signs">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-mgmt)"></span><span>Yellow &middot; Network Spine &middot; 10.99.0.0/24</span></div>
+          <h3>Stuart Highway Corridor Signs</h3>
+          <p>Marks the arterial spine beside the four-box network core (OT switch, isolation plinth, city firewall, and core switch).</p>
+          <div class="asset-file-line">trotec city models/Hwy-signs.png</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- PERSISTENT BUILD & LEARNING CHECKLIST -->
+  <section class="container-hub part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Build &amp; learning tracker</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>Cyber City Darwin build and verification checklist</h2>
+
+    <div class="checklist-progress" id="hubChecklistStatus">// build &amp; security progress: 0 of 12 verified</div>
+    <ul class="checklist checklist-interactive" id="hubChecklist">
+      <li data-idx="0">Test-cut the 3 mm MDF kerf strip (2.85 to 3.05 mm) and verify press-fit tightness on Trotec Speedy 360 before batch cutting.</li>
+      <li data-idx="1">Test-print bus-cutsheet.svg (150 &times; 55 &times; 60 mm) and public-building-cutsheet.svg (180 &times; 100 &times; 80 mm with M2.5 Pi 4 mounts).</li>
+      <li data-idx="2">Cut starlink-leo-trotec-batch.svg, suspend 5 to 7 LEO satellites on twin 0.25 mm nylon drops, and mount the 18 &times; 12 mm Dishy on Residence 2.</li>
+      <li data-idx="3">Bench-test the Waterfront Carousel (28BYJ-48 stepper + ULN2003, 4 PWM LEDs, 3 buttons) and confirm the physical emergency stop cuts motor power directly.</li>
+      <li data-idx="4">Address every internal zone strictly as 10.zone.site.0/24 (10 OT, 20 Gov/Defence, 30 Community, 40 Data/Cloud, 99 Management) and public ranges on 203.0.113.0/24.</li>
+      <li data-idx="5">Place Vital OT on its dedicated TP-Link TL-SG108E switch and prove Port, Power &amp; Water, Hospital, and Bus controllers keep running when the OT Isolation Plinth cable is pulled (ASD CI Fortify).</li>
+      <li data-idx="6">Compare Defence Base (dedicated physical firewall port) against Parliament House &amp; Police (802.1Q VLANs 202/203 on the shared TL-SG116E core switch).</li>
+      <li data-idx="7">Configure rsyslog (UDP 514) and IP-less Suricata mirror-port capture adapters on the SOC laptop (10.20.9.10), and confirm what the SOC cannot see (EV 4G and Starlink).</li>
+      <li data-idx="8">Move the University website (10.30.10.10) from plain HTTP to HTTPS signed by the Cyber City internal CA.</li>
+      <li data-idx="9">Delete the Supermarket port 8081 forward, segment refrigeration onto VLAN 303, and verify the independent DS18B20 temperature alarm cannot be silenced over Modbus.</li>
+      <li data-idx="10">Run the "What would Shodan see?" Nmap scan across Residences 203.0.113.11-13, find Residence 3's exposed camera, remove the port forward, and contrast with Starlink CGNAT on Residence 2.</li>
+      <li data-idx="11">Step through Jordan's 5-stop Connected EV route, map ISM-2099, ISM-2100, and ISM-2101 to the leaked telemetry, and harden MQTT (TLS 8883 + signed commands) and the Gateway ECU.</li>
+    </ul>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="plate-foot"><picture><source srcset="../assets/artwork/footer-data-table-monogram.webp" type="image/webp"><img src="../assets/artwork/footer-data-table-monogram.jpg" alt="A data table beside the NT monogram" loading="lazy"></picture></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="connected-ev/index.html">Connected EV Ute Lab</a></li>
+          <li><a href="starlink-satellite/index.html">Starlink LEO Satellite Page</a></li>
+          <li><a href="../simulations/it-cyber/network-architect.html">Network Architect</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 &middot; 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../search.js" defer></script>
+<script src="cyber-city.js" defer></script>
+</body>
+</html>

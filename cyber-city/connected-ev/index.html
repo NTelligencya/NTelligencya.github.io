@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Connected EV Ute Lab &middot; Cyber City Darwin &middot; NTell World Ink</title>
+<meta name="description" content="Interactive five-stop Connected EV Ute scenario for Cyber City Darwin covering MQTT telemetry, Arduino MCP2515 CAN bus unlocking, and ASD ISM-2099 to ISM-2101 controls.">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  .container-ev {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .zone-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f5f5f7;
+    border: 1px solid rgba(245, 245, 247, 0.38);
+    background: rgba(245, 245, 247, 0.05);
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+  }
+
+  .zone-dot-white {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f5f5f7;
+    border: 1px solid #9b9ba0;
+  }
+
+  .ev-lab {
+    background: var(--bg-2);
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 26px 0 36px;
+  }
+
+  .ev-bar {
+    padding: 15px 20px;
+    background: var(--bg-3);
+    border-bottom: 1px solid var(--rule);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .ev-bar-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .ev-btn-row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .ev-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--rule-2);
+    background: var(--bg);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .ev-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .ev-btn.is-active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--bg);
+    font-weight: 500;
+  }
+
+  .ev-btn-danger {
+    border-color: rgba(244, 114, 182, 0.5);
+    color: #f472b6;
+  }
+
+  .ev-btn-danger:hover {
+    border-color: #f472b6;
+    background: rgba(244, 114, 182, 0.1);
+    color: #f472b6;
+  }
+
+  .ev-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ev-scene {
+    border-right: 1px solid var(--rule);
+    background: #080a0c;
+  }
+
+  .ev-scene img {
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
+  }
+
+  .ev-scene-cap {
+    padding: 10px 16px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    color: var(--text-3);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+  }
+
+  .ev-scene-body {
+    padding: 18px 20px;
+  }
+
+  .ev-scene-body h3 {
+    font-size: 22px;
+    margin: 0 0 8px;
+  }
+
+  .ev-scene-body p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-2);
+    margin: 0;
+  }
+
+  .ev-console {
+    padding: 18px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .ev-console pre {
+    margin: 0;
+    padding: 14px 16px;
+    font-size: 12px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .ev-status-box {
+    padding: 12px 14px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    border-radius: 8px;
+    font-size: 13.5px;
+    color: var(--text-2);
+    line-height: 1.55;
+  }
+
+  .ev-controls-footer {
+    padding: 16px 20px;
+    background: var(--bg-2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+
+  .part {
+    padding-top: 44px;
+    margin-bottom: 12px;
+  }
+
+  .part-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    margin-bottom: 8px;
+  }
+
+  .part-header .part-tag { color: var(--accent); font-weight: 500; }
+
+  table.ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 20px 0 28px;
+  }
+
+  table.ref-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: left;
+    padding: 10px 14px 10px 0;
+    border-bottom: 1px solid var(--rule-2);
+  }
+
+  table.ref-table td {
+    padding: 11px 14px 11px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--text-2);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  table.ref-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+
+  @media (max-width: 860px) {
+    .container-ev { padding: 0 20px; }
+    .ev-grid { grid-template-columns: 1fr; }
+    .ev-scene { border-right: none; border-bottom: 1px solid var(--rule); }
+  }
+</style>
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../starlink-satellite/index.html">Starlink LEO</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-ev">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>Connected EV Ute Lab</span>
+  </nav>
+</div>
+
+<section class="page-masthead container-ev">
+  <div class="series-label">Cyber City Darwin &middot; Interactive Station Lab</div>
+  <div class="zone-chip">
+    <span class="zone-dot-white"></span>
+    <span>White Zone &middot; 203.0.113.60 (4G) to Overseas 198.51.100.20 + Internal 500 kbit/s CAN Bus</span>
+  </div>
+  <h1>Connected EV Ute Scenario</h1>
+  <p class="subtitle">Follow Jordan's morning drive from Residence 2 past CDU and the Port to the Defence base car park, toggle ASD ISM-2099 to ISM-2101 and CAN bus controls, and test remote door unlocking.</p>
+
+  <div class="page-meta">
+    <span class="page-meta-item">CONTROLLERS &middot; <strong>Pi Zero 2 WH + 3x Arduino MCP2515 ECUs</strong></span>
+    <span class="page-meta-item">POLICY &middot; <strong>ISM-2099, ISM-2100, ISM-2101 &amp; PSPF 13.10.3</strong></span>
+    <span class="page-meta-item">ACTUATOR &middot; <strong>SG90 Door Servo on CAN ID 0x2A0</strong></span>
+  </div>
+</section>
+
+<main class="content-body">
+
+  <section class="container-ev">
+    <div class="section-eyebrow">// five-stop route &amp; control simulator</div>
+    <h2>Step through the morning commute, then harden policy, TLS, signatures, and the Gateway ECU</h2>
+
+    <div class="ev-lab">
+      <div class="ev-bar">
+        <span class="ev-bar-label">// 1. choose route stop</span>
+        <div class="ev-btn-row">
+          <button type="button" class="ev-btn is-active" data-stop="0">1. Residence 2</button>
+          <button type="button" class="ev-btn" data-stop="1">2. CDU Car Park</button>
+          <button type="button" class="ev-btn" data-stop="2">3. Stuart Hwy / Port</button>
+          <button type="button" class="ev-btn" data-stop="3">4. Defence Gate</button>
+          <button type="button" class="ev-btn" data-stop="4">5. Defence Car Park</button>
+        </div>
+      </div>
+
+      <div class="ev-bar">
+        <span class="ev-bar-label">// 2. toggle controls &amp; cable test</span>
+        <div class="ev-btn-row">
+          <button type="button" class="ev-btn" id="togIsm">ISM-2099/2101 Policy</button>
+          <button type="button" class="ev-btn" id="togTls">TLS Port 8883</button>
+          <button type="button" class="ev-btn" id="togSig">Signed Commands</button>
+          <button type="button" class="ev-btn" id="togCan">Gateway ECU Filter</button>
+          <button type="button" class="ev-btn" id="togCable">Pull Subsea Cable</button>
+        </div>
+      </div>
+
+      <div class="ev-grid">
+        <div class="ev-scene">
+          <img id="evStopImg" src="../assets/trotec%20city%20models/home2.jpeg" alt="Current stop 3 mm MDF model scene">
+          <div class="ev-scene-cap" id="evStopCap">// MODEL SCENE: Stop 1 at Residence 2 (home2.jpeg).</div>
+          <div class="ev-scene-body">
+            <h3 id="evStopTitle">Stop 1: Residence 2 (07:15:00)</h3>
+            <p id="evStopEvent"></p>
+          </div>
+        </div>
+
+        <div class="ev-console">
+          <span class="ev-bar-label">// overseas cloud &amp; wireshark view (198.51.100.20)</span>
+          <pre id="evMqttLog"></pre>
+          <div class="ev-status-box" id="evExposure"></div>
+          <div class="ev-status-box" id="evCmdResult">// Ready: click "Send Overseas UNLOCK" to test the command pipeline at this stop.</div>
+        </div>
+      </div>
+
+      <div class="ev-controls-footer">
+        <span style="font-family:'JetBrains Mono',monospace; font-size:12px;" id="evDoorStatus">SG90 SERVO: LOCKED (0x2A0#0F)</span>
+        <button type="button" class="ev-btn ev-btn-danger" id="btnRemoteUnlock">Send Overseas UNLOCK (ev/EVU-0417/cmd)</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-ev part">
+    <div class="part-header">
+      <span class="part-tag">Workbench pinouts &amp; architecture</span>
+      <span>From Zone Connected EV ute.pdf</span>
+    </div>
+    <h2>Four links in the ute, and why encryption alone does not stop the unlock</h2>
+
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Link / Component</th>
+          <th>Before (Seeded Flaw)</th>
+          <th>Hardware &amp; Wiring Note</th>
+          <th>After (Control)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Phone to Head Unit (Pi Zero 2 WH)</td>
+          <td>Work phone paired via Bluetooth; syncs contacts and cabin audio</td>
+          <td>Factory-reset test Android phone only; never pair a personal or work phone</td>
+          <td><a href="https://www.cyber.gov.au/ism" target="_blank" rel="noopener">ISM-2099, ISM-2100, ISM-2101</a> &amp; PSPF 13.10.3 policy</td>
+        </tr>
+        <tr>
+          <td>Head Unit to Cloud (198.51.100.20)</td>
+          <td>Plain-text MQTT on port 1883 and HTTP uploads on port 8000</td>
+          <td>OpenWrt travel router plays the 4G network outside city switches</td>
+          <td>TLS encryption on port 8883 using the Cyber City CA</td>
+        </tr>
+        <tr>
+          <td>Cloud to Head Unit (ev/EVU-0417/cmd)</td>
+          <td>Unsigned MQTT topic; any publisher can issue UNLOCK</td>
+          <td><code>mosquitto_pub -h 198.51.100.20 -t "ev/EVU-0417/cmd" -m "UNLOCK"</code></td>
+          <td>Digital signature check + timestamp/nonce against replay</td>
+        </tr>
+        <tr>
+          <td>Gateway ECU to CAN Bus (500 kbit/s)</td>
+          <td>Arduino Gateway forwards every serial string onto CAN ID <code>0x2A0</code></td>
+          <td>5 V blue MCP2515 modules go on Arduinos only (never straight to 3.3 V Pi GPIO; Pi 4 uses a dedicated 3.3 V CAN HAT)</td>
+          <td>Gateway ECU allow-list blocking door-lock frames from infotainment</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../index.html">
+        <span class="session-nav-label">&larr; Back to Hub</span>
+        <span class="session-nav-title">Cyber City Darwin: The City at a Glance</span>
+      </a>
+      <a class="session-nav-item next" href="../starlink-satellite/index.html">
+        <span class="session-nav-label">Next Outside-Zone Station &rarr;</span>
+        <span class="session-nav-title">Starlink Satellite Internet over Darwin</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="plate-foot"><picture><source srcset="../../assets/artwork/footer-data-table-monogram.webp" type="image/webp"><img src="../../assets/artwork/footer-data-table-monogram.jpg" alt="A data table beside the NT monogram" loading="lazy"></picture></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../starlink-satellite/index.html">Starlink LEO Satellite Page</a></li>
+          <li><a href="../../simulations/it-cyber/network-architect.html">Network Architect</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation tools</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 &middot; 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="connected-ev.js" defer></script>
+</body>
+</html>

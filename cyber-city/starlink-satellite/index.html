@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Starlink Satellite Internet over Darwin &middot; Cyber City &middot; NTell World Ink</title>
+<meta name="description" content="How an elevated Darwin home on the Cyber City tabletop model connects through ceiling-suspended low Earth orbit satellites to an Australian ground gateway, explained for school visitors.">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  .container-station {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .zone-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #f5f5f7;
+    border: 1px solid rgba(245, 245, 247, 0.38);
+    background: rgba(245, 245, 247, 0.05);
+    padding: 6px 12px;
+    border-radius: 6px;
+    margin-bottom: 18px;
+  }
+
+  .zone-dot-white {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #f5f5f7;
+    border: 1px solid #9b9ba0;
+    flex-shrink: 0;
+  }
+
+  .hero-model-split {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 24px;
+    align-items: center;
+    margin-top: 24px;
+  }
+
+  .hero-model-card {
+    background: var(--bg-2);
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  .hero-model-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .hero-model-caption {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-3);
+    padding: 11px 14px;
+    border-top: 1px solid var(--rule);
+    line-height: 1.55;
+  }
+
+  .part {
+    padding-top: 44px;
+    margin-bottom: 12px;
+  }
+
+  .part-header {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    border-top: 1px solid var(--rule);
+    padding-top: 18px;
+    margin-bottom: 8px;
+  }
+
+  .part-header .part-tag {
+    color: var(--accent);
+    font-weight: 500;
+  }
+
+  .summary {
+    font-size: 17px;
+    line-height: 1.68;
+    color: var(--text);
+    margin: 0 0 14px;
+  }
+
+  .conf {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: var(--text-3);
+    white-space: nowrap;
+  }
+
+  .sim-panel {
+    background: var(--bg-2);
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 26px 0 32px;
+  }
+
+  .sim-toolbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 16px 22px;
+    border-bottom: 1px solid var(--rule);
+    background: var(--bg-3);
+  }
+
+  .sim-toolbar-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .sim-controls {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .sim-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 13px;
+    border-radius: 6px;
+    border: 1px solid var(--rule-2);
+    background: var(--bg);
+    color: var(--text-2);
+    cursor: pointer;
+    transition: border-color 0.2s, color 0.2s, background 0.2s;
+  }
+
+  .sim-btn:hover {
+    border-color: var(--accent);
+    color: var(--text);
+  }
+
+  .sim-btn.is-active {
+    border-color: var(--accent);
+    color: var(--bg);
+    background: var(--accent);
+    font-weight: 500;
+  }
+
+  .sim-canvas-wrap {
+    padding: 18px 20px 10px;
+    background: #080a0c;
+  }
+
+  .sim-canvas-wrap svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .sim-readout {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 1px;
+    background: var(--rule);
+    border-top: 1px solid var(--rule);
+  }
+
+  .sim-metric {
+    background: var(--bg-2);
+    padding: 14px 18px;
+  }
+
+  .sim-metric-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--text-3);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .sim-metric-val {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 13.5px;
+    color: var(--text);
+  }
+
+  .sim-caption {
+    padding: 16px 22px;
+    border-top: 1px solid var(--rule);
+    font-size: 14.5px;
+    color: var(--text-2);
+    line-height: 1.65;
+    background: var(--bg-2);
+  }
+
+  table.ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 14px;
+    margin: 20px 0 28px;
+  }
+
+  table.ref-table th {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    text-align: left;
+    font-weight: 500;
+    padding: 10px 14px 10px 0;
+    border-bottom: 1px solid var(--rule-2);
+  }
+
+  table.ref-table td {
+    padding: 11px 14px 11px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--text-2);
+    vertical-align: top;
+    line-height: 1.6;
+  }
+
+  table.ref-table td:first-child {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+
+  .kid-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin: 24px 0 28px;
+  }
+
+  .kid-card {
+    background: var(--bg-2);
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+    padding: 22px 24px;
+  }
+
+  .kid-card-num {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .kid-card h3 {
+    font-size: 22px;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+
+  .kid-card p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-2);
+    margin: 0;
+  }
+
+  .cutsheet-box {
+    background: #ffffff;
+    border: 1px solid var(--rule-2);
+    border-radius: 12px;
+    padding: 18px;
+    margin: 22px 0 18px;
+  }
+
+  .cutsheet-box img {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+
+  .analyst-aside {
+    background: var(--bg-2);
+    border: 1px solid var(--rule-2);
+    border-left: 2px solid var(--accent);
+    border-radius: 10px;
+    padding: 20px 24px;
+    margin: 24px 0;
+  }
+
+  .analyst-aside .aside-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .analyst-aside p {
+    font-size: 14.5px;
+    line-height: 1.65;
+    margin-bottom: 0;
+  }
+
+  ul.sources {
+    list-style: none;
+    padding: 0;
+    margin: 18px 0;
+  }
+
+  ul.sources li {
+    padding: 10px 0;
+    border-bottom: 1px dotted var(--rule);
+    color: var(--text-2);
+    font-size: 14px;
+    line-height: 1.65;
+  }
+
+  ul.sources li:last-child { border-bottom: none; }
+
+  .checklist-progress {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 820px) {
+    .container-station { padding: 0 20px; }
+    .hero-model-split { grid-template-columns: 1fr; }
+    .sim-readout { grid-template-columns: 1fr 1fr; }
+    .kid-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 520px) {
+    .sim-readout { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../connected-ev/index.html">Connected EV Lab</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-station">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>Starlink Satellite Internet</span>
+  </nav>
+</div>
+
+<section class="page-masthead container-station">
+  <div class="series-label">Cyber City Darwin &middot; Demonstrative Infrastructure Page</div>
+  <div class="zone-chip">
+    <span class="zone-dot-white"></span>
+    <span>White Zone &middot; Outside the City Network &middot; 192.168.1.0/24 via CGNAT to 203.0.113.0/24</span>
+  </div>
+
+  <div class="hero-model-split">
+    <div>
+      <h1>Starlink Satellite Internet over Darwin</h1>
+      <p class="subtitle">How one elevated Darwin home in the residential zone reaches the internet through passing low Earth orbit satellites suspended from the ceiling, with zero seeded vulnerabilities and no link into internal city VLANs.</p>
+
+      <div class="page-meta">
+        <span class="page-meta-item">SITE &middot; <strong>Residence 2 (Elevated Darwin Home)</strong></span>
+        <span class="page-meta-item">CEILING CUTOUTS &middot; <strong>5 to 7 Laser-Cut 3 mm MDF Satellites</strong></span>
+        <span class="page-meta-item">AUDIENCE &middot; <strong>School Visitors &amp; TAFE Networking Intro</strong></span>
+      </div>
+
+      <div class="download-strip">
+        <span class="download-strip-label">// files</span>
+        <a class="btn btn-download" href="../assets/starlink-leo-trotec-batch.svg" download>
+          6-Up Starlink LEO Cut Sheet (.svg)
+        </a>
+        <a class="btn btn-download" href="../assets/Laser%20files/home2-stilt-house-cutsheet.svg" download>
+          Residence 2 Stilt House Cut Sheet (.svg)
+        </a>
+        <a class="btn btn-download" href="../Zone%20Starlink%20satellite%20internet.md" download>
+          Zone Starlink Explainer (.md)
+        </a>
+      </div>
+    </div>
+
+    <figure class="hero-model-card">
+      <img src="../assets/trotec%20city%20models/home2.jpeg" alt="Unpainted and painted 3 mm laser-cut MDF models of Residence 2, an elevated Darwin tropical stilt house with corrugated hipped roof and fan palms">
+      <figcaption class="hero-model-caption">
+        // TROTEC 3 MM MDF MODEL: Residence 2 elevated Darwin stilt house (home2.jpeg). The 18 x 12 mm Dishy mounts on the corrugated roof ridge clear of the palms.
+      </figcaption>
+    </figure>
+  </div>
+</section>
+
+<main class="content-body">
+
+  <section class="container-station" id="visualiser">
+    <div class="section-eyebrow">// interactive sky and topology model</div>
+    <h2>One rooftop dish, six ceiling satellites, one active beam at a time</h2>
+    <p class="summary">Step through a live pass over Darwin (12.46&deg; S) to see how the fixed rooftop dish steers its radio beam electronically from one passing satellite to the next, and how traffic lands back into fibre on the ground.</p>
+
+    <div class="sim-panel">
+      <div class="sim-toolbar">
+        <span class="sim-toolbar-label" id="simModeLabel">// mode: active leo pass over darwin</span>
+        <div class="sim-controls">
+          <button type="button" class="sim-btn is-active" id="btnNextSat">Step Handoff (Next Satellite)</button>
+          <button type="button" class="sim-btn" id="btnLaserHop">Toggle Wet-Season Laser Hop</button>
+          <button type="button" class="sim-btn" id="btnCompareGeo">Compare Geostationary (35,786 km)</button>
+        </div>
+      </div>
+
+      <div class="sim-canvas-wrap">
+        <svg id="starlinkSvg" viewBox="0 0 920 430" role="img" aria-label="Diagram of Cyber City Darwin elevated home connecting to suspended Starlink LEO satellites and an Australian ground gateway">
+          <defs>
+            <pattern id="ceilingGrid" width="40" height="40" patternUnits="userSpaceOnUse">
+              <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#15191e" stroke-width="1"/>
+            </pattern>
+          </defs>
+
+          <rect width="920" height="430" fill="url(#ceilingGrid)"/>
+
+          <line x1="30" y1="26" x2="890" y2="26" stroke="#2a2e35" stroke-width="2" stroke-dasharray="6,4"/>
+          <text x="36" y="18" fill="#6b6b70" font-family="JetBrains Mono, monospace" font-size="10" letter-spacing="1.2">// ROOM CEILING SUSPENSION RAIL (CLEAR 0.25 MM NYLON MONOFILAMENT)</text>
+
+          <g id="geoLayer" opacity="0" pointer-events="none">
+            <path d="M 60 58 Q 460 34 860 58" fill="none" stroke="#6b6b70" stroke-width="1.2" stroke-dasharray="4,4"/>
+            <rect x="372" y="34" width="176" height="26" rx="4" fill="#111114" stroke="#9b9ba0" stroke-width="1"/>
+            <text x="460" y="51" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">GEO SATELLITE: 35,786 KM (~600 MS)</text>
+            <line x1="215" y1="306" x2="450" y2="60" stroke="#6b6b70" stroke-width="1.2" stroke-dasharray="3,5"/>
+            <line x1="470" y1="60" x2="730" y2="322" stroke="#6b6b70" stroke-width="1.2" stroke-dasharray="3,5"/>
+          </g>
+
+          <path d="M 55 152 Q 460 92 865 138" fill="none" stroke="#1f2933" stroke-width="1.5"/>
+          <path d="M 95 190 Q 470 142 855 178" fill="none" stroke="#1a2129" stroke-width="1" stroke-dasharray="4,6"/>
+          <text x="880" y="128" fill="#6b6b70" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="end">LEO SHELL ~550 KM (7.8 KM/S)</text>
+
+          <polygon id="fovCone" points="215,306 58,92 435,92" fill="rgba(26, 201, 201, 0.05)" stroke="rgba(26, 201, 201, 0.24)" stroke-width="1" stroke-dasharray="4,4"/>
+          <text x="86" y="108" fill="#4ddcdc" font-family="JetBrains Mono, monospace" font-size="9.5">110&deg; DISH FIELD OF VIEW (~17-36 SATS IN REAL SKY)</text>
+
+          <line id="uplinkBeam" x1="215" y1="306" x2="230" y2="128" stroke="#1ac9c9" stroke-width="2.6"/>
+          <line id="islBeam" x1="230" y1="128" x2="545" y2="116" stroke="#4ddcdc" stroke-width="2.2" stroke-dasharray="6,4" opacity="0"/>
+          <line id="downlinkBeam" x1="230" y1="128" x2="730" y2="322" stroke="#f5f5f7" stroke-width="2" stroke-dasharray="5,4"/>
+
+          <g class="sat-node" id="sat0" transform="translate(105, 146)">
+            <line x1="-10" y1="-12" x2="-10" y2="-120" stroke="#3a3f47" stroke-width="0.8"/>
+            <line x1="10" y1="-12" x2="10" y2="-120" stroke="#3a3f47" stroke-width="0.8"/>
+            <rect x="-24" y="-4" width="48" height="8" rx="1.5" fill="#17171b" stroke="#9b9ba0" stroke-width="1.2"/>
+            <polygon points="-6,-4 4,-22 16,-22 6,-4" fill="#1f2937" stroke="#9b9ba0" stroke-width="1.1"/>
+            <text x="0" y="18" fill="#6b6b70" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SAT-A (LOW)</text>
+          </g>
+
+          <g class="sat-node" id="sat1" transform="translate(230, 128)">
+            <line x1="-10" y1="-12" x2="-10" y2="-102" stroke="#3a3f47" stroke-width="0.8"/>
+            <line x1="10" y1="-12" x2="10" y2="-102" stroke="#3a3f47" stroke-width="0.8"/>
+            <rect id="sat1Bus" x="-26" y="-4" width="52" height="9" rx="1.5" fill="#1ac9c9" stroke="#f5f5f7" stroke-width="1.4"/>
+            <polygon points="-6,-4 5,-24 18,-24 7,-4" fill="#1e3a5f" stroke="#f5f5f7" stroke-width="1.2"/>
+            <text id="sat1Label" x="0" y="20" fill="#4ddcdc" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">SAT-B [ACTIVE]</text>
+          </g>
+
+          <g class="sat-node" id="sat2" transform="translate(345, 114)">
+            <line x1="-10" y1="-12" x2="-10" y2="-88" stroke="#3a3f47" stroke-width="0.8"/>
+            <line x1="10" y1="-12" x2="10" y2="-88" stroke="#3a3f47" stroke-width="0.8"/>
+            <rect id="sat2Bus" x="-26" y="-4" width="52" height="9" rx="1.5" fill="#17171b" stroke="#9b9ba0" stroke-width="1.2"/>
+            <polygon points="-6,-4 5,-24 18,-24 7,-4" fill="#1f2937" stroke="#9b9ba0" stroke-width="1.1"/>
+            <text id="sat2Label" x="0" y="20" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">SAT-C (NEXT +2M)</text>
+          </g>
+
+          <g class="sat-node" id="sat3" transform="translate(435, 160)">
+            <line x1="-10" y1="-12" x2="-10" y2="-134" stroke="#3a3f47" stroke-width="0.8"/>
+            <line x1="10" y1="-12" x2="10" y2="-134" stroke="#3a3f47" stroke-width="0.8"/>
+            <rect id="sat3Bus" x="-24" y="-4" width="48" height="8" rx="1.5" fill="#17171b" stroke="#9b9ba0" stroke-width="1.2"/>
+            <polygon points="-6,-4 4,-22 16,-22 6,-4" fill="#1f2937" stroke="#9b9ba0" stroke-width="1.1"/>
+            <text id="sat3Label" x="0" y="19" fill="#6b6b70" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SAT-D (SHELL 2)</text>
+          </g>
+
+          <g class="sat-node" id="sat4" transform="translate(565, 118)">
+            <line x1="-10" y1="-12" x2="-10" y2="-92" stroke="#3a3f47" stroke-width="0.8"/>
+            <line x1="10" y1="-12" x2="10" y2="-92" stroke="#3a3f47" stroke-width="0.8"/>
+            <rect id="sat4Bus" x="-26" y="-4" width="52" height="9" rx="1.5" fill="#17171b" stroke="#9b9ba0" stroke-width="1.2"/>
+            <polygon points="-6,-4 5,-24 18,-24 7,-4" fill="#1f2937" stroke="#9b9ba0" stroke-width="1.1"/>
+            <text id="sat4Label" x="0" y="20" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">SAT-E (RELAY)</text>
+          </g>
+
+          <g class="sat-node" id="sat5" transform="translate(745, 134)">
+            <line x1="-10" y1="-12" x2="-10" y2="-108" stroke="#3a3f47" stroke-width="0.8"/>
+            <line x1="10" y1="-12" x2="10" y2="-108" stroke="#3a3f47" stroke-width="0.8"/>
+            <rect x="-24" y="-4" width="48" height="8" rx="1.5" fill="#17171b" stroke="#9b9ba0" stroke-width="1.2"/>
+            <polygon points="-6,-4 4,-22 16,-22 6,-4" fill="#1f2937" stroke="#9b9ba0" stroke-width="1.1"/>
+            <text x="0" y="19" fill="#6b6b70" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">SAT-F (SOUTH)</text>
+          </g>
+
+          <g id="stormLayer" opacity="0">
+            <rect x="385" y="222" width="165" height="44" rx="10" fill="#14181f" stroke="#6b6b70" stroke-width="1" stroke-dasharray="3,3"/>
+            <text x="467" y="242" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">LOCAL TROPICAL DOWNPOUR</text>
+            <text x="467" y="256" fill="#4ddcdc" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">200 GBPS SPACE LASER BYPASSES</text>
+          </g>
+
+          <line x1="30" y1="366" x2="890" y2="366" stroke="#2a2a30" stroke-width="2"/>
+          <text x="36" y="386" fill="#6b6b70" font-family="JetBrains Mono, monospace" font-size="10">// 3.0 M X 1.5 M CYBER CITY TABLETOP SURFACE (WHITE ZONE: OUTSIDE CITY NETWORK)</text>
+
+          <g transform="translate(135, 298)">
+            <line x1="16" y1="42" x2="16" y2="68" stroke="#9b9ba0" stroke-width="3"/>
+            <line x1="48" y1="42" x2="48" y2="68" stroke="#9b9ba0" stroke-width="3"/>
+            <line x1="80" y1="42" x2="80" y2="68" stroke="#9b9ba0" stroke-width="3"/>
+            <rect x="8" y="18" width="80" height="24" fill="#17171b" stroke="#f5f5f7" stroke-width="1.3"/>
+            <polygon points="0,18 20,4 76,4 96,18" fill="#22252a" stroke="#f5f5f7" stroke-width="1.3"/>
+            <line x1="78" y1="8" x2="78" y2="14" stroke="#f5f5f7" stroke-width="1.8"/>
+            <line x1="71" y1="4" x2="87" y2="10" stroke="#1ac9c9" stroke-width="3"/>
+            <text x="48" y="84" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">RESIDENCE 2 (192.168.1.0/24)</text>
+            <text x="48" y="97" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">ROOFTOP DISHY + NAT ROUTER</text>
+          </g>
+
+          <g transform="translate(380, 316)">
+            <rect x="0" y="0" width="185" height="44" rx="5" fill="#111114" stroke="#2a2a30" stroke-width="1.2"/>
+            <text x="92" y="19" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">CITY INTERNAL ZONES (10.X.X.0/24)</text>
+            <text x="92" y="33" fill="#6b6b70" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">NO DIRECT SATELLITE LINK</text>
+          </g>
+
+          <g transform="translate(665, 310)">
+            <rect x="18" y="28" width="96" height="28" rx="4" fill="#17171b" stroke="#f5f5f7" stroke-width="1.3"/>
+            <circle cx="44" cy="20" r="9" fill="#111114" stroke="#f5f5f7" stroke-width="1.3"/>
+            <circle cx="86" cy="20" r="9" fill="#111114" stroke="#f5f5f7" stroke-width="1.3"/>
+            <text x="66" y="46" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5" text-anchor="middle">GATEWAY + FIBRE POP</text>
+            <text x="66" y="74" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10" text-anchor="middle">INTERNET (203.0.113.0/24)</text>
+            <text x="66" y="87" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">EARTH STATION TO TERRESTRIAL FIBRE</text>
+          </g>
+
+          <line x1="683" y1="342" x2="565" y2="342" stroke="#6b6b70" stroke-width="1.2" stroke-dasharray="3,3"/>
+        </svg>
+      </div>
+
+      <div class="sim-readout">
+        <div class="sim-metric">
+          <span class="sim-metric-label">Active Satellite</span>
+          <span class="sim-metric-val" id="valSat">SAT-B (550 km LEO)</span>
+        </div>
+        <div class="sim-metric">
+          <span class="sim-metric-label">Handoff Interval</span>
+          <span class="sim-metric-val" id="valWindow">1.6 to 4.0 min</span>
+        </div>
+        <div class="sim-metric">
+          <span class="sim-metric-label">Typical Round-Trip</span>
+          <span class="sim-metric-val" id="valLatency">25 to 35 ms</span>
+        </div>
+        <div class="sim-metric">
+          <span class="sim-metric-label">Backhaul Path</span>
+          <span class="sim-metric-val" id="valPath">Ku/Ka RF to AU Gateway</span>
+        </div>
+      </div>
+
+      <div class="sim-caption">
+        <strong id="simCaptionLead">Active pass over Darwin: </strong><span id="simCaptionBody">Residence 2's flat phased-array dish steers its radio beam electronically to SAT-B with zero moving parts. Because SAT-B travels at 7.8 km/s (~28,000 km/h), it crosses the dish's 110 degree sky cone in a few minutes before handing the home connection smoothly to SAT-C.</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="feasibility">
+    <div class="part-header">
+      <span class="part-tag">Feasibility &amp; orbital density</span>
+      <span>Darwin latitude 12.46&deg; S</span>
+    </div>
+    <h2>How many satellites sit over Darwin at once, and how many to hang</h2>
+    <p class="summary">Five to seven laser-cut wooden satellites suspended from the ceiling give an honest schematic ratio for a Darwin sky without crowding the 3 m by 1.5 m board.</p>
+
+    <p>SpaceX operates more than 10,000 active Starlink satellites in low Earth orbit, primarily at altitudes around 540 to 570 km (with newer shells approved down to 340 to 480 km) and primary orbital inclinations of 43&deg; and 53&deg; <span class="conf">(high)</span>. Because Walker-Delta orbits bunch together near their turning latitudes (40&deg; to 53&deg; north and south) and spread further apart near the equator, tropical Darwin at 12.46&deg; S sees slightly fewer satellites overhead at any instant than Melbourne or Hobart, while still keeping continuous multi-satellite overlap <span class="conf">(high)</span>.</p>
+
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Sky / Model Layer</th>
+          <th>Real-World Count (2026)</th>
+          <th>Cyber City Tabletop Choice</th>
+          <th>Why It Works for Teaching</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Whole constellation in orbit</td>
+          <td>10,000+ active Starlinks (~11,180 tracked across LEO shells) <span class="conf">(high)</span></td>
+          <td>Not shown whole; represented by orbital track lines</td>
+          <td>Explains why low altitude (550 km vs 35,786 km) needs a moving fleet rather than one parked satellite</td>
+        </tr>
+        <tr>
+          <td>Horizon-to-horizon dome (0&deg; to 90&deg;)</td>
+          <td>~490 total satellites near equatorial/tropical latitudes (~996 above Sydney) <span class="conf">(medium-high)</span></td>
+          <td>2 low cutouts near board edges (SAT-A and SAT-F)</td>
+          <td>Shows satellites rising and setting; most near the horizon sit too low for broadband beams</td>
+        </tr>
+        <tr>
+          <td>Inside Dishy's 110&deg; sky cone (&gt;25&deg; elevation)</td>
+          <td>~17 to 36 Starlink satellites at lower latitudes (24 to 42 at mid-latitudes) <span class="conf">(high)</span></td>
+          <td>5 to 7 suspended MDF cutouts (~1:5 schematic scale)</td>
+          <td>Shows several candidates overhead at once so students see where the next handoff goes</td>
+        </tr>
+        <tr>
+          <td>Active link from one Darwin roof</td>
+          <td>1 serving satellite at any instant; hands off every 1.6 to 4 minutes <span class="conf">(high)</span></td>
+          <td>1 taut clear or pale thread from Residence 2's roof to SAT-B</td>
+          <td>Prevents the common myth that a home dish talks to all overhead satellites at the same time</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="analyst-aside">
+      <span class="aside-label">// why residence 2 fits cleanly with zero network impact</span>
+      <p>In the <a href="https://gemini.google.com/notebook/581a8bb2-9ea3-456e-9e67-45c4d6e1221d" target="_blank" rel="noopener">Cyber City technical manual</a>, all three residences sit outside the city's internal <code>10.zone.site.0/24</code> VLANs. Residence 1 carries the front-door PIR motion sensor and Residence 3 carries the exposed port-forwarded camera, leaving Residence 2 (Jordan's elevated Darwin stilt home at <code>203.0.113.12</code>) free on the roof. Adding a miniature Starlink dish changes nothing in the city's switch ports or exercises: it simply illustrates an alternative physical Layer-1 path from a <code>192.168.1.0/24</code> home router through Carrier-Grade NAT (CGNAT) to the <code>203.0.113.0/24</code> internet cloud.</p>
+    </div>
+  </section>
+
+  <section class="container-station part" id="school-explainer">
+    <div class="part-header">
+      <span class="part-tag">Visitor walkthrough</span>
+      <span>Plain-language explainer for school groups</span>
+    </div>
+    <h2>Four ideas school kids can spot on the model in sixty seconds</h2>
+    <p class="summary">No hacking, no passwords, and no vulnerabilities on this station; just a familiar Territory sight on a roof and how packets get from a tin roof in the Top End to the rest of the world.</p>
+
+    <div class="kid-grid">
+      <div class="kid-card">
+        <span class="kid-card-num">// 01 &middot; the flat dish</span>
+        <h3>It aims a beam without moving</h3>
+        <p>Old satellite dishes look like metal bowls aimed at one fixed spot in the sky. A <a href="https://starlink.com/public-files/specification_sheet_standard.pdf" target="_blank" rel="noopener">Starlink Standard Gen 3 dish</a> is flat and packed with hundreds of tiny antennas (an electronic phased array) that steer the radio beam across a 110&deg; cone in microseconds with no motor at all.</p>
+      </div>
+
+      <div class="kid-card">
+        <span class="kid-card-num">// 02 &middot; passing the baton</span>
+        <h3>Closer means faster, so they cannot sit still</h3>
+        <p>Traditional outback internet satellites sit 35,786 km up so they turn at the same speed as Earth, which adds over half a second of lag. Starlink flies ~65 times closer (~550 km up), cutting lag to ~30 milliseconds, but gravity forces each satellite to race overhead at 28,000 km/h and pass the baton every few minutes.</p>
+      </div>
+
+      <div class="kid-card">
+        <span class="kid-card-num">// 03 &middot; back down to fibre</span>
+        <h3>Satellites are mirrors, not the internet</h3>
+        <p>Websites and videos do not live inside the satellites. Each satellite is a flying relay: it catches the signal from the Darwin roof and beams it straight back down to an <a href="https://birrraus.com/starlink-in-australia/" target="_blank" rel="noopener">Australian Earth station</a> plugged into underground fibre-optic cables, or bounces it sideways by <a href="https://www.eoportal.org/satellite-missions/starlink" target="_blank" rel="noopener">200 Gbps space laser</a> to reach one.</p>
+      </div>
+
+      <div class="kid-card">
+        <span class="kid-card-num">// 04 &middot; territory context</span>
+        <h3>Why you see them on rural NT roofs and utes</h3>
+        <p>Inside suburban Darwin, fibre and 5G carry most homes. Five minutes down the Stuart Highway past Howard Springs, properties sit kilometres from a fibre pit or mobile tower, so a clear view of the sky connects rural homes, cattle stations, and ranger bases the same afternoon the box arrives.</p>
+      </div>
+    </div>
+
+    <div class="checklist-progress" id="checklistStatus">// visitor check-off: 0 of 6 explained</div>
+    <ul class="checklist checklist-interactive" id="starlinkChecklist">
+      <li data-idx="0">Spot the rectangular Starlink dish on Residence 2's corrugated roof and explain why it needs a clear 110&deg; view of the sky rather than sitting under palm fronds.</li>
+      <li data-idx="1">Point to the 5 to 7 wooden satellites above the table and explain that the house only talks to one satellite at any moment while the others wait their turn along the orbit track.</li>
+      <li data-idx="2">Explain why a satellite at 550 km has much less lag (~30 ms) than a geostationary satellite at 35,786 km (~600 ms), and why being that low means it crosses the sky in under ten minutes.</li>
+      <li data-idx="3">Trace the second half of the hop: show that the satellite must hand traffic back down to an Australian ground gateway connected to fibre (or hop by laser to reach one).</li>
+      <li data-idx="4">Check the white zone label: confirm Residence 2 uses private <code>192.168.1.0/24</code> addresses inside the house just like Residences 1 and 3, reaching Cyber City only through the public internet firewall.</li>
+      <li data-idx="5">Inspect the two-piece 3 mm MDF cutout and identify the red cut outline, the black engraved solar cell grid, and the two 2 mm suspension holes that stop it spinning on the ceiling line.</li>
+    </ul>
+  </section>
+
+  <section class="container-station part" id="trotec-build">
+    <div class="part-header">
+      <span class="part-tag">Trotec Speedy 360 build</span>
+      <span>3 mm MDF two-piece batch cut</span>
+    </div>
+    <h2>Cutting multiple LEO satellites and rooftop Dishy kits on one sheet</h2>
+    <p class="summary">Each satellite slots together from two flat 3 mm MDF parts with zero glue, so six ceiling satellites and three miniature rooftop dishes nest into the top third of a single 800 by 500 mm sheet.</p>
+
+    <div class="cutsheet-box">
+      <img src="../assets/starlink-leo-trotec-batch.svg" alt="6-up Trotec Speedy 360 SVG layout showing red hairline cut lines and black engraved solar panel grids for six Starlink LEO satellites and three miniature rooftop dishes">
+    </div>
+
+    <div class="cta-row" style="margin-bottom: 24px;">
+      <a class="btn btn-download" href="../assets/starlink-leo-trotec-batch.svg" download>
+        Download starlink-leo-trotec-batch.svg
+      </a>
+    </div>
+
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Part</th>
+          <th>Real Dimension</th>
+          <th>Model Cut Size (3 mm MDF)</th>
+          <th>Trotec Ruby &amp; Rigging Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Piece A: Solar Array Sail (x6)</td>
+          <td>~12.8 m to 29 m deployed wing <span class="conf">(high)</span></td>
+          <td>170 mm &times; 40 mm (near 1:100 scale)</td>
+          <td><code>#000000</code> engrave for solar cell grid; two <code>2.0 mm</code> top eyelets spaced 126 mm apart so two monofilament drops prevent spinning under air-conditioning vents</td>
+        </tr>
+        <tr>
+          <td>Piece B: Flat Spacecraft Deck (x6)</td>
+          <td>4.1 m &times; 2.7 m V2 Mini flat bus <span class="conf">(high)</span></td>
+          <td>112 mm &times; 42 mm</td>
+          <td><code>3.0 mm &times; 21 mm</code> cross-slot locks perpendicular to Piece A with no PVA glue; engrave circular phased-array apertures facing downward toward the table</td>
+        </tr>
+        <tr>
+          <td>Rooftop Dishy + Kickstand (x3)</td>
+          <td>594 mm &times; 383 mm Standard Gen 3 <span class="conf">(high)</span></td>
+          <td>18 mm &times; 12 mm (3&times; hero scale)</td>
+          <td>True 1:100 would be 5.9 &times; 3.8 mm (too small to recognise); 18 &times; 12 mm matches model-railway detail compression, painted matte off-white with a charcoal rim</td>
+        </tr>
+        <tr>
+          <td>Kerf Test Strip (x1)</td>
+          <td>Test gauge</td>
+          <td>90 mm &times; 26 mm (4 slots)</td>
+          <td>Cut this small gauge first (2.85, 2.95, 3.00, 3.05 mm) alongside afternoon SVG test prints to confirm exact press-fit tightness on CDU's 3 mm MDF stock</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container-station part" id="sources">
+    <div class="part-header">
+      <span class="part-tag">Reference</span>
+      <span>Verified technical and orbital sources</span>
+    </div>
+    <h2>Sources used</h2>
+    <p class="summary">Every orbital count, hardware dimension, and Cyber City addressing rule on this page traces directly to the sources below.</p>
+
+    <ul class="sources">
+      <li><strong>SpaceX / Starlink, <a href="https://starlink.com/public-files/specification_sheet_standard.pdf" target="_blank" rel="noopener">Standard Kit (Gen 3 / V4) Specifications</a>:</strong> panel dimensions (594 &times; 383 &times; 39.7 mm), electronic phased-array antenna, 110&deg; field of view, and Router 3 Wi-Fi 6 / dual Ethernet ports. <span class="conf">(high)</span></li>
+      <li><strong>European Space Agency (ESA) eoPortal, <a href="https://www.eoportal.org/satellite-missions/starlink" target="_blank" rel="noopener">Starlink Satellite Constellation</a> (updated May 2026):</strong> orbital shells (~540 to 570 km primary shells, 43&deg; to 97.6&deg; inclinations), 25 to 35 ms latency, 10,000+ simultaneous satellites milestone (March 2026), and 200 Gbps Optical Inter-Satellite Laser Links (ISLs). <span class="conf">(high)</span></li>
+      <li><strong>PCMag Australia, <a href="https://au.pcmag.com/networking/115691/look-up-heres-how-many-starlink-satellites-are-flying-over-you-right-now-and-its-just-the-beginning" target="_blank" rel="noopener">Here's How Many Starlink Satellites Are Flying Over You Right Now</a> (February 2026):</strong> Carlos Placido NCAT simulations showing 17 to 36 visible satellites inside a dish's sky cone at lower latitudes (24 to 42 at mid-latitudes) and 1.6 to 4 minute per-satellite service windows. <span class="conf">(high)</span></li>
+      <li><strong>Better Internet for Rural, Regional &amp; Remote Australia (BIRRR), <a href="https://birrraus.com/starlink-in-australia/" target="_blank" rel="noopener">Starlink in Australia</a> &amp; <a href="https://starlink.com/support/article/45d1d256-171e-0f67-4895-5d248fa63b66" target="_blank" rel="noopener">Starlink Australian Points of Presence</a>:</strong> Australian CGNAT addressing, licensed SpaceX Earth stations across Australia, and terrestrial fibre handoff via NEXTDC (Perth, Brisbane, Sydney) and Equinix (Melbourne). <span class="conf">(high)</span></li>
+      <li><strong>Jonathan McDowell (Harvard-Smithsonian CfA), <a href="https://planet4589.org/astro/starsim/index.html" target="_blank" rel="noopener">Starlink Spacecraft Dimensions</a> &amp; <a href="https://keeptrack.space/satellite-of-the-day/sotd-2026-11-22" target="_blank" rel="noopener">KeepTrack V2 Mini Catalog</a>:</strong> V2 Mini flat bus (4.1 &times; 2.7 m) and deployed solar array span (12.8 m single-wing / 29 m V2 Mini Optimized). <span class="conf">(high)</span></li>
+      <li><strong>Microburbs <a href="https://www.microburbs.com.au/insights/satellite-view" target="_blank" rel="noopener">Every Satellite Above Australia</a> (November 2026) &amp; <a href="https://www.gadgetreview.com/satellites-now-outnumber-the-stars-you-can-see-above-most-towns" target="_blank" rel="noopener">GadgetReview Orbital Density</a> (November 2026):</strong> ~11,182 working Starlinks globally, ~996 total satellites above Sydney's horizon at a single moment, and ~490 total satellites above equatorial/tropical horizons. <span class="conf">(medium-high)</span></li>
+      <li><strong>CDU TAFE Project Notebook, <a href="https://gemini.google.com/notebook/581a8bb2-9ea3-456e-9e67-45c4d6e1221d" target="_blank" rel="noopener">Trotec Engraver and Cyber CI City Plan</a> (November 2026):</strong> Zone Residences topology (192.168.1.0/24 behind NAT to 203.0.113.11-13), 3 mm MDF Trotec Speedy 360 cut rules, and 1:100 working scale. <span class="conf">(high)</span></li>
+    </ul>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../index.html">
+        <span class="session-nav-label">&larr; Back to Hub</span>
+        <span class="session-nav-title">Cyber City Darwin: The City at a Glance</span>
+      </a>
+      <a class="session-nav-item next" href="../connected-ev/index.html">
+        <span class="session-nav-label">Explore Companion Lab &rarr;</span>
+        <span class="session-nav-title">Connected EV Ute Scenario</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="plate-foot"><picture><source srcset="../../assets/artwork/footer-data-table-monogram.webp" type="image/webp"><img src="../../assets/artwork/footer-data-table-monogram.jpg" alt="A data table beside the NT monogram" loading="lazy"></picture></div>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../connected-ev/index.html">Connected EV Ute Lab</a></li>
+          <li><a href="../../simulations/it-cyber/network-architect.html">Network Architect</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation tools</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 &middot; 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="starlink-satellite.js" defer></script>
+</body>
+</html>
