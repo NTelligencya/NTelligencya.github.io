@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Port of Darwin · Cyber City Darwin · NT World Ink</title>
+<meta name="description" content="Port of Darwin Vital OT station reference for Cyber City Darwin covering VLAN 101, OpenPLC Modbus TCP 502, SG90 boom gate wiring, and ASD CI Fortify isolation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../station-common.css">
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../connected-ev/index.html">Connected EV Lab</a>
+      <a href="../waterfront-carousel/index.html">Carousel</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-station">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>Port of Darwin</span>
+  </nav>
+
+  <section class="station-masthead">
+    <div class="station-kicker">
+      <span class="zone-dot" style="background:var(--zone-ot)"></span>
+      <span>Pink Zone · Vital OT · 10.10.1.0/24 (VLAN 101)</span>
+    </div>
+    <div class="hero-model-split">
+      <div>
+        <h1>Port of Darwin</h1>
+        <p class="station-desc">Freight terminal, container gantry crane, navigation beacons, and SG90 boom gate controlled by OpenPLC on the dedicated Vital OT switch, forming one of the three core precincts in the desk-sized Mini District.</p>
+
+        <div class="station-meta-grid">
+          <div class="station-meta-cell">
+            <span>Subnet &amp; VLAN</span>
+            <strong>10.10.1.0/24 · VLAN 101</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Controllers</span>
+            <strong>PLC .20 · HMI/NTP .10</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>OT Switch</span>
+            <strong>TP-Link TL-SG108E</strong>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-download" href="../assets/Laser%20files/hwy-signs-cutsheet.svg" download>Corridor Signs Cut Sheet (.svg)</a>
+          <a class="btn btn-ghost" href="../../simulations/it-cyber/network-architect.html">Test in Network Architect &rarr;</a>
+        </div>
+      </div>
+
+      <figure class="hero-model-card">
+        <img src="../assets/trotec%20city%20models/port-crane.jpeg" alt="3 mm MDF Port of Darwin container gantry crane and SG90 boom gate schematic wired to Raspberry Pi 4 OpenPLC">
+        <figcaption class="hero-model-caption">
+          // 3 MM MDF BUILD REFERENCE: Layered gantry truss, SG90 boom gate servo plinth, and status LEDs wired to Raspberry Pi 4 OpenPLC (10.10.1.20).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<main class="content-body">
+  <section class="container-station part" id="topology">
+    <div class="part-header">
+      <span class="part-tag">Interactive network topology</span>
+      <span>Click any node or switch topology view</span>
+    </div>
+    <h2>Port crane, HMI, dedicated OT backbone, and firewall boundary</h2>
+    <p class="summary">Modbus TCP on port 502 carries no authentication of its own. Compare the flat before-state against host firewalling and physical pull-cable isolation.</p>
+
+    <div class="topo-panel">
+      <div class="topo-bar">
+        <span class="topo-bar-label">// topology view</span>
+        <div class="topo-btn-group">
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Physical &amp; GPIO Wiring" data-summary="Port PLC (Raspberry Pi 4) drives the SG90 boom servo on PWM GPIO 18 and navigation beacon LEDs on GPIO 17/27, patched directly into Port 2 of the dedicated TP-Link TL-SG108E OT switch.">Physical &amp; GPIO</button>
+          <button type="button" class="topo-btn" data-topomode="logical" data-title="Logical Subnet &amp; VLAN 101" data-summary="10.10.1.0/24 sits inside Vital OT (10.10.x.0/24). Port HMI (.10) polls Port PLC (.20) over TCP 502 and provides local Stratum-10 NTP time when external uplinks are severed.">Subnet &amp; VLAN</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="ASD CI Fortify Isolation" data-summary="Unplugging the single RJ45 coupler on the OT Isolation Plinth disconnects VLANs 101 to 106 from the City Firewall while local HMI-to-PLC crane and gate control keeps running.">CI Fortify Isolation</button>
+        </div>
+      </div>
+
+      <div class="topo-svg-wrap">
+        <svg viewBox="0 0 860 280" role="img" aria-label="Port of Darwin VLAN 101 topology diagram">
+          <!-- Connectors -->
+          <line x1="210" y1="90" x2="340" y2="140" stroke="#f472b6" stroke-width="2" data-layer="all"/>
+          <line x1="210" y1="195" x2="340" y2="140" stroke="#f472b6" stroke-width="2" data-layer="all"/>
+          <line x1="520" y1="140" x2="640" y2="90" stroke="#facc15" stroke-width="2.2" stroke-dasharray="6,4" data-layer="physical logical"/>
+          <line x1="520" y1="140" x2="640" y2="195" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="4,4" data-layer="all"/>
+
+          <!-- CI Fortify Air-Gap Marker -->
+          <g data-show-only="fortify" opacity="0">
+            <rect x="536" y="72" width="94" height="24" rx="4" fill="#26101c" stroke="#f472b6" stroke-width="1.4"/>
+            <text x="583" y="88" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">PLINTH PULLED</text>
+          </g>
+
+          <!-- Nodes -->
+          <g class="topo-node is-selected" data-nodetitle="Port OpenPLC Controller (10.10.1.20)" data-nodedesc="Raspberry Pi 4 running OpenPLC runtime on VLAN 101. Exposes Modbus TCP port 502: Coil 0 toggles wharf navigation beacons, Coil 1 lifts the SG90 boom gate arm.">
+            <rect x="30" y="56" width="180" height="68" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.8"/>
+            <text x="44" y="82" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="11">Port PLC (.1.20)</text>
+            <text x="44" y="100" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">OpenPLC · TCP 502</text>
+            <text x="44" y="114" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">SG90 Servo + Wharf LEDs</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Port HMI &amp; Local NTP (10.10.1.10)" data-nodedesc="Authorised operator station and local NTP clock source inside VLAN 101. Host nftables rules on 10.10.1.20 accept TCP 502 writes solely from 10.10.1.10.">
+            <rect x="30" y="160" width="180" height="68" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.5"/>
+            <text x="44" y="186" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="11">Port HMI (.1.10)</text>
+            <text x="44" y="204" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">ScadaBR + Local NTP</text>
+            <text x="44" y="218" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Sole authorised Modbus peer</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="OT Backbone Switch (10.99.0.2)" data-nodedesc="Dedicated TP-Link TL-SG108E 8-port Easy Smart switch carrying Vital OT VLANs 101 to 106. Port 8 mirrors all OT frames passively to the SOC.">
+            <rect x="340" y="106" width="180" height="68" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.6"/>
+            <text x="354" y="132" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="10.5">OT Switch (TL-SG108E)</text>
+            <text x="354" y="150" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">10.99.0.2 · VLANs 101-106</text>
+            <text x="354" y="164" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Mirror Port 8 -&gt; SOC</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="City Firewall &amp; OT Plinth (10.99.0.1)" data-nodedesc="4-NIC Linux nftables firewall enforcing default-deny between Community (10.30.0.0/16) and Vital OT (10.10.0.0/16), wired via the single-cable physical OT Isolation Plinth.">
+            <rect x="640" y="56" width="190" height="68" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.5"/>
+            <text x="654" y="82" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">City Firewall (.99.1)</text>
+            <text x="654" y="100" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="9.5">OT Plinth + nftables</text>
+            <text x="654" y="114" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Drops UNI-to-OT TCP 502</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="SOC Suricata Mirror Tap (10.20.9.10)" data-nodedesc="Receive-only USB Ethernet adapter on the SOC laptop watching Port 8 of the OT switch. Triggers custom Suricata alert SID 100001 on unauthorised Modbus coil writes.">
+            <rect x="640" y="160" width="190" height="68" rx="6" fill="#13121a" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="654" y="186" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">SOC IDS Tap (.20.9.10)</text>
+            <text x="654" y="204" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="9.5">IP-less Mirror Capture</text>
+            <text x="654" y="218" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Suricata Modbus rule</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="topo-readout">
+        <div class="topo-node-detail">
+          <span class="detail-eyebrow">// selected node</span>
+          <h3 data-role="node-title">Port OpenPLC Controller (10.10.1.20)</h3>
+          <p data-role="node-body">Raspberry Pi 4 running OpenPLC runtime on VLAN 101. Exposes Modbus TCP port 502: Coil 0 toggles wharf navigation beacons, Coil 1 lifts the SG90 boom gate arm.</p>
+        </div>
+        <div class="topo-mode-detail">
+          <span class="detail-eyebrow">// active view explanation</span>
+          <h3 data-role="mode-title">Physical &amp; GPIO Wiring</h3>
+          <p data-role="mode-body">Port PLC (Raspberry Pi 4) drives the SG90 boom servo on PWM GPIO 18 and navigation beacon LEDs on GPIO 17/27, patched directly into Port 2 of the dedicated TP-Link TL-SG108E OT switch.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="hardware">
+    <div class="part-header">
+      <span class="part-tag">Hardware &amp; 3 mm MDF build</span>
+      <span>Mini District core station</span>
+    </div>
+    <h2>Components, pinouts, and laser-cut plinth layout</h2>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Connection / Address</th>
+          <th>Role on the Tabletop</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><a href="https://www.raspberrypi.com/products/raspberry-pi-4-model-b/" target="_blank" rel="noopener">Raspberry Pi 4 Model B</a></td>
+          <td><code>10.10.1.20/24</code> · M2.5 58 &times; 49 mm mounts</td>
+          <td>Runs OpenPLC runtime driving the wharf crane beacons and boom gate servo</td>
+        </tr>
+        <tr>
+          <td>SG90 Micro Servo + 2x 5 mm LEDs</td>
+          <td>Servo PWM <code>GPIO 18</code> (5 V rail) · LEDs <code>GPIO 17, 27</code></td>
+          <td>Physical boom arm lifts immediately when Modbus Coil 1 changes to <code>True</code></td>
+        </tr>
+        <tr>
+          <td><a href="https://www.tp-link.com/au/business-networking/easy-smart-switch/tl-sg108e/" target="_blank" rel="noopener">TP-Link TL-SG108E</a></td>
+          <td><code>10.99.0.2</code> · Port 2 untagged VLAN 101</td>
+          <td>Dedicated Vital OT switch kept physically separate from the shared Core Switch</td>
+        </tr>
+        <tr>
+          <td>3 mm MDF Crane &amp; Approach Signs</td>
+          <td>Trotec Speedy 360 (<code>#ff0000</code> cut, <code>#000000</code> engrave)</td>
+          <td>Layered gantry truss, container stack, servo gatehouse plinth, and <a href="../assets/Laser%20files/hwy-signs-cutsheet.svg" download>Stuart Highway freight approach signs</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container-station part" id="code">
+    <div class="part-header">
+      <span class="part-tag">Lab code snippets</span>
+      <span>Red team proof vs blue team controls</span>
+    </div>
+    <h2>Modbus coil write, host nftables lock-down, and Suricata detection</h2>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// before: unauthenticated modbus coil write</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># From University (10.30.1.105) when firewall is flat:
+# Modbus TCP (port 502) has no authentication; coil 1 opens gate
+python3 -c "
+from pymodbus.client import ModbusTcpClient
+c = ModbusTcpClient('10.10.1.20', port=502)
+c.connect()
+c.write_coil(1, True)
+c.close()
+"</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// after: plc host firewall + suricata rule</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># 1. On Port PLC (10.10.1.20): accept TCP 502 from HMI (.10) only
+sudo nft add rule inet filter input tcp dport 502 ip saddr 10.10.1.10 accept
+sudo nft add rule inet filter input tcp dport 502 log prefix "PORT-MODBUS-DROP: " drop
+
+# 2. On SOC Suricata (/etc/suricata/rules/cybercity.rules):
+alert tcp !10.10.1.10 any -> 10.10.1.20 502 (msg:"CYBERCITY Unauthorised Port Modbus TCP"; sid:100001; rev:1;)</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Station checklist</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>What to build, test, and verify at the Port</h2>
+    <div class="checklist-progress" id="portCheckStatus">// station checklist: 0 of 5 verified</div>
+    <ul class="checklist checklist-interactive" data-storage-key="cc_check_port_v1" data-status-id="portCheckStatus">
+      <li data-idx="0">Mount the SG90 boom gate servo into the 3 mm MDF gatehouse plinth and power its 5 V rail separately from Pi logic pins.</li>
+      <li data-idx="1">Confirm Port PLC (10.10.1.20) and Port HMI (10.10.1.10) communicate on untagged VLAN 101 across the TP-Link TL-SG108E switch.</li>
+      <li data-idx="2">Demonstrate the unsegmented pymodbus coil-1 write on TCP 502, then block Community-to-OT traffic on the City Firewall and PLC host firewall.</li>
+      <li data-idx="3">Trigger Suricata alert SID 100001 on the SOC mirror-port capture adapter and verify the log entry on 10.20.9.10.</li>
+      <li data-idx="4">Pull the physical OT Isolation Plinth coupler (<a href="https://www.cyber.gov.au/publication/ci-fortify-advice-for-isolating-vital-systems" target="_blank" rel="noopener">ASD CI Fortify</a>) and verify local HMI crane and gate control continues uninterrupted.</li>
+    </ul>
+
+    <ul class="sources">
+      <li><strong>Australian Signals Directorate, <a href="https://www.cyber.gov.au/publication/ci-fortify-advice-for-isolating-vital-systems" target="_blank" rel="noopener">CI Fortify: Advice for Isolating Vital Systems</a>:</strong> pre-planned physical and logical isolation so vital operational technology continues safely without external dependencies.</li>
+      <li><strong>Australian Signals Directorate, <a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">Essentials for Operational Technology</a>:</strong> network segmentation, host allow-listing, and passive OT monitoring controls.</li>
+      <li><strong>CDU TAFE Project Notebook, <a href="https://gemini.google.com/notebook/581a8bb2-9ea3-456e-9e67-45c4d6e1221d" target="_blank" rel="noopener">Trotec Engraver and Cyber CI City Plan</a>:</strong> Zone Port of Darwin topology, VLAN 101 addressing, and Mini District supply-chain dependency into Defence.</li>
+    </ul>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../index.html">
+        <span class="session-nav-label">&larr; Back to Hub</span>
+        <span class="session-nav-title">Cyber City Darwin: The City at a Glance</span>
+      </a>
+      <a class="session-nav-item next" href="../power-and-water/index.html">
+        <span class="session-nav-label">Next Vital OT Station &rarr;</span>
+        <span class="session-nav-title">Power and Water: Bagot Road Tower</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../power-and-water/index.html">Power and Water</a></li>
+          <li><a href="../../simulations/it-cyber/network-architect.html">Network Architect</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="../station-common.js" defer></script>
+</body>
+</html>

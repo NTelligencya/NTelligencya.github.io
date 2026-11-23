@@ -9,39 +9,19 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0a0c">
 <title>Connected EV Ute Lab &middot; Cyber City Darwin &middot; NTell World Ink</title>
-<meta name="description" content="Interactive five-stop Connected EV Ute scenario for Cyber City Darwin covering MQTT telemetry, Arduino MCP2515 CAN bus unlocking, and ASD ISM-2099 to ISM-2101 controls.">
+<meta name="description" content="Interactive five-stop Connected EV Ute scenario for Cyber City Darwin covering MQTT telemetry, Arduino MCP2515 CAN bus controls, and ASD ISM-2099 to ISM-2101 enterprise mobility guidelines.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../station-common.css">
 <style>
   .container-ev {
-    max-width: 1040px;
+    max-width: 1080px;
     margin: 0 auto;
     padding: 0 32px;
     position: relative;
     z-index: 1;
-  }
-
-  .zone-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: #f5f5f7;
-    border: 1px solid rgba(245, 245, 247, 0.38);
-    background: rgba(245, 245, 247, 0.05);
-    padding: 6px 12px;
-    border-radius: 6px;
-    margin-bottom: 18px;
-  }
-
-  .zone-dot-white {
-    width: 9px;
-    height: 9px;
-    border-radius: 50%;
-    background: #f5f5f7;
-    border: 1px solid #9b9ba0;
   }
 
   .ev-lab {
@@ -157,6 +137,17 @@
     margin: 0;
   }
 
+  .ev-soc-strip {
+    margin-top: 12px;
+    padding: 9px 12px;
+    border-radius: 6px;
+    background: #0d0f14;
+    border: 1px solid var(--rule-2);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: #a78bfa;
+  }
+
   .ev-console {
     padding: 18px 20px;
     display: flex;
@@ -190,66 +181,94 @@
     justify-content: space-between;
     align-items: center;
     flex-wrap: wrap;
+    gap: 14px;
+  }
+
+  .servo-gauge {
+    display: flex;
+    align-items: center;
     gap: 12px;
   }
 
-  .part {
-    padding-top: 44px;
-    margin-bottom: 12px;
+  .servo-gauge svg {
+    width: 60px;
+    height: 40px;
+    flex-shrink: 0;
   }
 
-  .part-header {
+  .parts-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin: 22px 0 28px;
+  }
+
+  .part-card {
+    background: var(--cc-panel);
+    border: 1px solid var(--cc-border);
+    border-radius: 10px;
+    overflow: hidden;
     display: flex;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 11px;
-    letter-spacing: 0.16em;
-    text-transform: uppercase;
-    color: var(--text-3);
-    border-top: 1px solid var(--rule);
-    padding-top: 18px;
-    margin-bottom: 8px;
+    flex-direction: column;
   }
 
-  .part-header .part-tag { color: var(--accent); font-weight: 500; }
+  .part-card-visual {
+    background: #07090c;
+    border-bottom: 1px solid var(--rule);
+    padding: 0;
+  }
 
-  table.ref-table {
+  .part-card-visual img {
     width: 100%;
-    border-collapse: collapse;
-    font-size: 14px;
-    margin: 20px 0 28px;
+    aspect-ratio: 16 / 9;
+    object-fit: cover;
+    display: block;
   }
 
-  table.ref-table th {
+  .part-card-body {
+    padding: 18px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+  }
+
+  .part-card-eyebrow {
     font-family: 'JetBrains Mono', monospace;
     font-size: 10px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--accent);
-    text-align: left;
-    padding: 10px 14px 10px 0;
-    border-bottom: 1px solid var(--rule-2);
+    color: var(--cc-teal);
   }
 
-  table.ref-table td {
-    padding: 11px 14px 11px 0;
-    border-bottom: 1px solid var(--rule);
-    color: var(--text-2);
-    vertical-align: top;
-    line-height: 1.6;
-  }
-
-  table.ref-table td:first-child {
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 12.5px;
+  .part-card-body h3 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 23px;
+    font-weight: 500;
     color: var(--text);
+    margin: 0;
+  }
+
+  .part-card-body p {
+    font-size: 14px;
+    line-height: 1.62;
+    color: var(--text-2);
+    margin: 0;
+  }
+
+  .part-pin-line {
+    margin-top: auto;
+    padding-top: 10px;
+    border-top: 1px solid var(--rule);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--text-3);
+    line-height: 1.5;
   }
 
   @media (max-width: 860px) {
     .container-ev { padding: 0 20px; }
-    .ev-grid { grid-template-columns: 1fr; }
+    .ev-grid, .parts-grid { grid-template-columns: 1fr; }
     .ev-scene { border-right: none; border-bottom: 1px solid var(--rule); }
   }
 </style>
@@ -265,10 +284,10 @@
     </a>
     <nav class="site-nav">
       <a href="../index.html">Cyber City Hub</a>
+      <a href="../waterfront-carousel/index.html">Carousel</a>
       <a href="../starlink-satellite/index.html">Starlink LEO</a>
       <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
       <a href="../../simulations/index.html">Tools</a>
-      <a href="../../index/index.html">Index</a>
     </nav>
   </div>
 </header>
@@ -279,23 +298,41 @@
     <span class="sep">/</span>
     <a href="../index.html">Cyber City Darwin</a>
     <span class="sep">/</span>
-    <span>Connected EV Ute Lab</span>
+    <span>Connected EV Ute Scenario</span>
   </nav>
 </div>
 
-<section class="page-masthead container-ev">
-  <div class="series-label">Cyber City Darwin &middot; Interactive Station Lab</div>
-  <div class="zone-chip">
-    <span class="zone-dot-white"></span>
-    <span>White Zone &middot; 203.0.113.60 (4G) to Overseas 198.51.100.20 + Internal 500 kbit/s CAN Bus</span>
+<section class="station-masthead container-ev">
+  <div class="station-kicker">
+    <span class="zone-dot" style="background:var(--zone-out); border:1px solid #8a8d96;"></span>
+    <span>Outside the City Network &middot; 203.0.113.60 (4G) to Overseas 198.51.100.20 + 500 kbit/s CAN Bus</span>
   </div>
-  <h1>Connected EV Ute Scenario</h1>
-  <p class="subtitle">Follow Jordan's morning drive from Residence 2 past CDU and the Port to the Defence base car park, toggle ASD ISM-2099 to ISM-2101 and CAN bus controls, and test remote door unlocking.</p>
 
-  <div class="page-meta">
-    <span class="page-meta-item">CONTROLLERS &middot; <strong>Pi Zero 2 WH + 3x Arduino MCP2515 ECUs</strong></span>
-    <span class="page-meta-item">POLICY &middot; <strong>ISM-2099, ISM-2100, ISM-2101 &amp; PSPF 13.10.3</strong></span>
-    <span class="page-meta-item">ACTUATOR &middot; <strong>SG90 Door Servo on CAN ID 0x2A0</strong></span>
+  <div class="hero-model-split">
+    <div>
+      <h1>Connected EV Ute Scenario</h1>
+      <p class="station-desc">Workbench scenario tracing vehicle EVU-0417 across five Darwin stops from Residence 2 to the Defence car park, pairing a Raspberry Pi Zero 2 WH telematics head unit with three Arduino MCP2515 CAN nodes and ASD enterprise mobility controls.</p>
+
+      <div class="station-meta-grid">
+        <div class="station-meta-cell">
+          <span>Telematics Path</span>
+          <strong>203.0.113.60 -&gt; 198.51.100.20</strong>
+        </div>
+        <div class="station-meta-cell">
+          <span>Vehicle Bus</span>
+          <strong>500 kbit/s CAN (ID 0x2A0 / 0x3B0)</strong>
+        </div>
+        <div class="station-meta-cell">
+          <span>ASD Grounding</span>
+          <strong>ISM-2099, ISM-2100 &amp; ISM-2101</strong>
+        </div>
+      </div>
+    </div>
+
+    <figure class="hero-model-card">
+      <img src="../assets/trotec%20city%20models/ev-ute.jpeg" alt="Layered 3 mm MDF dual-cab EV ute cutaway showing rooftop 4G shark-fin, cabin Pi Zero 2 WH head unit, SG90 door lock servo, and rear tray MCP2515 CAN bus">
+      <figcaption class="hero-model-caption">// 3 MM MDF UTE BUILD: Stacked finger-jointed dual-cab profile housing the Pi Zero 2 WH head unit, SG90 door lock servo on D6, and three 8 MHz MCP2515 CAN nodes.</figcaption>
+    </figure>
   </div>
 </section>
 
@@ -333,8 +370,9 @@
           <img id="evStopImg" src="../assets/trotec%20city%20models/home2.jpeg" alt="Current stop 3 mm MDF model scene">
           <div class="ev-scene-cap" id="evStopCap">// MODEL SCENE: Stop 1 at Residence 2 (home2.jpeg).</div>
           <div class="ev-scene-body">
-            <h3 id="evStopTitle">Stop 1: Residence 2 (07:15:00)</h3>
+            <h3 id="evStopTitle">Stop 1: Residence 2 Driveway (07:30:00)</h3>
             <p id="evStopEvent"></p>
+            <div class="ev-soc-strip" id="evSocNote">SOC Mirror Taps: 0 EV packets (4G outside city switches)</div>
           </div>
         </div>
 
@@ -342,31 +380,104 @@
           <span class="ev-bar-label">// overseas cloud &amp; wireshark view (198.51.100.20)</span>
           <pre id="evMqttLog"></pre>
           <div class="ev-status-box" id="evExposure"></div>
-          <div class="ev-status-box" id="evCmdResult">// Ready: click "Send Overseas UNLOCK" to test the command pipeline at this stop.</div>
+          <div class="ev-status-box" id="evCmdResult">// Ready: test either the cloud MQTT command path or the local CAN bench interface below.</div>
         </div>
       </div>
 
       <div class="ev-controls-footer">
-        <span style="font-family:'JetBrains Mono',monospace; font-size:12px;" id="evDoorStatus">SG90 SERVO: LOCKED (0x2A0#0F)</span>
-        <button type="button" class="ev-btn ev-btn-danger" id="btnRemoteUnlock">Send Overseas UNLOCK (ev/EVU-0417/cmd)</button>
+        <div class="servo-gauge">
+          <svg viewBox="0 0 60 40" role="img" aria-label="SG90 door lock servo horn angle">
+            <path d="M 30 6 A 20 20 0 0 1 50 26" fill="none" stroke="#24262b" stroke-width="2" stroke-dasharray="3,2"/>
+            <circle cx="30" cy="26" r="5" fill="#171a21" stroke="#9b9ba0" stroke-width="1.4"/>
+            <line id="evServoHorn" x1="30" y1="26" x2="30" y2="6" stroke="#1ac9c9" stroke-width="3.2" stroke-linecap="round"/>
+          </svg>
+          <span style="font-family:'JetBrains Mono',monospace; font-size:12px;" id="evDoorStatus">SG90 D6: LOCKED (0 deg &middot; 0x2A0#0F)</span>
+        </div>
+        <div class="ev-btn-row">
+          <button type="button" class="ev-btn ev-btn-danger" id="btnRemoteUnlock">Test Cloud MQTT Command (ev/EVU-0417/cmd)</button>
+          <button type="button" class="ev-btn" id="btnCanReplay">Test Local CAN Frame (0x2A0#00)</button>
+          <button type="button" class="ev-btn" id="btnRelock">Reset Lock (0x2A0#0F)</button>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="container-ev part">
+  <!-- HANDS-ON COMPONENT & PINOUT BREAKDOWN -->
+  <section class="container-ev part" id="components">
+    <div class="part-header">
+      <span class="part-tag">Component parts &amp; bench wiring</span>
+      <span>Four hardware assemblies inside the 3 mm MDF ute</span>
+    </div>
+    <h2>Hands-on parts inside EVU-0417</h2>
+    <p class="summary">Each assembly sits on its own M2.5 mounting plate inside the laser-cut ute body so learners can inspect the infotainment Linux environment separately from the 5 V 500 kbit/s CAN twisted pair.</p>
+
+    <div class="parts-grid">
+      <article class="part-card">
+        <div class="part-card-visual">
+          <img src="../assets/trotec%20city%20models/ev-part-headunit.jpeg" alt="Raspberry Pi Zero 2 WH head unit wired to Camera Module 3 and OTG USB microphone" loading="lazy">
+        </div>
+        <div class="part-card-body">
+          <span class="part-card-eyebrow">01 // Infotainment &amp; 4G Uplink</span>
+          <h3>Head Unit: Pi Zero 2 WH + Camera + Mic</h3>
+          <p>A <a href="https://www.raspberrypi.com/products/raspberry-pi-zero-2-w/" target="_blank" rel="noopener">Raspberry Pi Zero 2 WH</a> joins an OpenWrt 4G router on <code>203.0.113.60</code>, driving a <a href="https://www.raspberrypi.com/products/camera-module-3/" target="_blank" rel="noopener">Camera Module 3</a> over CSI and an OTG USB microphone (<code>plughw:1,0</code>) while talking to the Gateway ECU over <code>/dev/ttyUSB0</code> at <code>115200</code> baud.</p>
+          <div class="part-pin-line">WLAN: 203.0.113.60 &middot; CSI: Camera Module 3 &middot; USB: Mic + Serial /dev/ttyUSB0</div>
+        </div>
+      </article>
+
+      <article class="part-card">
+        <div class="part-card-visual">
+          <img src="../assets/trotec%20city%20models/ev-part-mcp2515.jpeg" alt="Arduino Nano wired to 5 V blue MCP2515 8 MHz CAN controller module" loading="lazy">
+        </div>
+        <div class="part-card-body">
+          <span class="part-card-eyebrow">02 // Gateway, Motor &amp; Door ECUs (x3)</span>
+          <h3>Arduino Nano + 5 V MCP2515 (8 MHz)</h3>
+          <p>Three <a href="https://store.arduino.cc/products/arduino-nano" target="_blank" rel="noopener">Arduino Nano</a> boards pair with 5 V blue <a href="https://www.microchip.com/en-us/product/mcp2515" target="_blank" rel="noopener">Microchip MCP2515</a> SPI transceiver modules clocked at <code>MCP_8MHZ</code>. Because the blue TJA1050 transceiver runs at 5 V logic, these modules connect to 5 V Arduinos only and never straight to 3.3 V Raspberry Pi GPIO pins.</p>
+          <div class="part-pin-line">SPI: CS D10, SI D11, SO D12, SCK D13, INT D2 &middot; Bus: 500 kbit/s + 120 &Omega; ends</div>
+        </div>
+      </article>
+
+      <article class="part-card">
+        <div class="part-card-visual">
+          <img src="../assets/trotec%20city%20models/ev-part-sg90-door.jpeg" alt="SG90 micro servo on pin D6 and SSD1306 I2C OLED instrument cluster" loading="lazy">
+        </div>
+        <div class="part-card-body">
+          <span class="part-card-eyebrow">03 // Physical Lock &amp; Cluster Readout</span>
+          <h3>SG90 Door Latch Servo + OLED Cluster</h3>
+          <p>The Door Lock ECU listens for CAN ID <code>0x2A0</code> and drives an SG90 micro servo on PWM pin <code>D6</code> between <code>0 deg</code> (byte 0 = <code>0x0F</code>, locked) and <code>90 deg</code> (byte 0 = <code>0x00</code>, unlocked), while an SSD1306 I2C OLED on <code>A4/A5</code> displays speed frames on <code>0x3B0</code>.</p>
+          <div class="part-pin-line">PWM: Pin D6 (SG90 Latch) &middot; I2C: A4 SDA / A5 SCL &middot; IDs: 0x2A0 &amp; 0x3B0</div>
+        </div>
+      </article>
+
+      <article class="part-card">
+        <div class="part-card-visual">
+          <img src="../assets/trotec%20city%20models/ev-part-canhat.jpeg" alt="Raspberry Pi 4 Model B fitted with 3.3 V Waveshare 2-CH Isolated CAN HAT" loading="lazy">
+        </div>
+        <div class="part-card-body">
+          <span class="part-card-eyebrow">04 // SocketCAN Diagnostic Bench</span>
+          <h3>Pi 4 + 3.3 V Isolated 2-CH CAN HAT</h3>
+          <p>A <a href="https://www.raspberrypi.com/products/raspberry-pi-4-model-b/" target="_blank" rel="noopener">Raspberry Pi 4 Model B</a> with a 3.3 V <a href="https://www.waveshare.com/2-ch-can-hat.htm" target="_blank" rel="noopener">Waveshare 2-CH Isolated CAN HAT</a> connects to the cabin diagnostic header as Linux interface <code>can0</code>, demonstrating why classical CAN 2.0A frames lack sender authentication.</p>
+          <div class="part-pin-line">Linux: ip link set can0 up type can bitrate 500000 &middot; Tools: candump / SocketCAN</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ARCHITECTURE & POLICY TABLE -->
+  <section class="container-ev part" id="controls">
     <div class="part-header">
       <span class="part-tag">Workbench pinouts &amp; architecture</span>
-      <span>From Zone Connected EV ute.pdf</span>
+      <span>Grounded in ASD ISM Enterprise Mobility &amp; Connected Vehicles guidance</span>
     </div>
-    <h2>Four links in the ute, and why encryption alone does not stop the unlock</h2>
+    <h2>Four links in the ute, and why transport encryption alone is not enough</h2>
+    <p class="summary">Inspired by public reporting on connected vehicle telemetry on <a href="https://iview.abc.net.au/show/four-corners" target="_blank" rel="noopener">ABC Four Corners</a> and technical guidance in <a href="https://www.cyber.gov.au/publication/introduction-to-connected-vehicles" target="_blank" rel="noopener">ASD Introduction to Connected Vehicles</a>, the exercise separates policy controls from cryptographic and ECU boundary controls.</p>
 
     <table class="ref-table">
       <thead>
         <tr>
           <th>Link / Component</th>
-          <th>Before (Seeded Flaw)</th>
+          <th>Before (Unconfigured Baseline)</th>
           <th>Hardware &amp; Wiring Note</th>
-          <th>After (Control)</th>
+          <th>After (Hardened Control)</th>
         </tr>
       </thead>
       <tbody>
@@ -374,37 +485,127 @@
           <td>Phone to Head Unit (Pi Zero 2 WH)</td>
           <td>Work phone paired via Bluetooth; syncs contacts and cabin audio</td>
           <td>Factory-reset test Android phone only; never pair a personal or work phone</td>
-          <td><a href="https://www.cyber.gov.au/ism" target="_blank" rel="noopener">ISM-2099, ISM-2100, ISM-2101</a> &amp; PSPF 13.10.3 policy</td>
+          <td><a href="https://www.cyber.gov.au/ism/2026-09/guidelines-for-enterprise-mobility" target="_blank" rel="noopener">ASD ISM-2099, ISM-2100 &amp; ISM-2101</a> enterprise mobility rules</td>
         </tr>
         <tr>
           <td>Head Unit to Cloud (198.51.100.20)</td>
-          <td>Plain-text MQTT on port 1883 and HTTP uploads on port 8000</td>
-          <td>OpenWrt travel router plays the 4G network outside city switches</td>
-          <td>TLS encryption on port 8883 using the Cyber City CA</td>
+          <td>Cleartext MQTT on port 1883 and HTTP uploads on port 8000</td>
+          <td>OpenWrt router simulates the cellular carrier path outside city switches</td>
+          <td>TLS 1.3 on port 8883 verified against the Cyber City internal CA</td>
         </tr>
         <tr>
           <td>Cloud to Head Unit (ev/EVU-0417/cmd)</td>
-          <td>Unsigned MQTT topic; any publisher can issue UNLOCK</td>
-          <td><code>mosquitto_pub -h 198.51.100.20 -t "ev/EVU-0417/cmd" -m "UNLOCK"</code></td>
-          <td>Digital signature check + timestamp/nonce against replay</td>
+          <td>Unauthenticated MQTT command topic accepting unsigned strings</td>
+          <td>Head unit bridges <code>ev/EVU-0417/cmd</code> payloads to <code>/dev/ttyUSB0</code></td>
+          <td>Ed25519 / HMAC command signature verification with timestamp nonce</td>
         </tr>
         <tr>
           <td>Gateway ECU to CAN Bus (500 kbit/s)</td>
-          <td>Arduino Gateway forwards every serial string onto CAN ID <code>0x2A0</code></td>
-          <td>5 V blue MCP2515 modules go on Arduinos only (never straight to 3.3 V Pi GPIO; Pi 4 uses a dedicated 3.3 V CAN HAT)</td>
-          <td>Gateway ECU allow-list blocking door-lock frames from infotainment</td>
+          <td>Gateway Arduino relays serial strings onto actuation ID <code>0x2A0</code></td>
+          <td>5 V MCP2515 on Arduinos only; 120 &Omega; termination at bus ends</td>
+          <td>Gateway ECU allow-list permitting read-only status (<code>0x3B0</code>) only</td>
         </tr>
       </tbody>
     </table>
+
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">gateway_ecu_allowlist.ino // Arduino Nano + MCP2515 (8 MHz)</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre>#include &lt;SPI.h&gt;
+#include &lt;mcp_can.h&gt;
+
+MCP_CAN CAN0(10); // CS on D10, 5 V blue MCP2515 (8 MHz crystal)
+
+void setup() {
+  Serial.begin(115200);
+  CAN0.begin(MCP_ANY, CAN_500KBPS, MCP_8MHZ);
+  CAN0.setMode(MCP_NORMAL);
+}
+
+void loop() {
+  if (Serial.available()) {
+    String cmd = Serial.readStringUntil('\n');
+    cmd.trim();
+    // Hardened Gateway: permit read-only status polling on 0x3B0 only
+    if (cmd == "REQ_SPEED") {
+      byte req[8] = {0x01, 0, 0, 0, 0, 0, 0, 0};
+      CAN0.sendMsgBuf(0x3B0, 0, 8, req);
+    }
+    // Non-allow-listed serial actuation commands toward 0x2A0 are ignored
+  }
+}</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">socketcan_and_mqtt_tls.sh // Pi 4 CAN HAT &amp; Pi Zero TLS</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># 1. Bring up 3.3 V Waveshare Isolated CAN HAT on Pi 4 bench node
+sudo ip link set can0 up type can bitrate 500000
+candump can0,2A0:7FF,3B0:7FF
+
+# 2. Switch Head Unit telemetry from cleartext 1883 to Cyber City CA TLS 8883
+mosquitto_sub -h 198.51.100.20 -p 8883 \
+  --cafile /etc/cybercity/ca.crt \
+  -t "ev/EVU-0417/telemetry" -v</pre>
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSISTENT LEARNING & BUILD CHECKLIST -->
+  <section class="container-ev part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Hands-on checklist</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>Connected EV Ute build and verification checklist</h2>
+
+    <div class="checklist-progress" id="evChecklistStatus">// station checklist: 0 of 8 verified</div>
+    <ul class="checklist checklist-interactive" data-storage-key="cc_check_ev_v2" data-status-id="evChecklistStatus">
+      <li data-idx="0">Laser-cut the 3 mm MDF ute body and confirm M2.5 clearances for the Pi Zero 2 WH head unit and three Arduino Nano + MCP2515 carriers.</li>
+      <li data-idx="1">Verify 5 V blue MCP2515 modules connect only to 5 V Arduino Nanos (CS D10, INT D2, MCP_8MHZ) with 120 &Omega; termination across CAN_H and CAN_L ends.</li>
+      <li data-idx="2">Bring up can0 at 500 kbit/s on the Pi 4 Waveshare 3.3 V Isolated CAN HAT and observe speed frames (0x3B0) and lock state frames (0x2A0) in candump.</li>
+      <li data-idx="3">Step through all five Darwin stops (07:30 Residence 2 to 08:27 Defence Car Park) and confirm why SOC switch mirror ports capture zero EV 4G packets.</li>
+      <li data-idx="4">Map Stop 1 Bluetooth contact sync to ISM-2099, Stop 2 CDU photo capture to ISM-2100, and Stop 3 Port corridor hands-free audio to ISM-2101.</li>
+      <li data-idx="5">Enable TLS on port 8883 and verify transit captures are encrypted while the overseas broker at 198.51.100.20 still decodes telemetry payloads.</li>
+      <li data-idx="6">Enable signed command verification and flash the Gateway ECU allow-list so infotainment serial strings cannot actuate CAN ID 0x2A0.</li>
+      <li data-idx="7">Run the local SocketCAN frame check on 0x2A0 to observe why classical CAN 2.0A lacks frame authentication and requires physical OBD/bus protection.</li>
+    </ul>
+
+    <div class="part-header" style="margin-top: 36px;">
+      <span class="part-tag">All Cyber City stations</span>
+      <span>Jump to any zone or feature page</span>
+    </div>
+    <div class="station-index-grid">
+      <a class="station-index-link" href="../port-of-darwin/index.html"><span class="zone-dot" style="background:var(--zone-ot)"></span>Port of Darwin</a>
+      <a class="station-index-link" href="../power-and-water/index.html"><span class="zone-dot" style="background:var(--zone-ot)"></span>Power &amp; Water</a>
+      <a class="station-index-link" href="../royal-darwin-hospital/index.html"><span class="zone-dot" style="background:var(--zone-ot)"></span>Royal Darwin Hospital</a>
+      <a class="station-index-link" href="../darwinbus-and-airport/index.html"><span class="zone-dot" style="background:var(--zone-ot)"></span>Darwinbus &amp; Airport</a>
+      <a class="station-index-link" href="../defence-base/index.html"><span class="zone-dot" style="background:var(--zone-gov)"></span>Defence Base</a>
+      <a class="station-index-link" href="../parliament-and-police/index.html"><span class="zone-dot" style="background:var(--zone-gov)"></span>Parliament &amp; Police</a>
+      <a class="station-index-link" href="../soc/index.html"><span class="zone-dot" style="background:var(--zone-gov)"></span>Security Operations (SOC)</a>
+      <a class="station-index-link" href="../university/index.html"><span class="zone-dot" style="background:var(--zone-comm)"></span>Charles Darwin University</a>
+      <a class="station-index-link" href="../casuarina-and-supermarket/index.html"><span class="zone-dot" style="background:var(--zone-comm)"></span>Casuarina &amp; Supermarket</a>
+      <a class="station-index-link" href="../waterfront-carousel/index.html"><span class="zone-dot" style="background:var(--zone-comm)"></span>Waterfront Carousel</a>
+      <a class="station-index-link" href="../data-centre/index.html"><span class="zone-dot" style="background:var(--zone-cloud)"></span>Data Centre &amp; CLS</a>
+      <a class="station-index-link" href="../network-core/index.html"><span class="zone-dot" style="background:var(--zone-mgmt)"></span>Network Core &amp; Plinth</a>
+      <a class="station-index-link" href="../residences-and-vendor/index.html"><span class="zone-dot" style="background:var(--zone-out)"></span>Residences &amp; Vendor VPN</a>
+      <a class="station-index-link" href="../starlink-satellite/index.html"><span class="zone-dot" style="background:var(--zone-out)"></span>Starlink LEO Satellites</a>
+      <a class="station-index-link is-current" href="index.html"><span class="zone-dot" style="background:var(--zone-out)"></span>Connected EV Ute</a>
+    </div>
 
     <div class="session-nav" style="max-width:none;">
       <a class="session-nav-item" href="../index.html">
         <span class="session-nav-label">&larr; Back to Hub</span>
         <span class="session-nav-title">Cyber City Darwin: The City at a Glance</span>
       </a>
-      <a class="session-nav-item next" href="../starlink-satellite/index.html">
-        <span class="session-nav-label">Next Outside-Zone Station &rarr;</span>
-        <span class="session-nav-title">Starlink Satellite Internet over Darwin</span>
+      <a class="session-nav-item next" href="../waterfront-carousel/index.html">
+        <span class="session-nav-label">Motorised Build Page &rarr;</span>
+        <span class="session-nav-title">Waterfront Carousel (28BYJ-48 + E-Stop)</span>
       </a>
     </div>
 
@@ -428,6 +629,7 @@
         <h4>// cyber city darwin</h4>
         <ul>
           <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../waterfront-carousel/index.html">Waterfront Carousel</a></li>
           <li><a href="../starlink-satellite/index.html">Starlink LEO Satellite Page</a></li>
           <li><a href="../../simulations/it-cyber/network-architect.html">Network Architect</a></li>
         </ul>
@@ -449,6 +651,7 @@
 </footer>
 
 <script src="../../search.js" defer></script>
+<script src="../station-common.js" defer></script>
 <script src="connected-ev.js" defer></script>
 </body>
 </html>

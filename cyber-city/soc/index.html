@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Security Operations Centre (SOC) · Cyber City Darwin · NT World Ink</title>
+<meta name="description" content="Cyber City Darwin Security Operations Centre station page covering 10.20.9.10 rsyslog UDP 514, IP-less USB Ethernet mirror capture adapters, Suricata rules, and 4G/Starlink visibility blind spots.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../station-common.css">
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../connected-ev/index.html">Connected EV Lab</a>
+      <a href="../waterfront-carousel/index.html">Carousel</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-station">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>Security Operations Centre</span>
+  </nav>
+
+  <section class="station-masthead">
+    <div class="station-kicker">
+      <span class="zone-dot" style="background:var(--zone-gov)"></span>
+      <span>Purple Zone · Government and Defence · 10.20.9.0/24 (VLAN 209)</span>
+    </div>
+    <div class="hero-model-split">
+      <div>
+        <h1>Security Operations Centre (SOC)</h1>
+        <p class="station-desc">Linux analyst laptop beside the tabletop collecting rsyslog events on 10.20.9.10 and passively inspecting both switch mirror ports via IP-less USB Ethernet adapters, while demonstrating what city switches never see.</p>
+
+        <div class="station-meta-grid">
+          <div class="station-meta-cell">
+            <span>SOC Host</span>
+            <strong>10.20.9.10 · VLAN 209</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Passive Taps</span>
+            <strong>2x IP-less USB NICs</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>IDS Engine</span>
+            <strong>Suricata + rsyslog 514</strong>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../../simulations/it-cyber/network-architect.html">Test SOC Probes in Network Architect &rarr;</a>
+          <a class="btn btn-ghost" href="/powerbi-siem/index.html">Power BI SIEM Course &rarr;</a>
+        </div>
+      </div>
+
+      <figure class="hero-model-card">
+        <img src="../assets/trotec%20city%20models/data-centre.jpeg" alt="3 mm MDF monitored facility architecture feeding SOC mirror ports">
+        <figcaption class="hero-model-caption">
+          // PASSIVE TELEMETRY ARCHITECTURE: Two IP-less promiscuous USB Ethernet adapters tap Port 8 (OT Switch) and Port 16 (Core Switch).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<main class="content-body">
+  <section class="container-station part" id="topology">
+    <div class="part-header">
+      <span class="part-tag">Interactive visibility &amp; blind-spot map</span>
+      <span>Click any node or switch topology view</span>
+    </div>
+    <h2>What the SOC sees on switch mirror ports, and what bypasses it completely</h2>
+    <p class="summary">Passive mirror ports capture internal OT Modbus writes and Core Switch VLAN traffic without injecting a single packet into Vital OT, yet traffic over 4G cellular and Starlink LEO never crosses a city switch.</p>
+
+    <div class="topo-panel">
+      <div class="topo-bar">
+        <span class="topo-bar-label">// visibility view</span>
+        <div class="topo-btn-group">
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Passive Mirror Taps (Zero IP on Capture NICs)" data-summary="eth_tap_ot watches Port 8 of TL-SG108E and eth_tap_core watches Port 16 of TL-SG116E with IPv4 and IPv6 disabled so an attacker on the wire cannot address the SOC via its capture ports.">Mirror Taps</button>
+          <button type="button" class="topo-btn" data-topomode="logical" data-title="Forwarded Syslog (UDP 514 to 10.20.9.10)" data-summary="City Firewall nftables drops, Defence Gate PIR events (10.20.1.30), and Jump Host SSH MFA logs stream over UDP 514 to 10.20.9.10.">Syslog Plane</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="Out-of-Band Blind Spots (4G EV &amp; Starlink)" data-summary="Jordan's Connected EV (203.0.113.60 over 4G) and Residence 2 (Starlink LEO dish) bypass city switches entirely. The SOC sees the physical Defence gate PIR trigger, yet zero EV MQTT packets.">SOC Blind Spots</button>
+        </div>
+      </div>
+
+      <div class="topo-svg-wrap">
+        <svg viewBox="0 0 860 280" role="img" aria-label="SOC mirror taps and out-of-band blind spots">
+          <line x1="230" y1="68" x2="385" y2="115" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="4,3" data-layer="physical logical"/>
+          <line x1="230" y1="145" x2="385" y2="135" stroke="#facc15" stroke-width="1.8" stroke-dasharray="4,3" data-layer="physical logical"/>
+          <line x1="230" y1="222" x2="645" y2="222" stroke="#f5f5f7" stroke-width="1.8" stroke-dasharray="5,4" data-layer="fortify"/>
+
+          <g data-show-only="fortify" opacity="0">
+            <rect x="365" y="206" width="245" height="28" rx="4" fill="#18151d" stroke="#f5f5f7" stroke-width="1.3"/>
+            <text x="487" y="224" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">4G &amp; STARLINK BYPASS CITY MIRROR PORTS</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="OT Switch Mirror Port 8 (TL-SG108E)" data-nodedesc="Copies all Vital OT frames (VLANs 101 to 106) one-way into eth_tap_ot. Detects rogue Modbus TCP 502 coil/register writes.">
+            <rect x="25" y="38" width="205" height="60" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.5"/>
+            <text x="39" y="63" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">OT Mirror (Port 8)</text>
+            <text x="39" y="81" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">Modbus &amp; BMS inspection</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Core Switch Mirror Port 16 + Firewall Logs" data-nodedesc="Copies Gov/Community/Cloud trunk traffic into eth_tap_core while firewall nftables drops and Defence PIR logs stream to 10.20.9.10:514.">
+            <rect x="25" y="114" width="205" height="60" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.5"/>
+            <text x="39" y="139" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Core Mirror + Syslog</text>
+            <text x="39" y="157" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="9.5">Port 16 + UDP 514</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Connected EV (4G) &amp; Starlink Home" data-nodedesc="Traffic leaves via mobile AP (203.0.113.60) or ceiling LEO dish straight to public/overseas space without traversing city switches.">
+            <rect x="25" y="192" width="205" height="60" rx="6" fill="#141518" stroke="#f5f5f7" stroke-width="1.5"/>
+            <text x="39" y="217" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">4G EV &amp; Starlink Dish</text>
+            <text x="39" y="235" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5">0 packets on SOC taps</text>
+          </g>
+
+          <g class="topo-node is-selected" data-nodetitle="SOC Analyst Host (10.20.9.10)" data-nodedesc="Management NIC on VLAN 209 (10.20.9.10) receives rsyslog, while two USB Ethernet adapters run IP-less in promiscuous mode under Suricata.">
+            <rect x="385" y="54" width="235" height="120" rx="6" fill="#13121a" stroke="#a78bfa" stroke-width="1.8"/>
+            <text x="401" y="82" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="11">SOC Laptop (10.20.9.10)</text>
+            <text x="401" y="102" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">eth0: VLAN 209 (rsyslog 514)</text>
+            <text x="401" y="120" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">enx_ot: promisc, no IP</text>
+            <text x="401" y="138" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">enx_core: promisc, no IP</text>
+            <text x="401" y="156" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="9">6 custom Suricata rules</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Overseas Cloud (198.51.100.20)" data-nodedesc="Receives EV telemetry directly across the Internet/CLS path, completely outside the SOC's internal switch visibility.">
+            <rect x="645" y="192" width="190" height="60" rx="6" fill="#141518" stroke="#f5f5f7" stroke-width="1.5"/>
+            <text x="659" y="217" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Overseas (.100.20)</text>
+            <text x="659" y="235" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5">Direct cellular sink</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="topo-readout">
+        <div class="topo-node-detail">
+          <span class="detail-eyebrow">// selected node</span>
+          <h3 data-role="node-title">SOC Analyst Host (10.20.9.10)</h3>
+          <p data-role="node-body">Management NIC on VLAN 209 (10.20.9.10) receives rsyslog, while two USB Ethernet adapters run IP-less in promiscuous mode under Suricata.</p>
+        </div>
+        <div class="topo-mode-detail">
+          <span class="detail-eyebrow">// active view explanation</span>
+          <h3 data-role="mode-title">Passive Mirror Taps (Zero IP on Capture NICs)</h3>
+          <p data-role="mode-body">eth_tap_ot watches Port 8 of TL-SG108E and eth_tap_core watches Port 16 of TL-SG116E with IPv4 and IPv6 disabled so an attacker on the wire cannot address the SOC via its capture ports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="code">
+    <div class="part-header">
+      <span class="part-tag">Lab code snippets</span>
+      <span>IP-less capture NIC setup &amp; Suricata custom rules</span>
+    </div>
+    <h2>Bringing up silent mirror capture adapters and watching Suricata</h2>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// ip-less promiscuous capture nic configuration</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># Bring up both USB capture NICs with zero IPv4/IPv6 addresses
+for nic in enx_ot enx_core; do
+  sudo ip addr flush dev "$nic"
+  sudo sysctl -w "net.ipv6.conf.$nic.disable_ipv6=1"
+  sudo ip link set "$nic" promisc on arp off up
+done</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// /etc/suricata/rules/cybercity.rules (ot &amp; retail)</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># Alert on unauthorised Port PLC or Supermarket freezer Modbus writes
+alert tcp !10.10.1.10 any -&gt; 10.10.1.20 502 (msg:"CYBERCITY Rogue Port Modbus"; sid:100001; rev:1;)
+alert tcp !10.30.3.10 any -&gt; 10.30.3.20 502 (msg:"CYBERCITY Rogue Freezer Defrost Write"; sid:100002; rev:1;)
+
+# Watch live alerts alongside UDP 514 rsyslog
+sudo tail -f /var/log/suricata/fast.log /var/log/cybercity-remote.log</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Station checklist</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>SOC telemetry and blind-spot verification checklist</h2>
+    <div class="checklist-progress" id="socCheckStatus">// station checklist: 0 of 4 verified</div>
+    <ul class="checklist checklist-interactive" data-storage-key="cc_check_soc_v1" data-status-id="socCheckStatus">
+      <li data-idx="0">Enable port mirroring on TL-SG108E (Port 8) and TL-SG116E (Port 16) into the two IP-less USB capture adapters on 10.20.9.10 (<a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">ASD Essentials for OT DET-04</a>).</li>
+      <li data-idx="1">Verify with ip addr show that neither capture adapter holds an IPv4 or IPv6 link-local address.</li>
+      <li data-idx="2">Confirm UDP 514 rsyslog events arrive from the City Firewall (10.99.0.1) and Defence Gate PIR (10.20.1.30).</li>
+      <li data-idx="3">Explain why Connected EV cellular traffic (203.0.113.60) and Residence 2 Starlink traffic never appear in Suricata captures.</li>
+    </ul>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../parliament-and-police/index.html">
+        <span class="session-nav-label">&larr; Previous Station</span>
+        <span class="session-nav-title">NT Parliament House and Police</span>
+      </a>
+      <a class="session-nav-item next" href="../university/index.html">
+        <span class="session-nav-label">Next Zone (Community) &rarr;</span>
+        <span class="session-nav-title">Charles Darwin University and DMZ</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../university/index.html">Charles Darwin University</a></li>
+          <li><a href="/powerbi-siem/index.html">Power BI SIEM Course</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="../station-common.js" defer></script>
+</body>
+</html>

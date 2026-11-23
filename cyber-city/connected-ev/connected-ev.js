@@ -4,78 +4,88 @@
   var STOPS = [
     {
       idx: 0,
-      name: 'Stop 1: Residence 2 (Howard Springs Fringe)',
-      time: '07:15:00',
-      lat: '-12.4824',
-      lon: '131.0412',
+      name: 'Stop 1: Residence 2 Driveway',
+      time: '07:30:00',
+      lat: '-12.3790',
+      lon: '130.8760',
       speed: 0,
+      ismControl: 'ISM-2099 (Bluetooth phone pairing)',
+      socNote: 'SOC Mirror Taps: 0 EV packets (4G outside city switches)',
       img: '../assets/trotec%20city%20models/home2.jpeg',
-      imgCaption: 'Stop 1 at Residence 2 (home2.jpeg): Jordan pairs a work phone with the new EV ute in the driveway.',
-      event: 'Jordan pairs a work phone over Bluetooth before backing out of Residence 2. Contacts and recent message previews sync into the head unit.',
-      leakPhone: 'Work contact list (48 Defence & contractor numbers) + calendar preview uploaded to 198.51.100.20:8000',
-      leakMedia: 'Driveway cabin snapshot + 5s mic sample uploaded over plain HTTP'
+      imgCaption: 'Stop 1 at Residence 2 (home2.jpeg): Jordan pairs a work phone over Bluetooth before backing out.',
+      event: 'Jordan pairs a work phone over Bluetooth in the Residence 2 driveway. Contacts, call history, and calendar previews sync into the Pi Zero 2 WH head unit.',
+      leakPhone: 'Work contact list (48 Defence & contractor numbers) synced on pair_phone and POSTed to 198.51.100.20:8000',
+      leakMedia: 'Initial ignition GPS fix (-12.3790, 130.8760) published to ev/EVU-0417/telemetry'
     },
     {
       idx: 1,
       name: 'Stop 2: Charles Darwin University Car Park',
-      time: '07:31:20',
-      lat: '-12.3721',
-      lon: '130.8689',
+      time: '07:41:00',
+      lat: '-12.3720',
+      lon: '130.8690',
       speed: 0,
+      ismControl: 'ISM-2100 (Cabin & perimeter optical capture)',
+      socNote: 'SOC Mirror Taps: 0 EV packets (ute uses built-in 4G, not CDU Wi-Fi)',
       img: '../assets/trotec%20city%20models/Uni-front-entrance.png',
-      imgCaption: 'Stop 2 at CDU campus (Uni-front-entrance.png): telemetry continues over 4G independent of campus Wi-Fi.',
-      event: 'Jordan drops off equipment at CDU. Even without joining campus Wi-Fi, the ute\'s built-in 4G modem publishes MQTT location packets every 3 seconds.',
-      leakPhone: 'Paired phone identifier "Jordan work" tagged on every GPS coordinate',
-      leakMedia: 'Hands-free call metadata and 5s cabin audio clip uploaded in plain text'
+      imgCaption: 'Stop 2 at CDU car park (Uni-front-entrance.png): cabin_photo event uploads over 4G.',
+      event: 'Jordan pauses at the CDU campus car park. Camera Module 3 triggers a cabin/windscreen snapshot (`cabin_photo`) and uploads it over 4G without ever touching campus VLAN 301.',
+      leakPhone: 'Paired device ID "Jordan_Work" attached to campus stop coordinates',
+      leakMedia: 'JPEG frame from Camera Module 3 uploaded over plain HTTP to 198.51.100.20:8000/upload'
     },
     {
       idx: 2,
-      name: 'Stop 3: Stuart Highway & Port Approach',
-      time: '07:44:05',
-      lat: '-12.4634',
-      lon: '130.8456',
-      speed: 62,
+      name: 'Stop 3: Port of Darwin Corridor',
+      time: '07:58:00',
+      lat: '-12.4690',
+      lon: '130.8480',
+      speed: 40,
+      ismControl: 'ISM-2101 (Hands-free cabin audio)',
+      socNote: 'SOC Mirror Taps: 0 EV packets (cellular path bypasses OT & Core switches)',
       img: '../assets/trotec%20city%20models/Hwy-signs.png',
-      imgCaption: 'Stop 3 along the Stuart Highway corridor (Hwy-signs.png) passing the Port supply route.',
-      event: 'Cruising past the Stuart Highway signage toward the Port and Defence precinct. Repeating this route daily builds an exact contractor pattern-of-life.',
-      leakPhone: 'Route timing correlation linking Residence 2, CDU, and Port corridor',
-      leakMedia: 'Continuous speed and heading stream over unencrypted MQTT port 1883'
+      imgCaption: 'Stop 3 passing Stuart Highway / Port approach (Hwy-signs.png) at 40 km/h.',
+      event: 'Driving past the Port of Darwin supply corridor at 40 km/h, Jordan takes a hands-free work call. The OTG USB microphone (`plughw:1,0`) captures a 5-second voice-assistant audio sample (`cabin_audio`).',
+      leakPhone: 'Active call metadata + daily commute pattern linking Residence 2, CDU, and Port',
+      leakMedia: '5s WAV clip from USB mic (`cabin_audio`) POSTed to 198.51.100.20:8000'
     },
     {
       idx: 3,
-      name: 'Stop 4: Defence Base Gatehouse',
-      time: '07:52:10',
-      lat: '-12.4288',
-      lon: '130.8920',
+      name: 'Stop 4: Defence Base Gatehouse (Dual Detection)',
+      time: '08:25:00',
+      lat: '-12.4150',
+      lon: '130.8770',
       speed: 5,
+      ismControl: 'ISM-2100 & Dual Detection Contrast',
+      socNote: 'SOC sees Gate PIR UDP 514 (10.20.1.30), yet 0 EV 4G packets!',
       img: '../assets/trotec%20city%20models/police-vehicle.jpeg',
-      imgCaption: 'Stop 4 at the hardened Government & Defence perimeter (police-vehicle.jpeg fleet aesthetic).',
-      event: 'Gate PIR sensor (10.20.1.30) logs the arrival to the SOC, while the ute simultaneously uploads a gatehouse photo and GPS fix to 198.51.100.20.',
-      leakPhone: 'Arrival timestamp at restricted Defence perimeter tied to "Jordan work"',
-      leakMedia: 'Cabin camera frame looking past the gatehouse + pass-check conversation audio'
+      imgCaption: 'Stop 4 at Defence Base gatehouse (08:25:00): physical PIR logs to SOC while 4G GPS streams overseas.',
+      event: 'Approaching the Defence gatehouse at 5 km/h. Gate PIR (`10.20.1.30`) sends UDP 514 syslog to SOC (`10.20.9.10`), while the ute simultaneously streams gatehouse coordinates to Overseas (`198.51.100.20`).',
+      leakPhone: 'Restricted Defence gate arrival timestamp correlated with "Jordan_Work"',
+      leakMedia: 'Gatehouse pass-check audio & camera frame sent via 203.0.113.250 Subsea CLS'
     },
     {
       idx: 4,
-      name: 'Stop 5: Defence Base Car Park (Remote Unlock)',
-      time: '07:56:40',
-      lat: '-12.4295',
-      lon: '130.8944',
+      name: 'Stop 5: Defence Base Car Park (Remote Unlock & CAN)',
+      time: '08:27:00',
+      lat: '-12.4152',
+      lon: '130.8772',
       speed: 0,
+      ismControl: 'ISM-2099 to ISM-2101 + Remote Actuation',
+      socNote: 'SOC Mirror Taps: 0 packets (inbound MQTT UNLOCK arrives over 4G)',
       img: '../assets/trotec%20city%20models/data-centre.jpeg',
-      imgCaption: 'Stop 5 parked inside Defence: traffic crosses the Cable Landing Station (data-centre.jpeg) to 198.51.100.20 without touching Defence switches.',
-      event: 'Parked inside the base. The Defence firewall blocks external scans, and the SOC sees nothing on its mirror ports, yet the overseas broker has a live command channel straight into the ute.',
-      leakPhone: 'Exact internal parking bay coordinates + paired work phone presence',
-      leakMedia: 'Ready to receive remote MQTT topic ev/EVU-0417/cmd -> USB serial -> CAN ID 0x2A0'
+      imgCaption: 'Stop 5 parked inside Defence (-12.4152, 130.8772): live overseas MQTT -> CAN 0x2A0 channel.',
+      event: 'Parked inside the hardened Defence enclave (`10.20.1.0/24`). External scans against Defence fail completely, yet the ute holds an outbound 4G MQTT subscription to `ev/EVU-0417/cmd` on `198.51.100.20`.',
+      leakPhone: 'Internal Defence car park bay coordinates + paired phone presence',
+      leakMedia: 'Subscribed to ev/EVU-0417/cmd -> /dev/ttyUSB0 (115200) -> Gateway ECU -> CAN ID 0x2A0'
     }
   ];
 
   var state = {
     stopIdx: 0,
-    ismPolicy: false,   // ISM-2099, 2100, 2101
-    tlsMqtt: false,     // Port 8883 TLS
-    signedCmd: false,   // Signed command + anti-replay
-    canFilter: false,   // Gateway ECU allow-list
-    cablePulled: false, // Subsea CLS unplugged
+    ismPolicy: false,
+    tlsMqtt: false,
+    signedCmd: false,
+    canFilter: false,
+    cablePulled: false,
     doorUnlocked: false
   };
 
@@ -86,6 +96,8 @@
   var elMqttLog = document.getElementById('evMqttLog');
   var elExposure = document.getElementById('evExposure');
   var elDoorStatus = document.getElementById('evDoorStatus');
+  var elSocNote = document.getElementById('evSocNote');
+  var elServoHorn = document.getElementById('evServoHorn');
   var elCmdResult = document.getElementById('evCmdResult');
 
   function render() {
@@ -94,38 +106,64 @@
     elStopEvent.textContent = s.event;
     elStopImg.setAttribute('src', s.img);
     elStopCap.textContent = '// MODEL SCENE: ' + s.imgCaption;
+    elSocNote.textContent = s.socNote;
 
     document.querySelectorAll('[data-stop]').forEach(function (btn) {
       btn.classList.toggle('is-active', parseInt(btn.getAttribute('data-stop'), 10) === state.stopIdx);
     });
 
-    var phoneField = state.ismPolicy ? 'null (ISM-2099: work phone never paired)' : '"Jordan work"';
-    var jsonLine = '{"vehicle_id": "EVU-0417", "time": "' + s.time + '", "lat": ' + s.lat + ', "lon": ' + s.lon + ', "speed_kmh": ' + s.speed + ', "paired_phone": ' + phoneField + '}';
+    var phoneField = state.ismPolicy ? 'null' : '"Jordan_Work"';
+    var jsonLine = '{"vehicle_id":"EVU-0417","time":"' + s.time + '","lat":' + s.lat + ',"lon":' + s.lon + ',"speed_kmh":' + s.speed + ',"paired_phone":' + phoneField + '}';
 
     if (state.cablePulled) {
-      elMqttLog.textContent = '// SUBSEA CABLE UNPLUGGED AT 203.0.113.250 <-> 198.51.100.1\nConnection to overseas broker 198.51.100.20 timed out.\nLocal CAN bus (500 kbit/s): ONLINE. Ute continues driving normally.';
-      elExposure.textContent = 'Overseas link severed at the Cable Landing Station. Zero packets reach 198.51.100.20, while local driving controls keep working.';
+      elMqttLog.textContent =
+        '// SUBSEA CABLE UNPLUGGED AT CLS 203.0.113.250 <-> 198.51.100.1\n' +
+        'MQTT broker 198.51.100.20: unreachable (timeout)\n' +
+        'can0 (500 kbit/s): (000.004) can0 3B0#00' + (s.speed < 16 ? '0' : '') + s.speed.toString(16).toUpperCase() + '000000000000 [Local ECU bus normal]';
+      elExposure.textContent = 'Subsea link physically disconnected at the Data Centre CLS. Zero telemetry reaches 198.51.100.20, while local CAN bus driving and dashboard gauges keep operating.';
     } else if (state.tlsMqtt) {
-      elMqttLog.textContent = '// WIRESHARK CAPTURE ON 203.0.113.60 -> 198.51.100.20:8883 (TLS 1.3)\n[Encrypted Application Data: 184 bytes]\n\n// Manufacturer server still receives:\n' + jsonLine;
+      elMqttLog.textContent =
+        '// TRANSIT CAPTURE ON 203.0.113.60 -> 198.51.100.20:8883 (TLS 1.3)\n' +
+        'Application Data: [192 bytes encrypted via Cyber City CA]\n\n' +
+        '// DECODED ON OVERSEAS BROKER 198.51.100.20:\n' + jsonLine;
       elExposure.textContent = state.ismPolicy
-        ? 'Wire eavesdroppers see encrypted TLS bytes only, and ISM-2099/2100/2101 kept work contacts and sensitive conversations out of the cabin. Note: the manufacturer still learns vehicle GPS unless mobile connectivity is disabled.'
-        : 'TLS hides traffic from local packet capture on the wire, yet the overseas manufacturer server still receives ' + s.leakPhone + '. Policy (ISM-2099/2100/2101) is required alongside encryption.';
+        ? 'Transit sniffing is blocked by TLS 8883, and ' + s.ismControl + ' kept work phone contacts and sensitive cabin talk out of the ute. Note: the overseas broker itself still receives vehicle GPS coordinates.'
+        : 'TLS 8883 hides packets from local Wireshark capture, yet the overseas broker still receives ' + s.leakPhone + '. Apply ' + s.ismControl + ' alongside encryption.';
     } else {
-      elMqttLog.textContent = '// PLAIN-TEXT MQTT PUBLISH ON PORT 1883 (ev/EVU-0417/telemetry)\n' + jsonLine + '\n\n// HTTP POST 198.51.100.20:8000\n' + (state.ismPolicy ? 'Cabin conversation held outside vehicle (ISM-2101); no work phone synced (ISM-2099).' : s.leakPhone + ' | ' + s.leakMedia);
+      elMqttLog.textContent =
+        '// CLEARTEXT MQTT PUBLISH 198.51.100.20:1883 (ev/EVU-0417/telemetry)\n' +
+        jsonLine + '\n\n' +
+        '// CLEARTEXT HTTP POST 198.51.100.20:8000\n' +
+        (state.ismPolicy ? 'No work phone paired; cabin audio/photo disabled under ' + s.ismControl + '.' : s.leakPhone + '\n' + s.leakMedia);
       elExposure.textContent = state.ismPolicy
-        ? 'ISM-2099/2100/2101 prevented work phone contacts and classified talk entering the ute, though vehicle GPS still crosses port 1883 in plain text.'
-        : 'HIGH EXPOSURE: Anyone capturing on the mobile/ISP path AND the overseas server reads GPS, ' + s.leakPhone + ', cabin photo, and microphone audio.';
+        ? s.ismControl + ' prevented work phone contacts and classified talk entering the cabin, though GPS coordinates still cross port 1883 in cleartext.'
+        : 'FULL EXPOSURE (' + s.ismControl + '): Transit eavesdroppers AND 198.51.100.20 read GPS, ' + s.leakPhone + ', and cabin media.';
     }
 
-    elDoorStatus.textContent = state.doorUnlocked ? 'SG90 SERVO: UNLOCKED (0x2A0#00)' : 'SG90 SERVO: LOCKED (0x2A0#0F)';
-    elDoorStatus.style.color = state.doorUnlocked ? '#f472b6' : '#4ddcdc';
+    if (state.doorUnlocked) {
+      elDoorStatus.textContent = 'SG90 D6: UNLOCKED (90 deg · 0x2A0#00)';
+      elDoorStatus.style.color = '#f472b6';
+      if (elServoHorn) {
+        elServoHorn.setAttribute('x2', '52');
+        elServoHorn.setAttribute('y2', '26');
+        elServoHorn.setAttribute('stroke', '#f472b6');
+      }
+    } else {
+      elDoorStatus.textContent = 'SG90 D6: LOCKED (0 deg · 0x2A0#0F)';
+      elDoorStatus.style.color = '#59e0df';
+      if (elServoHorn) {
+        elServoHorn.setAttribute('x2', '30');
+        elServoHorn.setAttribute('y2', '6');
+        elServoHorn.setAttribute('stroke', '#1ac9c9');
+      }
+    }
   }
 
   document.querySelectorAll('[data-stop]').forEach(function (btn) {
     btn.addEventListener('click', function () {
       state.stopIdx = parseInt(btn.getAttribute('data-stop'), 10);
       state.doorUnlocked = false;
-      elCmdResult.textContent = '// Ready: click "Send Overseas UNLOCK" to test the command pipeline at this stop.';
+      elCmdResult.textContent = '// Ready: test either an Overseas MQTT UNLOCK or a local CAN bus replay below.';
       render();
     });
   });
@@ -149,17 +187,29 @@
   document.getElementById('btnRemoteUnlock').addEventListener('click', function () {
     if (state.cablePulled) {
       state.doorUnlocked = false;
-      elCmdResult.textContent = 'BLOCKED (Physical): Subsea cable at 203.0.113.250 is unplugged; 198.51.100.20 cannot reach the ute.';
+      elCmdResult.textContent = 'BLOCKED (Subsea CLS Unplugged): 198.51.100.20 cannot reach 203.0.113.60 across the severed subsea cable.';
     } else if (state.signedCmd) {
       state.doorUnlocked = false;
-      elCmdResult.textContent = 'BLOCKED (Authentication): Unsigned / replayed mosquitto_pub rejected by head unit signature & nonce check.';
+      elCmdResult.textContent = 'BLOCKED (Signed Nonce Check): Head unit rejected unsigned mosquitto_pub on ev/EVU-0417/cmd.';
     } else if (state.canFilter) {
       state.doorUnlocked = false;
-      elCmdResult.textContent = 'BLOCKED (Gateway ECU): Head unit received "UNLOCK", but Gateway Arduino dropped unauthorized CAN ID 0x2A0 from infotainment serial.';
+      elCmdResult.textContent = 'BLOCKED (Gateway ECU Allow-List): Pi Zero received "UNLOCK", but Gateway Arduino dropped serial actuation toward CAN ID 0x2A0.';
     } else {
       state.doorUnlocked = true;
-      elCmdResult.textContent = 'DOOR UNLOCKED: Topic ev/EVU-0417/cmd -> USB serial 115200 -> Gateway ECU -> CAN 2A0#0000000000000000 -> Door SG90 servo turned to unlock.';
+      elCmdResult.textContent = 'REMOTE UNLOCK SUCCEEDED: 198.51.100.20 -> ev/EVU-0417/cmd -> /dev/ttyUSB0 -> Gateway ECU -> can0 2A0#0000000000000000 -> SG90 rotated to 90 deg.';
     }
+    render();
+  });
+
+  document.getElementById('btnCanReplay').addEventListener('click', function () {
+    state.doorUnlocked = true;
+    elCmdResult.textContent = 'DIRECT CAN REPLAY SUCCEEDED: Pi 4 CAN HAT injected `cansend can0 2A0#0000000000000000` straight onto the 500 kbit/s twisted pair, bypassing cloud TLS, signatures, and the Gateway ECU because classical CAN frames carry no sender MAC.';
+    render();
+  });
+
+  document.getElementById('btnRelock').addEventListener('click', function () {
+    state.doorUnlocked = false;
+    elCmdResult.textContent = 'DOORS LOCKED: Door Lock ECU received `2A0#0F00000000000000` and returned SG90 on D6 to 0 deg.';
     render();
   });
 

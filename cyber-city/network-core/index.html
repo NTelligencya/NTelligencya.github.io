@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Network Core, Firewall and OT Isolation Plinth · Cyber City Darwin · NT World Ink</title>
+<meta name="description" content="Cyber City Darwin Network Core station page covering Management VLAN 999 (10.99.0.0/24), 4-port Linux nftables firewall, TP-Link TL-SG108E and TL-SG116E switches, and physical OT Isolation Plinth.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../station-common.css">
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../connected-ev/index.html">Connected EV Lab</a>
+      <a href="../waterfront-carousel/index.html">Carousel</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-station">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>Network Core and OT Plinth</span>
+  </nav>
+
+  <section class="station-masthead">
+    <div class="station-kicker">
+      <span class="zone-dot" style="background:var(--zone-mgmt)"></span>
+      <span>Yellow Zone · Network Equipment / Management · 10.99.0.0/24 (VLAN 999)</span>
+    </div>
+    <div class="hero-model-split">
+      <div>
+        <h1>Network Core and OT Isolation Plinth</h1>
+        <p class="station-desc">The four-piece hardware spine along the Stuart Highway: dedicated OT switch, single-cable physical OT Isolation Plinth, 4-NIC Linux nftables City Firewall, and 16-port Core Switch.</p>
+
+        <div class="station-meta-grid">
+          <div class="station-meta-cell">
+            <span>Management Subnet</span>
+            <strong>10.99.0.0/24 · VLAN 999</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Core Addresses</span>
+            <strong>FW .1 · OT .2 · Core .3 · Jump .50</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>IPv6 ULA Reserve</span>
+            <strong>fd5c:c17e:da00::/48</strong>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../../simulations/it-cyber/network-architect.html">Open Companion Network Architect Lab &rarr;</a>
+          <a class="btn btn-download" href="../assets/Laser%20files/hwy-signs-cutsheet.svg" download>Download hwy-signs-cutsheet.svg</a>
+        </div>
+      </div>
+
+      <figure class="hero-model-card">
+        <img src="../assets/trotec%20city%20models/Hwy-signs.png" alt="Laser-engraved 3 mm MDF Stuart Highway corridor signs">
+        <figcaption class="hero-model-caption">
+          // TROTEC 3 MM MDF MODEL: Hwy-signs.png paired with hwy-signs-cutsheet.svg marking the Stuart Highway network spine.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<main class="content-body">
+  <section class="container-station part" id="topology">
+    <div class="part-header">
+      <span class="part-tag">Interactive four-box spine topology</span>
+      <span>Click any node or switch topology view</span>
+    </div>
+    <h2>How four physical NICs on the City Firewall hold six zones apart</h2>
+    <p class="summary">Every zone transition crosses the 4-port Linux firewall (`eth0` WAN, `eth1` Core 802.1Q trunk, `eth2` dedicated Defence enclave, `eth3` Vital OT via the pull-cable plinth).</p>
+
+    <div class="topo-panel">
+      <div class="topo-bar">
+        <span class="topo-bar-label">// spine view</span>
+        <div class="topo-btn-group">
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Four-NIC Physical Spine" data-summary="eth0 faces Internet (203.0.113.2); eth1 trunks to TL-SG116E; eth2 goes straight to Defence; eth3 passes through the physical RJ45 OT Isolation Plinth to TL-SG108E.">4-NIC Spine</button>
+          <button type="button" class="topo-btn" data-topomode="logical" data-title="Management VLAN 999 (Admins Only)" data-summary="Switch web/SSH interfaces (.2 and .3) and Vendor Jump Host (.50) sit inside 10.99.0.0/24, unreachable from Community, Retail, and Outside subnets.">VLAN 999 Plane</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="Pull the OT Isolation Plinth" data-summary="Unplugging the single labelled patch lead on the plinth physically air-gaps eth3 from TL-SG108E in one second per ASD CI Fortify while all six OT VLANs keep operating locally.">Pull OT Plinth</button>
+        </div>
+      </div>
+
+      <div class="topo-svg-wrap">
+        <svg viewBox="0 0 860 280" role="img" aria-label="Cyber City 4-NIC firewall and switch spine diagram">
+          <line x1="215" y1="140" x2="335" y2="140" stroke="#facc15" stroke-width="2.4" stroke-dasharray="6,4" data-layer="physical logical"/>
+          <line x1="535" y1="100" x2="650" y2="65" stroke="#a78bfa" stroke-width="2" data-layer="all"/>
+          <line x1="535" y1="140" x2="650" y2="140" stroke="#60a5fa" stroke-width="2" data-layer="all"/>
+          <line x1="535" y1="180" x2="650" y2="215" stroke="#f5f5f7" stroke-width="1.8" stroke-dasharray="4,4" data-layer="all"/>
+
+          <g data-show-only="fortify" opacity="0">
+            <rect x="220" y="106" width="110" height="26" rx="4" fill="#26101c" stroke="#f472b6" stroke-width="1.4"/>
+            <text x="275" y="123" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">COUPLER PULLED</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="OT Switch (TP-Link TL-SG108E · 10.99.0.2)" data-nodedesc="Dedicated 8-port switch carrying Vital OT VLANs 101 to 106. Connected to firewall eth3 solely through the physical OT Isolation Plinth.">
+            <rect x="25" y="96" width="190" height="88" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.6"/>
+            <text x="39" y="122" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="10.5">OT Switch (TL-SG108E)</text>
+            <text x="39" y="142" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">10.99.0.2 · VLANs 101-106</text>
+            <text x="39" y="158" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">eth3 via OT Plinth</text>
+            <text x="39" y="172" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="8.5">Port 8 -&gt; SOC Mirror</text>
+          </g>
+
+          <g class="topo-node is-selected" data-nodetitle="City Firewall (10.99.0.1 · WAN 203.0.113.2)" data-nodedesc="4-NIC Linux router and stateful nftables firewall. Default-deny forward policy across all zones; hosts WireGuard terminator for Jump Host 10.99.0.50.">
+            <rect x="335" y="86" width="200" height="108" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.8"/>
+            <text x="351" y="114" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="11">City Firewall (.99.0.1)</text>
+            <text x="351" y="134" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">eth0: WAN 203.0.113.2</text>
+            <text x="351" y="150" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">eth1: 802.1Q Core Trunk</text>
+            <text x="351" y="166" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">eth2: Defence · eth3: OT</text>
+            <text x="351" y="182" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">nftables policy drop</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Dedicated Defence Port (eth2)" data-nodedesc="Direct physical link from firewall eth2 into Defence HQ (10.20.1.0/24).">
+            <rect x="650" y="36" width="185" height="56" rx="6" fill="#13121a" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="664" y="61" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Defence NIC (eth2)</text>
+            <text x="664" y="78" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="9">10.20.1.0/24 Physical</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Core Switch (TP-Link TL-SG116E · 10.99.0.3)" data-nodedesc="16-port managed switch carrying Gov (202, 203, 209), Community (301-304, 310), and Cloud (401) VLANs.">
+            <rect x="650" y="112" width="185" height="56" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.5"/>
+            <text x="664" y="137" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Core Switch (.99.0.3)</text>
+            <text x="664" y="154" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9">TL-SG116E · 802.1Q</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Outside WAN &amp; Jump Host (203.0.113.0/24)" data-nodedesc="Public lab internet switch (203.0.113.0/24) plus MFA Jump Host (10.99.0.50) reached only when WireGuard wg0 is enabled.">
+            <rect x="650" y="188" width="185" height="56" rx="6" fill="#141518" stroke="#f5f5f7" stroke-width="1.5"/>
+            <text x="664" y="213" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">WAN + Jump (.99.0.50)</text>
+            <text x="664" y="230" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9">203.0.113.2 + wg0 MFA</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="topo-readout">
+        <div class="topo-node-detail">
+          <span class="detail-eyebrow">// selected node</span>
+          <h3 data-role="node-title">City Firewall (10.99.0.1 · WAN 203.0.113.2)</h3>
+          <p data-role="node-body">4-NIC Linux router and stateful nftables firewall. Default-deny forward policy across all zones; hosts WireGuard terminator for Jump Host 10.99.0.50.</p>
+        </div>
+        <div class="topo-mode-detail">
+          <span class="detail-eyebrow">// active view explanation</span>
+          <h3 data-role="mode-title">Four-NIC Physical Spine</h3>
+          <p data-role="mode-body">eth0 faces Internet (203.0.113.2); eth1 trunks to TL-SG116E; eth2 goes straight to Defence; eth3 passes through the physical RJ45 OT Isolation Plinth to TL-SG108E.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="trotec">
+    <div class="part-header">
+      <span class="part-tag">Trotec Speedy 360 cut sheet</span>
+      <span>286 &times; 243 mm sheet · Stuart Highway signs</span>
+    </div>
+    <h2>Vector cut sheet: hwy-signs-cutsheet.svg</h2>
+    <div class="cutsheet-preview">
+      <img src="../assets/Laser%20files/hwy-signs-cutsheet.svg" alt="Stuart Highway Route 1 distance and directional signs 3 mm MDF cut sheet">
+    </div>
+  </section>
+
+  <section class="container-station part" id="code">
+    <div class="part-header">
+      <span class="part-tag">Lab code snippets</span>
+      <span>Baseline /etc/nftables.conf for Cyber City</span>
+    </div>
+    <h2>Stateful default-deny inter-zone ruleset</h2>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// /etc/nftables.conf (10.99.0.1)</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre>table inet cybercity {
+  chain forward {
+    type filter hook forward priority 0; policy drop;
+    ct state established,related accept
+
+    # Public HTTPS to University Screened DMZ only
+    iifname "eth0" ip daddr 10.30.10.10 tcp dport 443 accept
+
+    # Syslog UDP 514 from zones into SOC (10.20.9.10)
+    ip daddr 10.20.9.10 udp dport 514 accept
+
+    # Log and drop all unauthorised cross-zone attempts
+    log prefix "CC-ZONE-DROP: " flags all drop
+  }
+}</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// management vlan 999 lock-down</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># Restrict switch management &amp; firewall SSH to admin console on VLAN 999
+sudo nft add rule inet cybercity input iifname != "eth1.999" tcp dport { 22, 80, 443 } drop
+
+# Reserved IPv6 ULA prefix for dual-stack extension labs:
+# fd5c:c17e:da00:&lt;vlan&gt;::/64</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Station checklist</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>Network Core and OT Isolation Plinth checklist</h2>
+    <div class="checklist-progress" id="coreCheckStatus">// station checklist: 0 of 4 verified</div>
+    <ul class="checklist checklist-interactive" data-storage-key="cc_check_core_v1" data-status-id="coreCheckStatus">
+      <li data-idx="0">Cut hwy-signs-cutsheet.svg on 3 mm MDF and mount the RJ45 inline coupler onto the labelled OT Isolation Plinth at the front edge of the table (<a href="https://www.cyber.gov.au/publication/ci-fortify-advice-for-isolating-vital-systems" target="_blank" rel="noopener">ASD CI Fortify</a>).</li>
+      <li data-idx="1">Place switch admin interfaces (10.99.0.2 and .3) and firewall SSH (10.99.0.1) inside VLAN 999 and verify non-admin VLANs cannot reach them.</li>
+      <li data-idx="2">Load the default-deny nftables ruleset and verify CC-ZONE-DROP log entries forward to SOC 10.20.9.10.</li>
+      <li data-idx="3">Complete all four interactive stages in the companion <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a> tool.</li>
+    </ul>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../waterfront-carousel/index.html">
+        <span class="session-nav-label">&larr; Previous Station</span>
+        <span class="session-nav-title">Waterfront Motorised Carousel</span>
+      </a>
+      <a class="session-nav-item next" href="../residences-and-vendor/index.html">
+        <span class="session-nav-label">Next Zone (Outside City) &rarr;</span>
+        <span class="session-nav-title">Residences 1 to 3 and Vendor VPN</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../../simulations/it-cyber/network-architect.html">Network Architect</a></li>
+          <li><a href="../residences-and-vendor/index.html">Residences &amp; Vendor VPN</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="../station-common.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>NT Parliament House and Police · Cyber City Darwin · NT World Ink</title>
+<meta name="description" content="NT Parliament House (VLAN 203, 10.20.3.0/24) and NT Police (VLAN 202, 10.20.2.0/24) station page covering shared-switch 802.1Q VLAN security, CUPS print server hardening, and 3 mm MDF cut sheets.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../station-common.css">
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../connected-ev/index.html">Connected EV Lab</a>
+      <a href="../waterfront-carousel/index.html">Carousel</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-station">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>NT Parliament House and Police</span>
+  </nav>
+
+  <section class="station-masthead">
+    <div class="station-kicker">
+      <span class="zone-dot" style="background:var(--zone-gov)"></span>
+      <span>Purple Zone · Government and Defence · VLAN 203 (10.20.3.0/24) &amp; VLAN 202 (10.20.2.0/24)</span>
+    </div>
+    <div class="hero-model-split">
+      <div>
+        <h1>NT Parliament House and Police</h1>
+        <p class="station-desc">State Square Parliament House (housing a Raspberry Pi 4 CUPS PDF print server) and NT Police fleet placed deliberately on the shared Core Switch so learners compare 802.1Q VLAN tagging against physical switch separation.</p>
+
+        <div class="station-meta-grid">
+          <div class="station-meta-cell">
+            <span>Parliament Subnet</span>
+            <strong>10.20.3.0/24 · VLAN 203</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Police Subnet</span>
+            <strong>10.20.2.0/24 · VLAN 202</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>3 mm MDF Enclosure</span>
+            <strong>180 &times; 100 &times; 80 mm (Pi 4)</strong>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-download" href="../assets/Laser%20files/public-building-cutsheet.svg" download>Download public-building-cutsheet.svg</a>
+          <a class="btn btn-download" href="../assets/Laser%20files/police-vehicle-cutsheet.svg" download>Download police-vehicle-cutsheet.svg</a>
+        </div>
+      </div>
+
+      <figure class="hero-model-card">
+        <img src="../assets/trotec%20city%20models/parliament-house.jpeg" alt="3 mm laser-cut MDF NT Parliament House model on workbench">
+        <figcaption class="hero-model-caption">
+          // TROTEC 3 MM MDF MODEL: parliament-house.jpeg paired with public-building-cutsheet.svg (7-bay lattice scoring + M2.5 Pi 4 mounts).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<main class="content-body">
+  <section class="container-station part" id="topology">
+    <div class="part-header">
+      <span class="part-tag">Interactive 802.1Q trunk &amp; shared-switch topology</span>
+      <span>Click any node or switch topology view</span>
+    </div>
+    <h2>Teaching ISM-0529: logical VLANs on a shared switch vs physical separation</h2>
+    <p class="summary">While Defence sits on its own dedicated switch and firewall port, Parliament (VLAN 203) and Police (VLAN 202) share the TP-Link TL-SG116E Core Switch with Community VLANs 301 to 304 as a deliberate architectural comparison.</p>
+
+    <div class="topo-panel">
+      <div class="topo-bar">
+        <span class="topo-bar-label">// topology view</span>
+        <div class="topo-btn-group">
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Shared TL-SG116E Core Switch" data-summary="Parliament Pi 4 (10.20.3.10) and Police station plug into untagged access ports on the same 16-port TL-SG116E switch that carries University and Casuarina retail ports.">Shared Hardware</button>
+          <button type="button" class="topo-btn" data-topomode="logical" data-title="802.1Q Trunking (VLANs 202 &amp; 203)" data-summary="Port 1 trunks tagged VLANs 202, 203, 301-304, and 401 to eth1 on the City Firewall. Unused ports are parked on dead VLAN 888 with native VLAN 1 stripped.">802.1Q Trunk</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="CUPS Print Share &amp; Trunk Hardening" data-summary="Before hardening, anonymous IPP port 631 and native-VLAN mismatches invite lateral snooping; after hardening, CUPS requires authenticated group access and firewall rules drop Community-to-Gov traffic.">Hardened State</button>
+        </div>
+      </div>
+
+      <div class="topo-svg-wrap">
+        <svg viewBox="0 0 860 270" role="img" aria-label="Parliament VLAN 203 and Police VLAN 202 shared core switch diagram">
+          <line x1="225" y1="82" x2="360" y2="135" stroke="#a78bfa" stroke-width="2" data-layer="all"/>
+          <line x1="225" y1="190" x2="360" y2="135" stroke="#a78bfa" stroke-width="2" data-layer="all"/>
+          <line x1="550" y1="135" x2="655" y2="135" stroke="#facc15" stroke-width="2.4" data-layer="all"/>
+
+          <g class="topo-node is-selected" data-nodetitle="NT Parliament CUPS Server (10.20.3.10)" data-nodedesc="Raspberry Pi 4 bolted inside the 180 x 100 x 80 mm MDF Parliament House running CUPS PDF printing on TCP 631. Teaches printer spool confidentiality and access control.">
+            <rect x="25" y="48" width="200" height="68" rx="6" fill="#13121a" stroke="#a78bfa" stroke-width="1.8"/>
+            <text x="39" y="74" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Parliament (.20.3.10)</text>
+            <text x="39" y="92" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="9.5">VLAN 203 · CUPS TCP 631</text>
+            <text x="39" y="106" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Pi 4 inside MDF colonnade</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="NT Police Station &amp; Fleet (10.20.2.0/24)" data-nodedesc="VLAN 202 dispatch workstation and 3 mm MDF Hilux utility standees with engraved Sillitoe chequerboard stripe.">
+            <rect x="25" y="156" width="200" height="68" rx="6" fill="#13121a" stroke="#a78bfa" stroke-width="1.5"/>
+            <text x="39" y="182" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">NT Police (.20.2.10)</text>
+            <text x="39" y="200" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="9.5">VLAN 202 · Dispatch</text>
+            <text x="39" y="214" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">police-vehicle-cutsheet.svg</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Shared Core Switch (TP-Link TL-SG116E)" data-nodedesc="16-port switch carrying Gov VLANs 202-203 alongside Community VLANs 301-304. Intentionally illustrates why higher-classification enclaves (like Defence) prefer separate switch hardware.">
+            <rect x="360" y="92" width="190" height="86" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.6"/>
+            <text x="374" y="118" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="10.5">Core Switch (TL-SG116E)</text>
+            <text x="374" y="136" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">Shared Gov + Community</text>
+            <text x="374" y="152" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Tagged-only 802.1Q uplink</text>
+            <text x="374" y="166" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="8.5">Mirror Port 16 -&gt; SOC</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="City Firewall Trunk eth1 (10.99.0.1)" data-nodedesc="Linux VLAN subinterfaces eth1.202 and eth1.203 enforce inter-VLAN default-deny so University hosts on eth1.301 cannot reach TCP 631.">
+            <rect x="655" y="96" width="180" height="78" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.5"/>
+            <text x="669" y="122" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Firewall eth1.202/.203</text>
+            <text x="669" y="140" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="9.5">Default-Deny Sub-IFs</text>
+            <text x="669" y="156" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Drops VLAN 301 -&gt; 203</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="topo-readout">
+        <div class="topo-node-detail">
+          <span class="detail-eyebrow">// selected node</span>
+          <h3 data-role="node-title">NT Parliament CUPS Server (10.20.3.10)</h3>
+          <p data-role="node-body">Raspberry Pi 4 bolted inside the 180 x 100 x 80 mm MDF Parliament House running CUPS PDF printing on TCP 631. Teaches printer spool confidentiality and access control.</p>
+        </div>
+        <div class="topo-mode-detail">
+          <span class="detail-eyebrow">// active view explanation</span>
+          <h3 data-role="mode-title">Shared TL-SG116E Core Switch</h3>
+          <p data-role="mode-body">Parliament Pi 4 (10.20.3.10) and Police station plug into untagged access ports on the same 16-port TL-SG116E switch that carries University and Casuarina retail ports.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="trotec">
+    <div class="part-header">
+      <span class="part-tag">Trotec Speedy 360 cut sheets</span>
+      <span>Parliament civic enclosure + Police Hilux standees</span>
+    </div>
+    <h2>Vector cut sheets: public-building-cutsheet.svg &amp; police-vehicle-cutsheet.svg</h2>
+    <div class="cutsheet-preview">
+      <img src="../assets/Laser%20files/public-building-cutsheet.svg" alt="NT Parliament House 3 mm MDF cut sheet">
+    </div>
+    <div class="cutsheet-preview">
+      <img src="../assets/Laser%20files/police-vehicle-cutsheet.svg" alt="NT Police utility 3 mm MDF cut sheet">
+    </div>
+  </section>
+
+  <section class="container-station part" id="code">
+    <div class="part-header">
+      <span class="part-tag">Lab code snippets</span>
+      <span>802.1Q subinterfaces &amp; CUPS IPP restriction</span>
+    </div>
+    <h2>Linux 802.1Q VLAN subinterface setup and CUPS lock-down</h2>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// city firewall: tagged 802.1q subinterfaces</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># Create tagged VLAN 202 (Police) and VLAN 203 (Parliament) on eth1
+sudo ip link add link eth1 name eth1.202 type vlan id 202
+sudo ip addr add 10.20.2.1/24 dev eth1.202
+sudo ip link set eth1.202 up
+
+sudo ip link add link eth1 name eth1.203 type vlan id 203
+sudo ip addr add 10.20.3.1/24 dev eth1.203
+sudo ip link set eth1.203 up</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// /etc/cups/cupsd.conf: restrict parliament print spool</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre>&lt;Location /printers/Parliament_Briefing_PDF&gt;
+  Order deny,allow
+  Deny from all
+  Allow from 10.20.3.0/24
+  AuthType Default
+  Require user @parliament-staff
+&lt;/Location&gt;</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Station checklist</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>Parliament House and Police build and VLAN checklist</h2>
+    <div class="checklist-progress" id="parlCheckStatus">// station checklist: 0 of 4 verified</div>
+    <ul class="checklist checklist-interactive" data-storage-key="cc_check_parliament_v1" data-status-id="parlCheckStatus">
+      <li data-idx="0">Test-cut public-building-cutsheet.svg and police-vehicle-cutsheet.svg on 3 mm MDF and mount the Raspberry Pi 4 onto the internal 58 &times; 49 mm M2.5 standoffs.</li>
+      <li data-idx="1">Configure tagged-only 802.1Q trunking on Port 1 of the TL-SG116E Core Switch, strip native VLAN 1, and park unused switch ports on an isolated dummy VLAN.</li>
+      <li data-idx="2">Explain the security trade-off between Parliament/Police (logical VLAN separation on shared hardware) and Defence (dedicated switch hardware).</li>
+      <li data-idx="3">Lock CUPS TCP 631 on 10.20.3.10 to authenticated VLAN 203 users and confirm Community hosts cannot enumerate print jobs.</li>
+    </ul>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../defence-base/index.html">
+        <span class="session-nav-label">&larr; Previous Gov &amp; Defence Station</span>
+        <span class="session-nav-title">Defence Base Enclave</span>
+      </a>
+      <a class="session-nav-item next" href="../soc/index.html">
+        <span class="session-nav-label">Next Gov &amp; Defence Station &rarr;</span>
+        <span class="session-nav-title">Security Operations Centre (SOC)</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../defence-base/index.html">Defence Base</a></li>
+          <li><a href="../soc/index.html">Security Operations Centre</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="../station-common.js" defer></script>
+</body>
+</html>

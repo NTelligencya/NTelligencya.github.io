@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Casuarina Square and Supermarket Refrigeration · Cyber City Darwin · NT World Ink</title>
+<meta name="description" content="Casuarina Square retail (VLAN 302, 10.30.2.0/24) and segmented Supermarket Refrigeration (VLAN 303, 10.30.3.0/24) station page covering port 8081 exposure, Modbus defrost limits, and out-of-band DS18B20 alarms.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../station-common.css">
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../connected-ev/index.html">Connected EV Lab</a>
+      <a href="../waterfront-carousel/index.html">Carousel</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-station">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>Casuarina and Supermarket</span>
+  </nav>
+
+  <section class="station-masthead">
+    <div class="station-kicker">
+      <span class="zone-dot" style="background:var(--zone-comm)"></span>
+      <span>Blue Zone · Community · Retail VLAN 302 (10.30.2.0/24) &rarr; Cold-Chain VLAN 303 (10.30.3.0/24)</span>
+    </div>
+    <div class="hero-model-split">
+      <div>
+        <h1>Casuarina Square and Supermarket Refrigeration</h1>
+        <p class="station-desc">Arched barrel-vault Casuarina shopping precinct and cold-chain freezer cabinet built in 3 mm MDF, teaching why commercial refrigeration controllers must never sit port-forwarded on port 8081 or flat beside shop tills.</p>
+
+        <div class="station-meta-grid">
+          <div class="station-meta-cell">
+            <span>Retail Tills</span>
+            <strong>10.30.2.0/24 · VLAN 302</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Cold-Chain VLAN 303</span>
+            <strong>Sup .10 · Case .20 · Mon .30</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>3 mm MDF Facade</span>
+            <strong>156 &times; 84 mm Barrel Vault</strong>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-download" href="../assets/Laser%20files/shopping-centre-cutsheet.svg" download>Download shopping-centre-cutsheet.svg</a>
+          <a class="btn btn-ghost" href="../waterfront-carousel/index.html">Next: Waterfront Carousel &rarr;</a>
+        </div>
+      </div>
+
+      <figure class="hero-model-card">
+        <img src="../assets/trotec%20city%20models/shopping-centre.jpeg" alt="Unpainted and painted 3 mm laser-cut MDF Casuarina Square entrance and 4WD model">
+        <figcaption class="hero-model-caption">
+          // TROTEC 3 MM MDF MODEL: shopping-centre.jpeg paired with shopping-centre-cutsheet.svg (living-hinge barrel roof + crescent emblem).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<main class="content-body">
+  <section class="container-station part" id="topology">
+    <div class="part-header">
+      <span class="part-tag">Interactive before-and-after cold-chain topology</span>
+      <span>Click any node or switch topology view</span>
+    </div>
+    <h2>Removing port 8081 exposure, segmenting VLAN 303, and adding an independent monitor</h2>
+    <p class="summary">In the unhardened state, a vendor port-forward on 203.0.113.2:8081 drops straight onto the freezer supervisor (10.30.2.30), letting an attacker force continuous defrost while spoofing normal temperatures on the dashboard.</p>
+
+    <div class="topo-panel">
+      <div class="topo-bar">
+        <span class="topo-bar-label">// topology view</span>
+        <div class="topo-btn-group">
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Before: Port 8081 Forward &amp; Flat VLAN 302" data-summary="Public port 8081 forwards to Supervisor 10.30.2.30 on the same VLAN 302 as POS tills. Writing Modbus register 3 forces the defrost heater on and spoils cold-chain stock.">Before (Exposed 8081)</button>
+          <button type="button" class="topo-btn" data-topomode="logical" data-title="After: Segmented Cold-Chain VLAN 303" data-summary="Port 8081 DNAT is deleted; Supervisor (.3.10), Case Controller (.3.20), and Independent Monitor (.3.30) move onto isolated VLAN 303.">Segmented VLAN 303</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="Out-of-Band DS18B20 Spoof-Proof Alarm (.3.30)" data-summary="Even if Supervisor (.10) is tricked into displaying -18 C, Independent Monitor (.30) reads its own physical DS18B20 probe inside the cabinet and sounds a buzzer + syslog alert.">Independent Monitor</button>
+        </div>
+      </div>
+
+      <div class="topo-svg-wrap">
+        <svg viewBox="0 0 860 280" role="img" aria-label="Casuarina VLAN 302 and Supermarket Refrigeration VLAN 303 topology">
+          <line x1="230" y1="68" x2="380" y2="135" stroke="#60a5fa" stroke-width="2" data-layer="all"/>
+          <line x1="230" y1="145" x2="380" y2="135" stroke="#60a5fa" stroke-width="2" data-layer="all"/>
+          <line x1="230" y1="222" x2="380" y2="155" stroke="#1ac9c9" stroke-width="1.8" stroke-dasharray="4,3" data-layer="logical fortify"/>
+          <line x1="560" y1="135" x2="655" y2="135" stroke="#facc15" stroke-width="2.2" data-layer="all"/>
+
+          <g data-show-only="physical" opacity="1">
+            <rect x="572" y="64" width="258" height="26" rx="4" fill="#26101c" stroke="#f472b6" stroke-width="1.3"/>
+            <text x="701" y="81" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">EXPOSED DNAT: 203.0.113.2:8081 -&gt; .2.30</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Retail POS Tills (10.30.2.0/24 · VLAN 302)" data-nodedesc="Shop floor point-of-sale terminals and guest kiosks kept on VLAN 302, separated from cold-chain controllers after segmentation.">
+            <rect x="25" y="38" width="205" height="60" rx="6" fill="#11161d" stroke="#60a5fa" stroke-width="1.5"/>
+            <text x="39" y="63" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Retail Tills (.30.2.0/24)</text>
+            <text x="39" y="81" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">VLAN 302 · POS &amp; Shop</text>
+          </g>
+
+          <g class="topo-node is-selected" data-nodetitle="Freezer Supervisor &amp; Case PLC (10.30.3.10 / .20)" data-nodedesc="Pi 4 Supervisor (.10) + Pi Zero 2 WH Case Controller (.20) driving 5 V compressor fan relay and defrost heater resistor, clamped in firmware to safe defrost durations.">
+            <rect x="25" y="114" width="205" height="62" rx="6" fill="#11161d" stroke="#60a5fa" stroke-width="1.8"/>
+            <text x="39" y="139" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Freezer Sup .10 &amp; Case .20</text>
+            <text x="39" y="157" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">Moved .2.30 -&gt; VLAN 303</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Independent Temp Monitor (10.30.3.30)" data-nodedesc="Read-only Pi Zero 2 WH with a second DS18B20 probe and piezo buzzer. Accepts zero inbound Modbus commands so an attacker cannot silence warm-cabinet alerts.">
+            <rect x="25" y="192" width="205" height="62" rx="6" fill="#0d1b1e" stroke="#1ac9c9" stroke-width="1.6"/>
+            <text x="39" y="217" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Independent Monitor (.30)</text>
+            <text x="39" y="235" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="9.5">Zero Modbus listener</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Core Switch (TL-SG116E)" data-nodedesc="Splits retail ports (VLAN 302) from refrigeration ports (VLAN 303) and mirrors cold-chain Modbus traffic to the SOC.">
+            <rect x="380" y="98" width="180" height="76" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.6"/>
+            <text x="394" y="124" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="10.5">Core Switch</text>
+            <text x="394" y="142" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">VLAN 302 &ne; VLAN 303</text>
+            <text x="394" y="158" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Suricata defrost alert</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="City Firewall (10.99.0.1)" data-nodedesc="Removes public port 8081 DNAT rule and routes approved chiller maintenance solely through the MFA Jump Host (10.99.0.50).">
+            <rect x="655" y="98" width="180" height="76" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.5"/>
+            <text x="669" y="124" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">City Firewall (.99.1)</text>
+            <text x="669" y="142" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="9.5">Port 8081 Closed</text>
+            <text x="669" y="158" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Vendor via Jump MFA</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="topo-readout">
+        <div class="topo-node-detail">
+          <span class="detail-eyebrow">// selected node</span>
+          <h3 data-role="node-title">Freezer Supervisor &amp; Case PLC (10.30.3.10 / .20)</h3>
+          <p data-role="node-body">Pi 4 Supervisor (.10) + Pi Zero 2 WH Case Controller (.20) driving 5 V compressor fan relay and defrost heater resistor, clamped in firmware to safe defrost durations.</p>
+        </div>
+        <div class="topo-mode-detail">
+          <span class="detail-eyebrow">// active view explanation</span>
+          <h3 data-role="mode-title">Before: Port 8081 Forward &amp; Flat VLAN 302</h3>
+          <p data-role="mode-body">Public port 8081 forwards to Supervisor 10.30.2.30 on the same VLAN 302 as POS tills. Writing Modbus register 3 forces the defrost heater on and spoils cold-chain stock.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="trotec">
+    <div class="part-header">
+      <span class="part-tag">Trotec Speedy 360 cut sheet</span>
+      <span>592 &times; 393 mm sheet · barrel-vault roof + 4WD</span>
+    </div>
+    <h2>Vector cut sheet: shopping-centre-cutsheet.svg</h2>
+    <div class="cutsheet-preview">
+      <img src="../assets/Laser%20files/shopping-centre-cutsheet.svg" alt="Casuarina Square and Supermarket 3 mm MDF cut sheet">
+    </div>
+  </section>
+
+  <section class="container-station part" id="code">
+    <div class="part-header">
+      <span class="part-tag">Lab code snippets</span>
+      <span>Remove port 8081 DNAT &amp; clamp case-controller setpoint</span>
+    </div>
+    <h2>Deleting the exposed port forward and enforcing controller safety bounds</h2>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// remove 8081 dnat &amp; isolate vlan 303</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># List and remove exposed port 8081 prerouting rule on City Firewall
+sudo nft -a list chain inet nat prerouting
+sudo nft delete rule inet nat prerouting handle &lt;HANDLE_8081&gt;
+
+# Permit only Supervisor (.10) to talk Modbus TCP 502 to Case (.20)
+sudo nft add rule inet filter input ip saddr != 10.30.3.10 tcp dport 502 drop</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// case plc (10.30.3.20): engineering setpoint clamp</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># Reject dangerous Modbus register 3 setpoint writes above -12 C
+def validate_freezer_setpoint(requested_c, defrost_mins):
+    safe_temp = max(-24.0, min(-15.0, requested_c))
+    safe_defrost = min(defrost_mins, 15)  # cap defrost cycle at 15 min
+    return safe_temp, safe_defrost</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Station checklist</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>Casuarina Square and cold-chain security checklist</h2>
+    <div class="checklist-progress" id="shopCheckStatus">// station checklist: 0 of 5 verified</div>
+    <ul class="checklist checklist-interactive" data-storage-key="cc_check_shopping_v1" data-status-id="shopCheckStatus">
+      <li data-idx="0">Cut shopping-centre-cutsheet.svg on 3 mm MDF, curve the living-hinge barrel roof over the arched facade, and slot the V-strut undercroft columns.</li>
+      <li data-idx="1">Scan 203.0.113.2 ports 8000-8100 from the internet side, discover exposed port 8081, and delete the DNAT forward on the City Firewall.</li>
+      <li data-idx="2">Migrate the refrigeration supervisor and case controller off retail VLAN 302 onto dedicated cold-chain VLAN 303 (10.30.3.0/24).</li>
+      <li data-idx="3">Enforce firmware engineering bounds on Case Controller 10.30.3.20 so Modbus register 3 cannot hold continuous defrost (<a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">ASD Essentials for OT</a>).</li>
+      <li data-idx="4">Verify Independent Monitor 10.30.3.30 runs zero inbound network services and triggers a local buzzer + SOC syslog alert if cabinet temperature rises.</li>
+    </ul>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../university/index.html">
+        <span class="session-nav-label">&larr; Previous Community Station</span>
+        <span class="session-nav-title">Charles Darwin University and DMZ</span>
+      </a>
+      <a class="session-nav-item next" href="../waterfront-carousel/index.html">
+        <span class="session-nav-label">Next Community Station &rarr;</span>
+        <span class="session-nav-title">Waterfront Motorised Carousel</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../university/index.html">Charles Darwin University</a></li>
+          <li><a href="../waterfront-carousel/index.html">Waterfront Carousel</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="../station-common.js" defer></script>
+</body>
+</html>

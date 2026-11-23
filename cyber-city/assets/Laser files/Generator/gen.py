@@ -27,6 +27,7 @@ from models_buildings import (
     build_watertower,
     build_shopping_centre,
 )
+from models_carousel import build_waterfront_carousel
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT_DIR = os.path.abspath(os.path.join(HERE, ".."))
@@ -300,6 +301,7 @@ if __name__ == "__main__":
         ("hospital-cutsheet.svg", build_hospital),
         ("watertower-cutsheet.svg", build_watertower),
         ("shopping-centre-cutsheet.svg", build_shopping_centre),
+        ("waterfront-carousel-cutsheet.svg", build_waterfront_carousel),
     ]
     for fname, fn in jobs:
         dims = fn(OUT_DIR)

@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Darwin Data Centre, Hall Cooling and Subsea CLS · Cyber City Darwin · NT World Ink</title>
+<meta name="description" content="Darwin Data Centre station page covering Orange Data and Cloud VLAN 401 (10.40.1.0/24), Pink Vital OT Cooling BMS VLAN 106 (10.10.6.20), and Subsea Cable Landing Station.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../station-common.css">
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../connected-ev/index.html">Connected EV Lab</a>
+      <a href="../waterfront-carousel/index.html">Carousel</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-station">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>Darwin Data Centre</span>
+  </nav>
+
+  <section class="station-masthead">
+    <div class="station-kicker">
+      <span class="zone-dot" style="background:var(--zone-cloud)"></span>
+      <span class="zone-dot" style="background:var(--zone-ot)"></span>
+      <span>Orange &amp; Pink Split Building · Cloud VLAN 401 (10.40.1.0/24) + OT Cooling VLAN 106 (10.10.6.0/24)</span>
+    </div>
+    <div class="hero-model-split">
+      <div>
+        <h1>Darwin Data Centre and Subsea CLS</h1>
+        <p class="station-desc">One windowless 3 mm MDF facility housing three distinct trust domains: colocation tenant racks (Orange), hall chiller BMS (Pink Vital OT), and the subsea Cable Landing Station to overseas (White).</p>
+
+        <div class="station-meta-grid">
+          <div class="station-meta-cell">
+            <span>Tenant Hall (Orange)</span>
+            <strong>10.40.1.0/24 · VLAN 401</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Cooling BMS (Pink)</span>
+            <strong>10.10.6.20 · DS18B20 + Fan</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Subsea CLS (White)</span>
+            <strong>203.0.113.250 &harr; 198.51.100.1</strong>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-download" href="../assets/Laser%20files/data-centre-cutsheet.svg" download>Download data-centre-cutsheet.svg</a>
+          <a class="btn btn-ghost" href="../residences-and-vendor/index.html">Vendor WireGuard Jump Host &rarr;</a>
+        </div>
+      </div>
+
+      <figure class="hero-model-card">
+        <img src="../assets/trotec%20city%20models/data-centre.jpeg" alt="Unpainted and painted 3 mm laser-cut MDF Darwin Data Centre model">
+        <figcaption class="hero-model-caption">
+          // TROTEC 3 MM MDF MODEL: data-centre.jpeg paired with data-centre-cutsheet.svg (rear 40 mm fan vent + M3 holes + DS18B20 probe port).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<main class="content-body">
+  <section class="container-station part" id="topology">
+    <div class="part-header">
+      <span class="part-tag">Interactive three-domain facility topology</span>
+      <span>Click any node or switch topology view</span>
+    </div>
+    <h2>Why tenant servers, hall cooling, and subsea transit never share a VLAN</h2>
+    <p class="summary">Compromising a tenant web portal in VLAN 401 must never allow an attacker to shut off the physical hall chillers in VLAN 106, and unplugging the subsea cable demonstrates Australian sovereign continuity.</p>
+
+    <div class="topo-panel">
+      <div class="topo-bar">
+        <span class="topo-bar-label">// topology view</span>
+        <div class="topo-btn-group">
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Physical Split Inside One MDF Building" data-summary="Pi 4 hosts colocation backups on Core Switch VLAN 401; Pi Zero 2 WH (10.10.6.20) reads DS18B20 (GPIO 4) and drives the 40 mm rear exhaust fan (GPIO 17) + alarm LED (GPIO 27) on OT Switch VLAN 106.">Physical &amp; GPIO</button>
+          <button type="button" class="topo-btn" data-topomode="logical" data-title="VLAN 401 vs VLAN 106 + Jump Host MFA" data-summary="Tenant VLAN 401 cannot route to Cooling VLAN 106. Chiller contractors enter solely via off-by-default WireGuard + MFA Jump Host (10.99.0.50) over HTTPS.">Zones &amp; MFA Access</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="Pull Overseas Subsea Cable (CLS)" data-summary="Unplugging the physical subsea cable between 203.0.113.250 and 198.51.100.1 cuts overseas EV cloud traffic while every Darwin service hosted in 10.40.1.0/24 keeps operating locally.">Pull Subsea Cable</button>
+        </div>
+      </div>
+
+      <div class="topo-svg-wrap">
+        <svg viewBox="0 0 860 280" role="img" aria-label="Darwin Data Centre split-zone topology">
+          <line x1="225" y1="75" x2="365" y2="75" stroke="#fb923c" stroke-width="2" data-layer="all"/>
+          <line x1="225" y1="150" x2="365" y2="150" stroke="#f472b6" stroke-width="2" data-layer="all"/>
+          <line x1="225" y1="225" x2="645" y2="225" stroke="#f5f5f7" stroke-width="2" stroke-dasharray="5,4" data-layer="physical logical"/>
+
+          <g data-show-only="fortify" opacity="0">
+            <rect x="385" y="210" width="170" height="26" rx="4" fill="#1d1814" stroke="#fb923c" stroke-width="1.4"/>
+            <text x="470" y="227" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">SUBSEA CABLE PULLED (AU OK)</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Colocation &amp; City Backups (10.40.1.0/24)" data-nodedesc="Orange Data and Cloud zone (VLAN 401 on TL-SG116E Core Switch). Hosts city backup repository and tenant portal aligned to ASD Essentials for Cloud.">
+            <rect x="25" y="44" width="200" height="62" rx="6" fill="#171310" stroke="#fb923c" stroke-width="1.6"/>
+            <text x="39" y="68" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Colocation Hall (.40.1.10)</text>
+            <text x="39" y="86" fill="#fb923c" font-family="JetBrains Mono, monospace" font-size="9.5">Orange · VLAN 401</text>
+            <text x="39" y="99" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Core Switch TL-SG116E</text>
+          </g>
+
+          <g class="topo-node is-selected" data-nodetitle="Hall Cooling BMS (10.10.6.20)" data-nodedesc="Pink Vital OT zone (VLAN 106 on TL-SG108E OT Switch). Pi Zero 2 WH + DS18B20 1-Wire probe (GPIO 4) + 5 V 40 mm fan relay (GPIO 17) + over-temp LED (GPIO 27).">
+            <rect x="25" y="119" width="200" height="62" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.8"/>
+            <text x="39" y="143" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Cooling BMS (.10.6.20)</text>
+            <text x="39" y="161" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">Pink OT · VLAN 106</text>
+            <text x="39" y="174" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">DS18B20 + 40 mm Fan</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Cable Landing Station (203.0.113.250)" data-nodedesc="Subsea fibre termination linking Australian public space (203.0.113.0/24) to Overseas Cloud (198.51.100.0/24). Unplugging this patch lead tests local sovereign continuity.">
+            <rect x="25" y="194" width="200" height="62" rx="6" fill="#141518" stroke="#f5f5f7" stroke-width="1.5"/>
+            <text x="39" y="218" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Subsea CLS (.113.250)</text>
+            <text x="39" y="236" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="9.5">White · Subsea Patch</text>
+            <text x="39" y="249" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Bridges to 198.51.100.1</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Core Switch + Firewall (10.99.0.1)" data-nodedesc="Enforces strict separation between VLAN 401 (Colocation) and VLAN 106 (Cooling BMS), allowing BMS management only via MFA Jump Host 10.99.0.50.">
+            <rect x="365" y="44" width="215" height="137" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.6"/>
+            <text x="381" y="74" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="10.5">Firewall &amp; Jump Host</text>
+            <text x="381" y="96" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">Blocks VLAN 401 -&gt; 106</text>
+            <text x="381" y="116" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9">Jump Host: 10.99.0.50 (MFA)</text>
+            <text x="381" y="136" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9">BMS migrated HTTP -&gt; HTTPS</text>
+            <text x="381" y="156" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="9">Suricata plain-login rule</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Overseas Cloud Region (198.51.100.20)" data-nodedesc="External offshore region hosting the Connected EV manufacturer MQTT broker. Reachable only while the subsea CLS cable is connected.">
+            <rect x="645" y="194" width="190" height="62" rx="6" fill="#141518" stroke="#f5f5f7" stroke-width="1.5"/>
+            <text x="659" y="218" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Overseas (198.51.100.20)</text>
+            <text x="659" y="236" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5">Offshore EV Broker</text>
+            <text x="659" y="249" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Cut when CLS unplugged</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="topo-readout">
+        <div class="topo-node-detail">
+          <span class="detail-eyebrow">// selected node</span>
+          <h3 data-role="node-title">Hall Cooling BMS (10.10.6.20)</h3>
+          <p data-role="node-body">Pink Vital OT zone (VLAN 106 on TL-SG108E OT Switch). Pi Zero 2 WH + DS18B20 1-Wire probe (GPIO 4) + 5 V 40 mm fan relay (GPIO 17) + over-temp LED (GPIO 27).</p>
+        </div>
+        <div class="topo-mode-detail">
+          <span class="detail-eyebrow">// active view explanation</span>
+          <h3 data-role="mode-title">Physical Split Inside One MDF Building</h3>
+          <p data-role="mode-body">Pi 4 hosts colocation backups on Core Switch VLAN 401; Pi Zero 2 WH (10.10.6.20) reads DS18B20 (GPIO 4) and drives the 40 mm rear exhaust fan (GPIO 17) + alarm LED (GPIO 27) on OT Switch VLAN 106.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="trotec">
+    <div class="part-header">
+      <span class="part-tag">Trotec Speedy 360 cut sheet</span>
+      <span>124 &times; 82 &times; 122 mm hall + rear 40 mm BMS fan vent</span>
+    </div>
+    <h2>Vector cut sheet: data-centre-cutsheet.svg</h2>
+    <div class="cutsheet-preview">
+      <img src="../assets/Laser%20files/data-centre-cutsheet.svg" alt="Darwin Data Centre 3 mm MDF cut sheet">
+    </div>
+  </section>
+
+  <section class="container-station part" id="code">
+    <div class="part-header">
+      <span class="part-tag">Lab code snippets</span>
+      <span>DS18B20 thermal failsafe &amp; Suricata HTTP login alert</span>
+    </div>
+    <h2>Local hardware thermal override and BMS credential protection</h2>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// bms pi zero (10.10.6.20): ds18b20 thermal override</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre>import glob
+from gpiozero import OutputDevice, LED
+
+fan = OutputDevice(17, active_high=True, initial_value=True)
+alarm = LED(27)
+sensor = glob.glob('/sys/bus/w1/devices/28-*/w1_slave')[0]
+
+def read_temp_c():
+    raw = open(sensor).read()
+    return int(raw.split('t=')[1]) / 1000.0
+
+# Hard thermal clamp: force fan ON above 32.0 C even if web UI says OFF
+if read_temp_c() &gt;= 32.0:
+    fan.on()
+    alarm.on()</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// suricata rule: detect plain-text bms login (before tls)</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># Fires on SOC OT mirror tap if vendor BMS is left on plain HTTP:80
+alert http any any -&gt; 10.10.6.20 80 (
+  msg:"CYBERCITY Cleartext Data Hall BMS Credentials";
+  http.method; content:"POST";
+  http.uri; content:"/login";
+  sid:100004; rev:1;
+)</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Station checklist</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>Data Centre, Cooling BMS, and Subsea CLS checklist</h2>
+    <div class="checklist-progress" id="dcCheckStatus">// station checklist: 0 of 5 verified</div>
+    <ul class="checklist checklist-interactive" data-storage-key="cc_check_datacentre_v1" data-status-id="dcCheckStatus">
+      <li data-idx="0">Cut data-centre-cutsheet.svg on 3 mm MDF and mount the 40 mm 5 V exhaust fan and DS18B20 probe through the rear panel ports.</li>
+      <li data-idx="1">Patch Tenant Hall (10.40.1.0/24) to Core Switch VLAN 401 and Cooling BMS (10.10.6.20) to OT Switch VLAN 106, verifying zero direct routing between them.</li>
+      <li data-idx="2">Capture the cleartext HTTP BMS login in Wireshark/Suricata, then move the BMS dashboard behind Cyber City CA HTTPS and Jump Host MFA (<a href="https://www.cyber.gov.au/publication/essentials-for-cloud" target="_blank" rel="noopener">ASD Essentials for Cloud</a>).</li>
+      <li data-idx="3">Warm the DS18B20 probe above 32 &deg;C and verify the local thermal override forces the cooling fan on regardless of dashboard state.</li>
+      <li data-idx="4">Unplug the Subsea CLS patch cable (203.0.113.250 &harr; 198.51.100.1) and confirm local Darwin cloud services stay up while overseas 198.51.100.20 drops.</li>
+    </ul>
+
+    <ul class="sources">
+      <li><strong>Australian Signals Directorate, <a href="https://www.cyber.gov.au/publication/essentials-for-cloud" target="_blank" rel="noopener">Essentials for Cloud</a> &amp; <a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">Essentials for OT</a>:</strong> separating cloud tenant planes from facility operational technology and enforcing MFA on administrative paths.</li>
+    </ul>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../darwinbus-and-airport/index.html">
+        <span class="session-nav-label">&larr; Previous Station</span>
+        <span class="session-nav-title">Darwinbus Route 111 and Airport</span>
+      </a>
+      <a class="session-nav-item next" href="../defence-base/index.html">
+        <span class="session-nav-label">Next Zone (Gov &amp; Defence) &rarr;</span>
+        <span class="session-nav-title">Defence Base Enclave</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../defence-base/index.html">Defence Base</a></li>
+          <li><a href="../connected-ev/index.html">Connected EV Ute Lab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="../station-common.js" defer></script>
+</body>
+</html>

@@ -2,9 +2,9 @@
   'use strict';
 
   var sats = [
-    { id: 'sat1', x: 230, y: 128, code: 'SAT-B', next: 'SAT-C' },
-    { id: 'sat2', x: 345, y: 114, code: 'SAT-C', next: 'SAT-D' },
-    { id: 'sat3', x: 435, y: 160, code: 'SAT-D', next: 'SAT-B' }
+    { id: 'sat1', x: 220, y: 146, code: 'SAT-B', next: 'SAT-C', islPoints: '220,146 338,132 456,132 596,142' },
+    { id: 'sat2', x: 338, y: 132, code: 'SAT-C', next: 'SAT-D', islPoints: '338,132 456,132 596,142' },
+    { id: 'sat3', x: 456, y: 132, code: 'SAT-D', next: 'SAT-B', islPoints: '456,132 596,142' }
   ];
   var activeIdx = 0;
   var laserHop = false;
@@ -39,6 +39,11 @@
         bus.setAttribute('stroke', '#f5f5f7');
         lbl.setAttribute('fill', '#4ddcdc');
         lbl.textContent = s.code + ' [ACTIVE]';
+      } else if (laserHop && idx > activeIdx) {
+        bus.setAttribute('fill', '#0b5555');
+        bus.setAttribute('stroke', '#4ddcdc');
+        lbl.setAttribute('fill', '#4ddcdc');
+        lbl.textContent = s.code + ' [ISL HOP]';
       } else {
         bus.setAttribute('fill', '#17171b');
         bus.setAttribute('stroke', '#9b9ba0');
@@ -54,13 +59,10 @@
     uplinkBeam.setAttribute('y2', current.y);
 
     if (laserHop) {
-      islBeam.setAttribute('x1', current.x);
-      islBeam.setAttribute('y1', current.y);
-      islBeam.setAttribute('x2', 565);
-      islBeam.setAttribute('y2', 118);
+      islBeam.setAttribute('points', current.islPoints);
       islBeam.setAttribute('opacity', '1');
-      downlinkBeam.setAttribute('x1', 565);
-      downlinkBeam.setAttribute('y1', 118);
+      downlinkBeam.setAttribute('x1', 596);
+      downlinkBeam.setAttribute('y1', 142);
       stormLayer.setAttribute('opacity', '1');
       sat4Bus.setAttribute('fill', '#0b5555');
       sat4Bus.setAttribute('stroke', '#4ddcdc');
@@ -82,19 +84,19 @@
     if (geoCompare) {
       simModeLabel.textContent = '// mode: leo (550 km) vs geostationary (35,786 km)';
       valSat.textContent = current.code + ' vs GEO';
-      valWindow.textContent = '2-4 min vs Fixed';
+      valWindow.textContent = '2 to 4 min vs Fixed';
       valLatency.textContent = '30 ms vs ~600 ms';
       valPath.textContent = 'LEO Fleet vs Single GEO';
       simCaptionLead.textContent = 'Why Starlink needs thousands of low satellites: ';
       simCaptionBody.textContent = 'A geostationary satellite (such as NBN Sky Muster at 35,786 km) matches Earth\'s spin so one dish can point at one spot forever, at the cost of ~600 ms round-trip lag. Dropping down ~65 times closer to 550 km cuts lag to ~25 to 35 ms, so satellites whip across Darwin\'s sky and hand off continuously.';
     } else if (laserHop) {
       simModeLabel.textContent = '// mode: optical inter-satellite laser link (200 gbps isl)';
-      valSat.textContent = current.code + ' to SAT-E';
+      valSat.textContent = current.code + ' -> SAT-E';
       valWindow.textContent = '1.6 to 4.0 min';
       valLatency.textContent = '28 to 40 ms';
-      valPath.textContent = 'Dish to Laser to Gateway';
+      valPath.textContent = 'Dish -> Laser -> Gateway';
       simCaptionLead.textContent = 'Space-laser mesh hop: ';
-      simCaptionBody.textContent = 'When a local gateway sits hundreds of kilometres south or under heavy Top End wet-season rain, ' + current.code + ' relays packets sideways through vacuum at up to 200 Gbps via near-infrared laser to SAT-E, which drops the link into a clear Australian fibre gateway.';
+      simCaptionBody.textContent = 'When a local gateway sits hundreds of kilometres south or under heavy Top End wet-season rain, ' + current.code + ' relays packets along the orbital plane at up to 200 Gbps via near-infrared laser to SAT-E, which drops the link into a clear Australian fibre gateway.';
     } else {
       simModeLabel.textContent = '// mode: active leo pass over darwin';
       valSat.textContent = current.code + ' (550 km LEO)';
@@ -116,16 +118,37 @@
 
   btnLaserHop.addEventListener('click', function () {
     laserHop = !laserHop;
-    geoCompare = false;
-    btnCompareGeo.classList.remove('is-active');
+    if (laserHop) {
+      geoCompare = false;
+      btnCompareGeo.classList.remove('is-active');
+    }
     btnLaserHop.classList.toggle('is-active', laserHop);
     renderSim();
   });
 
   btnCompareGeo.addEventListener('click', function () {
     geoCompare = !geoCompare;
+    if (geoCompare) {
+      laserHop = false;
+      btnLaserHop.classList.remove('is-active');
+    }
     btnCompareGeo.classList.toggle('is-active', geoCompare);
     renderSim();
+  });
+
+  /* Also allow clicking SAT-B, SAT-C, SAT-D directly on the SVG */
+  sats.forEach(function (s, idx) {
+    var node = document.getElementById(s.id);
+    if (node) {
+      node.style.cursor = 'pointer';
+      node.addEventListener('click', function () {
+        activeIdx = idx;
+        geoCompare = false;
+        btnCompareGeo.classList.remove('is-active');
+        btnNextSat.classList.add('is-active');
+        renderSim();
+      });
+    }
   });
 
   var STORAGE_KEY = 'ntwi_cybercity_starlink_checks_v1';

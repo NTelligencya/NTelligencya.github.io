@@ -2,7 +2,7 @@
 
 This directory (`cyber-city/assets/`) stores the Trotec Speedy 360 laser-cut vector files and 3 mm MDF model renders wired into `/cyber-city/`.
 
-## 1. `Laser files/` (12 Active Trotec Speedy 360 SVGs & Parametric Generator)
+## 1. `Laser files/` (13 Active Trotec Speedy 360 SVGs & Parametric Generator)
 
 Layer rules across every sheet: red hairlines (`#ff0000`, `0.1 mm`) cut right through 3 mm MDF, blue hairlines (`#0000ff`, `0.1 mm`) score fold or glazing lines, black fills (`#000000`) raster-engrave outlined lettering and graphics, and green fills (`#00aa00`) label parts for the operator (switch green off in Trotec Ruby).
 
@@ -20,7 +20,7 @@ Layer rules across every sheet: red hairlines (`#ff0000`, `0.1 mm`) cut right th
 - `starlink-leo-trotec-batch.svg`: Six-up two-piece slot-fit Starlink LEO ceiling satellites (`170 x 40 mm` solar sail + `112 x 42 mm` flat deck), three `18 x 12 mm` rooftop Dishy kits, and a 4-slot 3 mm MDF kerf test strip.
 - `Laser files/Generator/`: Parametric Python generator (`gen.py`, `glyphs.py`, `models_signs_vehicles.py`, `models_buildings.py`).
 - `Laser files/Superseded 1-100 versions/`: Earlier retired 1:100 test sheets (`parliament-house-cutsheet.svg`, `bus-cutsheet.svg`, `bus-cutsheet 1.svg`).
-- *Reserved for custom design*: Waterfront Motorised Carousel (`10.30.4.0/24`, VLAN 304) awaits bespoke fairground design before SVG generation.
+- `Laser files/waterfront-carousel-cutsheet.svg`: Bespoke Darwin Waterfront Saltwater Crocodile Carousel (`760 x 480 mm` sheet: `164 mm` Pi 4 plinth base, 8 octagonal finger-jointed plinth walls, eccentric `28BYJ-48` motor deck, `140 mm` keyed `5 x 3 mm` turntable, 4 engraved saddled saltwater crocodiles, 8 alternating palm-bay & cameo scalloped valances, 8 rafters, pennant flag finial, and kerf gauge).
 
 ## 2. `trotec city models/` (11 Nano Banana 3 mm MDF Renders & Catalogue)
 

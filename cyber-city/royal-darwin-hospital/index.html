@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Royal Darwin Hospital · Cyber City Darwin · NT World Ink</title>
+<meta name="description" content="Royal Darwin Hospital Vital OT station page for Cyber City Darwin covering VLAN 104, automatic generator changeover OpenPLC logic, and 3 mm MDF hospital and ambulance cut sheet.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../station-common.css">
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../connected-ev/index.html">Connected EV Lab</a>
+      <a href="../waterfront-carousel/index.html">Carousel</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-station">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>Royal Darwin Hospital</span>
+  </nav>
+
+  <section class="station-masthead">
+    <div class="station-kicker">
+      <span class="zone-dot" style="background:var(--zone-ot)"></span>
+      <span>Pink Zone · Vital OT · 10.10.4.0/24 (VLAN 104)</span>
+    </div>
+    <div class="hero-model-split">
+      <div>
+        <h1>Royal Darwin Hospital</h1>
+        <p class="station-desc">Ward block, lift shaft, Emergency canopy, St John Ambulance standee, and automatic backup generator transfer controller built in 3 mm MDF to demonstrate life-safety OT continuity.</p>
+
+        <div class="station-meta-grid">
+          <div class="station-meta-cell">
+            <span>Subnet &amp; VLAN</span>
+            <strong>10.10.4.0/24 · VLAN 104</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Controller</span>
+            <strong>ATS &amp; Canopy PLC .4.20</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>3 mm MDF Footprint</span>
+            <strong>142 &times; 82 &times; 122 mm</strong>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-download" href="../assets/Laser%20files/hospital-cutsheet.svg" download>Download hospital-cutsheet.svg</a>
+          <a class="btn btn-ghost" href="../../simulations/it-cyber/network-architect.html">VLSM Brief 02 in Network Architect &rarr;</a>
+        </div>
+      </div>
+
+      <figure class="hero-model-card">
+        <img src="../assets/trotec%20city%20models/Royal-Darwin-Hospital.jpeg" alt="Unpainted and painted 3 mm laser-cut MDF Royal Darwin Hospital and St John Ambulance model">
+        <figcaption class="hero-model-caption">
+          // TROTEC 3 MM MDF MODEL: Royal-Darwin-Hospital.jpeg paired with hospital-cutsheet.svg (Pi 4 oval base + ambulance standee).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<main class="content-body">
+  <section class="container-station part" id="topology">
+    <div class="part-header">
+      <span class="part-tag">Interactive network &amp; fail-safe topology</span>
+      <span>Click any node or switch topology view</span>
+    </div>
+    <h2>Mains-sense input, local backup generator transfer, and VLAN 104</h2>
+    <p class="summary">Life-safety transfer logic senses utility voltage locally via GPIO rather than waiting on a network message, ensuring Emergency lighting stays lit during both grid faults and network isolation.</p>
+
+    <div class="topo-panel">
+      <div class="topo-bar">
+        <span class="topo-bar-label">// topology view</span>
+        <div class="topo-btn-group">
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Physical Mains Sense &amp; ATS Relay" data-summary="GPIO 23 senses the 5 V feeder from Power and Water. If mains drops, OpenPLC energises the backup generator transfer relay (GPIO 17) within one scan cycle to keep Emergency bay LEDs lit.">Physical &amp; ATS</button>
+          <button type="button" class="topo-btn" data-topomode="logical" data-title="VLAN 104 Isolation" data-summary="10.10.4.20 resides on untagged VLAN 104 on the dedicated TL-SG108E OT switch, unreachable from clinical guest or campus networks.">Subnet &amp; VLAN</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="CI Fortify Islanded Operation" data-summary="With both the OT Isolation Plinth unplugged and upstream utility power interrupted, local diesel-generator changeover keeps Emergency bay lighting online autonomously.">CI Fortify Islanded</button>
+        </div>
+      </div>
+
+      <div class="topo-svg-wrap">
+        <svg viewBox="0 0 860 270" role="img" aria-label="Royal Darwin Hospital VLAN 104 topology diagram">
+          <line x1="210" y1="85" x2="345" y2="135" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="4,3" data-layer="physical fortify"/>
+          <line x1="210" y1="190" x2="345" y2="135" stroke="#f472b6" stroke-width="2" data-layer="all"/>
+          <line x1="535" y1="135" x2="650" y2="135" stroke="#facc15" stroke-width="2" stroke-dasharray="6,4" data-layer="physical logical"/>
+
+          <g data-show-only="fortify" opacity="0">
+            <rect x="542" y="102" width="98" height="24" rx="4" fill="#26101c" stroke="#f472b6" stroke-width="1.4"/>
+            <text x="591" y="118" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">ATS GEN ACTIVE</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Upstream Grid Feed (VLAN 103)" data-nodedesc="Physical 5 V mains sense line from Power and Water (10.10.3.20). Opto-isolated GPIO 23 detects loss of utility power immediately.">
+            <rect x="30" y="52" width="180" height="66" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.5"/>
+            <text x="44" y="78" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Bagot Grid Feeder</text>
+            <text x="44" y="96" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">GPIO 23 Mains Sense</text>
+            <text x="44" y="110" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Physical 5V sense wire</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Emergency Canopy &amp; Generator LEDs" data-nodedesc="Red Emergency blade sign LED, white ward lighting bus, and amber Generator-On indicator driven by local ATS changeover.">
+            <rect x="30" y="156" width="180" height="66" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.5"/>
+            <text x="44" y="182" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Emergency Bay + Gen</text>
+            <text x="44" y="200" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">GPIO 17 Relay + LEDs</text>
+            <text x="44" y="214" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Zero network dependency</text>
+          </g>
+
+          <g class="topo-node is-selected" data-nodetitle="Hospital ATS OpenPLC (10.10.4.20)" data-nodedesc="Raspberry Pi 4 mounted inside the 142 x 82 mm hospital base on VLAN 104. Rejects remote disable writes when mains sense is low.">
+            <rect x="345" y="96" width="190" height="78" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.8"/>
+            <text x="359" y="122" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="11">Hospital PLC (.4.20)</text>
+            <text x="359" y="140" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">VLAN 104 · OpenPLC ATS</text>
+            <text x="359" y="156" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Interlocked fail-safe transfer</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="OT Backbone Switch &amp; Plinth (10.99.0.2)" data-nodedesc="Port 4 on TP-Link TL-SG108E carries VLAN 104, isolated behind the physical OT pull-cable plinth.">
+            <rect x="650" y="96" width="180" height="78" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.6"/>
+            <text x="664" y="122" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="10.5">OT Switch + Plinth</text>
+            <text x="664" y="140" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">10.99.0.2 · Port 4</text>
+            <text x="664" y="156" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Mirrored to SOC .9.10</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="topo-readout">
+        <div class="topo-node-detail">
+          <span class="detail-eyebrow">// selected node</span>
+          <h3 data-role="node-title">Hospital ATS OpenPLC (10.10.4.20)</h3>
+          <p data-role="node-body">Raspberry Pi 4 mounted inside the 142 x 82 mm hospital base on VLAN 104. Rejects remote disable writes when mains sense is low.</p>
+        </div>
+        <div class="topo-mode-detail">
+          <span class="detail-eyebrow">// active view explanation</span>
+          <h3 data-role="mode-title">Physical Mains Sense &amp; ATS Relay</h3>
+          <p data-role="mode-body">GPIO 23 senses the 5 V feeder from Power and Water. If mains drops, OpenPLC energises the backup generator transfer relay (GPIO 17) within one scan cycle to keep Emergency bay LEDs lit.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="trotec">
+    <div class="part-header">
+      <span class="part-tag">Trotec Speedy 360 cut sheet</span>
+      <span>142 &times; 82 &times; 108 mm ward block + ambulance</span>
+    </div>
+    <h2>Vector cut sheet: hospital-cutsheet.svg</h2>
+    <div class="cutsheet-preview">
+      <img src="../assets/Laser%20files/hospital-cutsheet.svg" alt="Royal Darwin Hospital and St John Ambulance 3 mm MDF cut sheet">
+    </div>
+  </section>
+
+  <section class="container-station part" id="code">
+    <div class="part-header">
+      <span class="part-tag">Lab code snippets</span>
+      <span>Fail-safe ATS ladder / ST logic &amp; Modbus check</span>
+    </div>
+    <h2>Hardware-priority generator changeover and TCP 502 audit</h2>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// openplc: mains loss overrides remote inhibit</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre>(* Hardware mains-loss input always overrides Modbus test coils *)
+IF NOT Mains_Present_GPIO23 THEN
+  Backup_Gen_Relay_GPIO17 := TRUE;
+  Emergency_Canopy_LED := TRUE;
+ELSE
+  Backup_Gen_Relay_GPIO17 := Gen_Test_Mode_Coil;
+  Emergency_Canopy_LED := TRUE;
+END_IF;</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// verify vlan 104 isolation &amp; host firewall</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># Confirm Community VLAN 301 cannot reach Hospital PLC TCP 502
+nmap -Pn -p 502 10.10.4.20
+
+# Lock 10.10.4.20 Modbus input to OT HMI 10.10.1.10
+sudo nft add rule inet filter input tcp dport 502 ip saddr != 10.10.1.10 drop</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Station checklist</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>Royal Darwin Hospital build and verification checklist</h2>
+    <div class="checklist-progress" id="hospCheckStatus">// station checklist: 0 of 4 verified</div>
+    <ul class="checklist checklist-interactive" data-storage-key="cc_check_hospital_v1" data-status-id="hospCheckStatus">
+      <li data-idx="0">Cut hospital-cutsheet.svg on 3 mm MDF, assemble the ward block, lift shaft, Emergency canopy blade sign, and St John Ambulance standee.</li>
+      <li data-idx="1">Mount the Raspberry Pi 4 onto the oval base M2.5 standoffs and wire the Emergency canopy and backup generator LEDs.</li>
+      <li data-idx="2">Disconnect the 5 V utility feed from Power and Water and confirm the ATS logic switches to backup generator power with zero network dependency.</li>
+      <li data-idx="3">Verify TCP 502 on 10.10.4.20 is unreachable from Community VLANs and continues running when the OT Isolation Plinth is pulled (<a href="https://www.cyber.gov.au/publication/ci-fortify-advice-for-isolating-vital-systems" target="_blank" rel="noopener">ASD CI Fortify</a>).</li>
+    </ul>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../power-and-water/index.html">
+        <span class="session-nav-label">&larr; Previous Vital OT Station</span>
+        <span class="session-nav-title">Power and Water: Bagot Road Tower</span>
+      </a>
+      <a class="session-nav-item next" href="../darwinbus-and-airport/index.html">
+        <span class="session-nav-label">Next Vital OT Station &rarr;</span>
+        <span class="session-nav-title">Darwinbus Route 111 and Airport</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../power-and-water/index.html">Power and Water</a></li>
+          <li><a href="../darwinbus-and-airport/index.html">Darwinbus and Airport</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="../station-common.js" defer></script>
+</body>
+</html>

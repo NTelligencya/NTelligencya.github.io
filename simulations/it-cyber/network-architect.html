@@ -9,7 +9,7 @@
 <meta property="og:site_name" content="NT World Ink">
 <meta property="og:locale" content="en_AU">
 <meta property="og:title" content="Network Architect">
-<meta property="og:description" content="Practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.">
+<meta property="og:description" content="Interactive subnetting, VLSM allocation, and six-zone critical infrastructure segmentation lab companion for Cyber City Darwin.">
 <meta property="og:url" content="https://ntworldink.com/simulations/it-cyber/network-architect.html">
 <meta property="og:image" content="https://ntworldink.com/assets/brand/ntwi-social-card.png">
 <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="ntworld.ink. Learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Network Architect">
-<meta name="twitter:description" content="Practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.">
+<meta name="twitter:description" content="Interactive subnetting, VLSM allocation, and six-zone critical infrastructure segmentation lab companion for Cyber City Darwin.">
 <meta name="twitter:image" content="https://ntworldink.com/assets/brand/ntwi-social-card.png">
 <meta name="twitter:image:alt" content="ntworld.ink. Learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
@@ -25,362 +25,479 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0c">
 <!-- /social -->
-<title>Network Architect - IT Vocational Training</title>
+<title>Network Architect · NT World Ink</title>
+<meta name="description" content="Interactive subnetting, VLSM allocation, and six-zone critical infrastructure segmentation lab companion for Cyber City Darwin.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;600;800&family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/styles.css">
 <style>
+  /* ============================================================
+     Network Architect · Cyber City Darwin Companion Training Lab
+     Follows ntworld.ink white-on-black + teal chrome. Non-neutral
+     colours are strictly reserved for the six security zones.
+     ============================================================ */
   :root {
-    --bg: #0a0e1a;
-    --bg-elev: #131826;
-    --bg-card: #1a2133;
-    --border: #2a3249;
-    --text: #e8ecf5;
-    --text-dim: #8a94ab;
-    --text-faint: #5a6480;
-    --accent: #64d2ff;
-    --success: #4ade80;
-    --info: #60a5fa;
-    --warn: #fbbf24;
-    --danger: #f87171;
-    --purple: #c084fc;
-  }
+    --na-bg: #000000;
+    --na-panel: #0a0a0a;
+    --na-elev: #111114;
+    --na-border: #24262b;
+    --na-teal: #1ac9c9;
+    --na-teal-bright: #59e0df;
+    --na-teal-deep: #0d5558;
+    --na-teal-faint: #0a2527;
 
-  * { box-sizing: border-box; margin: 0; padding: 0; }
+    /* Six Cyber City Security Zone Colours (the only non-neutral colours) */
+    --zone-ot: #f472b6;    /* Vital OT (10.10.x.0/24) */
+    --zone-gov: #a78bfa;   /* Government and Defence (10.20.x.0/24) */
+    --zone-comm: #60a5fa;  /* Community (10.30.x.0/24) */
+    --zone-cloud: #fb923c; /* Data and Cloud (10.40.x.0/24) */
+    --zone-mgmt: #facc15;  /* Network Equipment / Management (10.99.0.0/24) */
+    --zone-out: #f5f5f7;   /* Outside / Untrusted (203.0.113.0/24) */
+  }
 
   body {
-    font-family: 'DM Sans', system-ui, sans-serif;
-    background: var(--bg);
-    background-image:
-      radial-gradient(circle at 20% 10%, rgba(100, 210, 255, 0.08) 0%, transparent 40%),
-      radial-gradient(circle at 80% 80%, rgba(192, 132, 252, 0.06) 0%, transparent 40%);
-    color: var(--text);
-    min-height: 100vh;
-    padding: 2rem 1rem;
-    line-height: 1.5;
+    background: var(--na-bg);
   }
 
-  .container { max-width: 860px; margin: 0 auto; }
+  .na-wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 32px;
+    position: relative;
+    z-index: 1;
+  }
 
-  header { text-align: center; margin-bottom: 2rem; }
+  .na-masthead {
+    padding: 40px 0 32px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 28px;
+  }
 
-  .eyebrow {
+  .na-kicker {
     font-family: 'JetBrains Mono', monospace;
-    color: var(--accent);
-    font-size: 0.75rem;
-    letter-spacing: 0.2em;
+    font-size: 11px;
+    letter-spacing: 0.16em;
     text-transform: uppercase;
-    margin-bottom: 0.75rem;
+    color: var(--na-teal);
+    margin-bottom: 14px;
   }
 
-  h1 {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 800;
-    font-size: clamp(1.6rem, 5vw, 2.5rem);
-    letter-spacing: -0.02em;
-    line-height: 1.1;
-    margin-bottom: 0.75rem;
+  .na-masthead h1 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 400;
+    font-size: clamp(36px, 5vw, 56px);
+    color: var(--text);
+    margin-bottom: 14px;
   }
 
-  h1 span {
-    background: linear-gradient(135deg, var(--accent), var(--purple));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .na-masthead .na-desc {
+    font-size: 17px;
+    line-height: 1.65;
+    color: var(--text-2);
+    max-width: 760px;
+    margin-bottom: 20px;
   }
 
-  .subtitle { color: var(--text-dim); font-size: 1rem; max-width: 560px; margin: 0 auto; }
+  .na-meta-line {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-3);
+  }
 
-  /* ===== Mode selector ===== */
+  .na-meta-line strong {
+    color: var(--text-2);
+    font-weight: 500;
+  }
+
+  /* Four-stage mode navigation */
   .mode-panel {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 0.85rem;
-    margin-bottom: 1.75rem;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
   }
 
   .mode-card {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 1.25rem;
+    background: var(--na-panel);
+    border: 1px solid var(--na-border);
+    border-radius: 8px;
+    padding: 16px 18px;
     cursor: pointer;
-    transition: all 0.25s ease;
     text-align: left;
-    position: relative;
-    overflow: hidden;
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
+    font-family: 'Manrope', sans-serif;
+    transition: border-color 0.2s ease, background 0.2s ease;
   }
 
-  .mode-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 100%; height: 3px;
-    background: linear-gradient(90deg, var(--accent), var(--purple));
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.3s ease;
+  .mode-card:hover {
+    border-color: var(--na-teal);
   }
 
-  .mode-card:hover { border-color: var(--accent); transform: translateY(-2px); }
-  .mode-card:hover::before { transform: scaleX(1); }
-  .mode-card.active { border-color: var(--accent); background: linear-gradient(180deg, rgba(100, 210, 255, 0.08), transparent); }
-  .mode-card.active::before { transform: scaleX(1); }
+  .mode-card.active {
+    border-color: var(--na-teal);
+    background: var(--na-teal-faint);
+  }
 
-  .mode-icon {
+  .mode-step {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: var(--accent);
-    margin-bottom: 0.35rem;
+    font-size: 10.5px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--na-teal);
+    margin-bottom: 6px;
   }
 
   .mode-card h3 {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 600;
-    font-size: 0.92rem;
-    margin-bottom: 0.25rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    font-size: 21px;
+    margin: 0 0 6px;
     color: var(--text);
   }
 
-  .mode-card p { color: var(--text-dim); font-size: 0.8rem; }
+  .mode-card p {
+    font-size: 13px;
+    line-height: 1.5;
+    color: var(--text-2);
+    margin: 0;
+  }
 
-  /* ===== Stats ===== */
+  /* Stats bar */
   .stats {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 0.9rem 1.25rem;
-    margin-bottom: 1.25rem;
+    background: var(--na-panel);
+    border: 1px solid var(--na-border);
+    border-radius: 8px;
+    padding: 13px 18px;
+    margin-bottom: 18px;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.85rem;
-    gap: 0.75rem;
+    font-size: 12.5px;
+    gap: 14px;
     flex-wrap: wrap;
   }
 
-  .stats-item { display: flex; gap: 0.5rem; align-items: center; }
-  .stats-label { color: var(--text-faint); text-transform: uppercase; letter-spacing: 0.1em; font-size: 0.68rem; }
-  .stats-value { color: var(--text); font-weight: 600; }
-  .stats-value.good { color: var(--success); }
-  .stats-value.bad { color: var(--danger); }
-  .stats-value.warn { color: var(--warn); }
+  .stats-item {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
 
-  /* ===== Panels ===== */
+  .stats-label {
+    color: var(--text-3);
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    font-size: 10.5px;
+  }
+
+  .stats-value {
+    color: var(--text);
+    font-weight: 500;
+  }
+
+  .stats-value.good { color: var(--na-teal-bright); }
+  .stats-value.bad  { color: var(--zone-ot); }
+  .stats-value.warn { color: var(--zone-mgmt); }
+
+  /* Core panels */
   .panel {
-    background: var(--bg-card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 1.75rem;
-    margin-bottom: 1.25rem;
+    background: var(--na-panel);
+    border: 1px solid var(--na-border);
+    border-radius: 10px;
+    padding: 24px 26px;
+    margin-bottom: 20px;
   }
 
   .panel-label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--accent);
+    font-size: 10.5px;
+    color: var(--na-teal);
     text-transform: uppercase;
-    letter-spacing: 0.15em;
-    margin-bottom: 0.85rem;
+    letter-spacing: 0.14em;
+    margin-bottom: 14px;
   }
 
-  /* ===== Feedback ===== */
+  /* Brief & Feedback blocks */
+  .brief {
+    background: var(--na-elev);
+    border: 1px solid var(--na-border);
+    border-left: 2px solid var(--na-teal);
+    border-radius: 6px;
+    padding: 15px 18px;
+    font-size: 14.5px;
+    line-height: 1.65;
+    color: var(--text-2);
+    margin-bottom: 18px;
+  }
+
+  .brief ul { margin: 8px 0 0 18px; }
+  .brief li { margin-bottom: 5px; color: var(--text-2); }
+  .brief strong { color: var(--text); }
+  .brief em { color: var(--zone-mgmt); font-style: normal; }
+
   .feedback {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-left: 1px solid var(--accent);
-    padding: 1rem 1.25rem;
-    border-radius: 8px;
-    margin: 0.75rem 0;
-    font-size: 0.9rem;
-    line-height: 1.55;
-    animation: slideIn 0.3s ease;
-  }
-  .feedback.good { border-left-color: var(--success); }
-  .feedback.bad { border-left-color: var(--danger); }
-  .feedback.caution { border-left-color: var(--warn); }
-  .feedback-title {
-    font-weight: 700;
-    margin-bottom: 0.3rem;
-    font-family: 'Unbounded', sans-serif;
-    font-size: 0.92rem;
+    background: var(--na-elev);
+    border: 1px solid var(--na-border);
+    border-left: 2px solid var(--na-teal);
+    padding: 14px 18px;
+    border-radius: 6px;
+    margin: 12px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--text-2);
   }
 
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateY(6px); }
-    to { opacity: 1; transform: translateY(0); }
+  .feedback.good { border-left-color: var(--na-teal-bright); }
+  .feedback.bad  { border-left-color: var(--zone-ot); }
+  .feedback.caution { border-left-color: var(--zone-mgmt); }
+
+  .feedback-title {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 6px;
+    font-weight: 500;
   }
+
+  .feedback.good .feedback-title { color: var(--na-teal-bright); }
+  .feedback.bad .feedback-title  { color: var(--zone-ot); }
+  .feedback.caution .feedback-title { color: var(--zone-mgmt); }
 
   @keyframes shake {
     0%, 100% { transform: translateX(0); }
-    25% { transform: translateX(-6px); }
-    75% { transform: translateX(6px); }
+    25% { transform: translateX(-5px); }
+    75% { transform: translateX(5px); }
   }
-  .shake { animation: shake 0.3s ease; }
+  .shake { animation: shake 0.28s ease; }
 
-  /* ===== Buttons ===== */
-  .controls { display: flex; gap: 0.75rem; flex-wrap: wrap; }
+  /* Action controls */
+  .controls {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
 
-  .btn {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
+  .na-btn {
+    background: var(--na-elev);
+    border: 1px solid var(--na-border);
     color: var(--text);
-    font-family: 'DM Sans', sans-serif;
-    font-weight: 500;
-    font-size: 0.95rem;
-    padding: 0.85rem 1.4rem;
-    border-radius: 10px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 12px 18px;
+    border-radius: 8px;
     cursor: pointer;
-    transition: all 0.2s ease;
-    flex: 1;
-    min-width: 140px;
+    transition: border-color 0.2s, background 0.2s, color 0.2s;
   }
-  .btn:hover:not(:disabled) { border-color: var(--accent); background: var(--bg-card); }
-  .btn:disabled { opacity: 0.45; cursor: default; }
 
-  .btn-primary {
-    background: linear-gradient(135deg, var(--accent), #4a9fd9);
-    border-color: transparent;
-    color: #06121c;
-    font-weight: 700;
+  .na-btn:hover:not(:disabled) {
+    border-color: var(--na-teal);
+    color: var(--na-teal-bright);
   }
-  .btn-primary:hover:not(:disabled) { background: linear-gradient(135deg, #7ddcff, var(--accent)); transform: translateY(-1px); }
 
-  /* ===== Brief box ===== */
-  .brief {
-    background: var(--bg-elev);
-    border-left: 1px solid var(--purple);
-    border-radius: 6px;
-    padding: 1rem 1.25rem;
-    font-size: 0.95rem;
-    line-height: 1.65;
-    margin-bottom: 1.25rem;
+  .na-btn:disabled {
+    opacity: 0.42;
+    cursor: default;
   }
-  .brief ul { margin: 0.5rem 0 0 1.2rem; }
-  .brief li { margin-bottom: 0.3rem; color: var(--text-dim); }
-  .brief li strong { color: var(--text); }
-  .brief em { color: var(--warn); font-style: normal; }
 
-  /* ===== Mode 1: flat network ===== */
+  .na-btn-primary {
+    background: var(--na-teal);
+    border-color: var(--na-teal);
+    color: #000000;
+    font-weight: 500;
+  }
+
+  .na-btn-primary:hover:not(:disabled) {
+    background: var(--na-teal-bright);
+    border-color: var(--na-teal-bright);
+    color: #000000;
+  }
+
+  /* Stage 01: Flat network canvas */
   #flat-canvas {
     display: block;
     width: 100%;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    background: var(--bg-elev);
-    margin-bottom: 1rem;
+    border: 1px solid var(--na-border);
+    border-radius: 8px;
+    background: #050608;
+    margin-bottom: 16px;
   }
 
   .health-track {
-    flex: 0 0 90px;
+    flex: 0 0 96px;
     height: 8px;
     border-radius: 4px;
-    background: var(--bg-card);
-    border: 1px solid var(--border);
+    background: var(--na-elev);
+    border: 1px solid var(--na-border);
     overflow: hidden;
   }
+
   .health-fill {
     height: 100%;
     width: 100%;
     border-radius: 4px;
-    background: var(--success);
-    transition: width 0.6s ease, background 0.6s ease;
+    background: var(--na-teal);
+    transition: width 0.5s ease, background 0.5s ease;
   }
 
-  /* ===== Mode 2: workshop ===== */
-  .binary-wrap { overflow-x: auto; padding-bottom: 0.35rem; }
+  /* Stage 02: Binary boundary workshop */
+  .scheme-strip {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 8px;
+    margin-bottom: 18px;
+  }
+
+  .scheme-card {
+    background: var(--na-elev);
+    border: 1px solid var(--na-border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.2s;
+  }
+
+  .scheme-card:hover,
+  .scheme-card.is-selected {
+    border-color: var(--na-teal);
+  }
+
+  .scheme-head {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .z-swatch {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .scheme-sub {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    color: var(--text-3);
+  }
+
+  .binary-wrap { overflow-x: auto; padding-bottom: 6px; }
 
   .binary-row {
     display: flex;
     align-items: center;
-    gap: 0.7rem;
-    margin-bottom: 0.6rem;
-    min-width: 560px;
+    gap: 10px;
+    margin-bottom: 8px;
+    min-width: 580px;
   }
+
   .binary-row-label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.62rem;
+    font-size: 10px;
     text-transform: uppercase;
     letter-spacing: 0.1em;
-    color: var(--text-faint);
-    width: 62px;
+    color: var(--text-3);
+    width: 64px;
     flex-shrink: 0;
     text-align: right;
   }
-  .octet-group { display: flex; flex-direction: column; gap: 0.25rem; }
-  .octet-bits { display: flex; gap: 2px; }
+
+  .octet-group { display: flex; flex-direction: column; gap: 4px; }
+  .octet-bits  { display: flex; gap: 2px; }
+
   .bit {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    font-weight: 600;
-    width: 17px;
-    height: 24px;
+    font-size: 11px;
+    width: 18px;
+    height: 25px;
     display: flex;
     align-items: center;
     justify-content: center;
-    border-radius: 4px;
-    border: 1px solid var(--border);
-    color: var(--text-faint);
-    transition: all 0.2s ease;
+    border-radius: 3px;
+    border: 1px solid var(--na-border);
+    color: var(--text-3);
   }
-  .bit.b-base { border-color: rgba(96, 165, 250, 0.45); color: var(--info); background: rgba(96, 165, 250, 0.07); }
-  .bit.b-sub  { border-color: var(--accent); color: var(--accent); background: rgba(100, 210, 255, 0.14); box-shadow: 0 0 8px rgba(100, 210, 255, 0.2); }
-  .bit.b-host { border-color: rgba(192, 132, 252, 0.5); color: var(--purple); background: rgba(192, 132, 252, 0.08); }
+
+  .bit.b-base { border-color: rgba(96, 165, 250, 0.48); color: var(--zone-comm); background: rgba(96, 165, 250, 0.08); }
+  .bit.b-sub  { border-color: var(--na-teal); color: var(--na-teal-bright); background: rgba(26, 201, 201, 0.14); }
+  .bit.b-host { border-color: rgba(167, 139, 250, 0.48); color: var(--zone-gov); background: rgba(167, 139, 250, 0.08); }
+
   .octet-dec {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.72rem;
-    color: var(--text-dim);
+    font-size: 11px;
+    color: var(--text-2);
     text-align: center;
   }
-  .octet-dot { color: var(--text-faint); font-family: 'JetBrains Mono', monospace; align-self: flex-start; padding-top: 3px; }
+
+  .octet-dot {
+    color: var(--text-3);
+    font-family: 'JetBrains Mono', monospace;
+    align-self: flex-start;
+    padding-top: 3px;
+  }
 
   .bit-legend {
     display: flex;
-    gap: 1rem;
+    gap: 18px;
     flex-wrap: wrap;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.65rem;
+    font-size: 10.5px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--text-faint);
-    margin: 0.4rem 0 1rem;
+    color: var(--text-3);
+    margin: 8px 0 16px;
   }
-  .bit-legend .lg-base { color: var(--info); }
-  .bit-legend .lg-sub { color: var(--accent); }
-  .bit-legend .lg-host { color: var(--purple); }
+
+  .bit-legend .lg-base { color: var(--zone-comm); }
+  .bit-legend .lg-sub  { color: var(--na-teal-bright); }
+  .bit-legend .lg-host { color: var(--zone-gov); }
 
   .boundary-controls {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-    margin: 0.75rem 0 1rem;
+    gap: 14px;
+    margin: 12px 0 18px;
     flex-wrap: wrap;
   }
+
   .cidr-readout {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 800;
-    font-size: 1.7rem;
-    color: var(--accent);
-    min-width: 82px;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    font-size: 34px;
+    color: var(--na-teal-bright);
+    min-width: 72px;
   }
+
   .step-btn {
     font-family: 'JetBrains Mono', monospace;
-    font-weight: 800;
-    font-size: 1.1rem;
-    width: 42px;
-    height: 42px;
-    border-radius: 10px;
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    color: var(--accent);
+    font-size: 16px;
+    width: 38px;
+    height: 38px;
+    border-radius: 6px;
+    border: 1px solid var(--na-border);
+    background: var(--na-elev);
+    color: var(--na-teal);
     cursor: pointer;
-    transition: all 0.15s ease;
   }
-  .step-btn:hover:not(:disabled) { border-color: var(--accent); transform: translateY(-1px); }
+
+  .step-btn:hover:not(:disabled) { border-color: var(--na-teal); }
   .step-btn:disabled { opacity: 0.35; cursor: default; }
 
   input[type="range"] {
@@ -388,294 +505,514 @@
     appearance: none;
     flex: 1;
     min-width: 160px;
-    height: 6px;
+    height: 5px;
     border-radius: 3px;
-    background: linear-gradient(90deg, var(--info), var(--accent), var(--purple));
+    background: var(--na-border);
     outline: none;
     cursor: pointer;
   }
+
   input[type="range"]::-webkit-slider-thumb {
     -webkit-appearance: none;
     appearance: none;
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    background: var(--accent);
-    border: 3px solid var(--bg);
-    box-shadow: 0 0 10px rgba(100, 210, 255, 0.5);
+    background: var(--na-teal);
+    border: 2px solid #000000;
     cursor: pointer;
   }
+
   input[type="range"]::-moz-range-thumb {
-    width: 20px;
-    height: 20px;
+    width: 18px;
+    height: 18px;
     border-radius: 50%;
-    background: var(--accent);
-    border: 3px solid var(--bg);
-    box-shadow: 0 0 10px rgba(100, 210, 255, 0.5);
+    background: var(--na-teal);
+    border: 2px solid #000000;
     cursor: pointer;
   }
-  input[type="range"]:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 
   .ws-facts {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
-    gap: 0.75rem;
-    margin-bottom: 1rem;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 18px;
   }
+
   .fact {
-    background: var(--bg-elev);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 0.85rem 1rem;
+    background: var(--na-elev);
+    border: 1px solid var(--na-border);
+    border-radius: 8px;
+    padding: 14px 16px;
   }
+
   .fact-num {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 800;
-    font-size: 1.15rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 18px;
     color: var(--text);
   }
-  .fact-num.hl { color: var(--accent); }
+
+  .fact-num.hl { color: var(--na-teal-bright); }
+
   .fact-label {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6rem;
+    font-size: 10px;
     text-transform: uppercase;
-    letter-spacing: 0.1em;
-    color: var(--text-faint);
-    margin-top: 0.2rem;
+    letter-spacing: 0.12em;
+    color: var(--text-3);
+    margin-top: 4px;
   }
-  .fact-note { font-size: 0.72rem; color: var(--text-dim); margin-top: 0.3rem; line-height: 1.4; }
 
-  .range-table { width: 100%; border-collapse: collapse; font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; }
+  .fact-note {
+    font-size: 12.5px;
+    color: var(--text-2);
+    margin-top: 6px;
+    line-height: 1.45;
+  }
+
+  .range-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 12px;
+  }
+
   .range-table th {
     text-align: left;
-    color: var(--text-faint);
+    color: var(--na-teal);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-size: 0.62rem;
-    font-weight: 600;
-    padding: 0.4rem 0.6rem;
-    border-bottom: 1px solid var(--border);
+    letter-spacing: 0.1em;
+    font-size: 10px;
+    font-weight: 500;
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid var(--na-border);
   }
-  .range-table td { padding: 0.45rem 0.6rem; border-bottom: 1px dashed var(--border); color: var(--text-dim); }
-  .range-table td.net { color: var(--accent); font-weight: 600; }
-  .range-table td.bcast { color: var(--warn); }
-  .range-note { font-size: 0.75rem; color: var(--text-faint); margin-top: 0.5rem; font-family: 'JetBrains Mono', monospace; }
 
-  /* ===== Mode 3: commission ===== */
-  .dept-row {
-    padding: 0.85rem 0;
-    border-bottom: 1px dashed var(--border);
+  .range-table td {
+    padding: 8px 10px 8px 0;
+    border-bottom: 1px solid var(--rule);
+    color: var(--text-2);
   }
+
+  .range-table td.net   { color: var(--text); }
+  .range-table td.bcast { color: var(--zone-mgmt); }
+
+  .range-note {
+    font-size: 11.5px;
+    color: var(--text-3);
+    margin-top: 8px;
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* Stage 03: VLSM Commissioning */
+  .dept-row {
+    padding: 14px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+
   .dept-row:last-of-type { border-bottom: none; }
+
   .dept-head {
     display: flex;
     justify-content: space-between;
     align-items: baseline;
-    gap: 0.75rem;
+    gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 0.55rem;
+    margin-bottom: 9px;
   }
+
   .dept-name {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 600;
-    font-size: 0.88rem;
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    font-size: 20px;
+    color: var(--text);
   }
+
   .dept-swatch {
     display: inline-block;
-    width: 10px; height: 10px;
-    border-radius: 3px;
-    margin-right: 0.5rem;
-    vertical-align: baseline;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    margin-right: 8px;
+    vertical-align: middle;
   }
-  .dept-need { font-family: 'JetBrains Mono', monospace; font-size: 0.72rem; color: var(--text-dim); }
-  .dept-need em { color: var(--warn); font-style: normal; }
-  .size-opts { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+
+  .dept-need {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+
+  .dept-need em {
+    color: var(--zone-mgmt);
+    font-style: normal;
+  }
+
+  .size-opts { display: flex; gap: 7px; flex-wrap: wrap; }
+
   .size-opt {
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    padding: 0.42rem 0.65rem;
-    border-radius: 8px;
-    border: 1px solid var(--border);
-    background: var(--bg-elev);
-    color: var(--text-faint);
+    font-size: 11px;
+    padding: 7px 11px;
+    border-radius: 6px;
+    border: 1px solid var(--na-border);
+    background: var(--na-elev);
+    color: var(--text-2);
     cursor: pointer;
-    transition: all 0.15s ease;
+    transition: border-color 0.15s, color 0.15s, background 0.15s;
   }
-  .size-opt strong { color: var(--text-dim); font-weight: 800; }
-  .size-opt:hover:not(:disabled) { border-color: var(--accent); color: var(--text); }
+
+  .size-opt strong { color: var(--text); font-weight: 500; }
+  .size-opt:hover { border-color: var(--na-teal); color: var(--text); }
+
   .size-opt.selected {
-    border-color: var(--accent);
-    color: var(--accent);
-    background: rgba(100, 210, 255, 0.1);
+    border-color: var(--na-teal);
+    color: var(--na-teal-bright);
+    background: var(--na-teal-faint);
   }
-  .size-opt.selected strong { color: var(--accent); }
-  .size-opt:disabled { cursor: default; opacity: 0.7; }
+
+  .size-opt.selected strong { color: var(--na-teal-bright); }
 
   .addr-bar {
     display: flex;
-    height: 34px;
-    border-radius: 8px;
+    height: 32px;
+    border-radius: 6px;
     overflow: hidden;
-    border: 1px solid var(--border);
-    background: repeating-linear-gradient(45deg, var(--bg-elev), var(--bg-elev) 6px, #101524 6px, #101524 12px);
-    margin-bottom: 0.5rem;
+    border: 1px solid var(--na-border);
+    background: #060709;
+    margin-bottom: 10px;
   }
+
   .addr-seg {
     height: 100%;
     display: flex;
     align-items: center;
     justify-content: center;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.6rem;
-    font-weight: 600;
-    color: rgba(10, 14, 26, 0.9);
+    font-size: 10px;
+    font-weight: 500;
+    color: #050608;
     overflow: hidden;
     white-space: nowrap;
-    transition: width 0.35s ease;
+    transition: width 0.3s ease;
   }
+
   .addr-legend {
     display: flex;
-    gap: 0.9rem;
+    gap: 14px;
     flex-wrap: wrap;
     font-family: 'JetBrains Mono', monospace;
-    font-size: 0.66rem;
-    color: var(--text-dim);
-    margin-bottom: 1rem;
+    font-size: 11px;
+    color: var(--text-2);
+    margin-bottom: 16px;
   }
-  .addr-legend .lg-item { display: flex; align-items: center; gap: 0.35rem; }
-  .addr-legend .lg-item.exhausted { color: var(--danger); }
-  .lg-dot { width: 9px; height: 9px; border-radius: 3px; display: inline-block; }
 
-  /* ===== Results ===== */
-  .results { text-align: center; padding: 2.25rem 2rem; }
-  .results-score {
-    font-family: 'Unbounded', sans-serif;
-    font-weight: 800;
-    font-size: clamp(2.4rem, 9vw, 4rem);
-    line-height: 1;
-    margin: 1rem 0;
-    background: linear-gradient(135deg, var(--accent), var(--purple));
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
+  .addr-legend .lg-item { display: flex; align-items: center; gap: 6px; }
+  .addr-legend .lg-item.exhausted { color: var(--zone-ot); }
+  .lg-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+  /* Stage 04: Cyber City Firewall & OT Isolation Plinth */
+  .fw-grid {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 18px;
+    margin-top: 14px;
   }
-  .verdict { font-family: 'Unbounded', sans-serif; font-size: 1.2rem; font-weight: 600; margin: 0.75rem 0 0.5rem; }
-  .verdict-detail { color: var(--text-dim); font-size: 0.95rem; max-width: 480px; margin: 0 auto 1.5rem; }
+
+  .probe-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .probe-btn {
+    text-align: left;
+    background: var(--na-elev);
+    border: 1px solid var(--na-border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    cursor: pointer;
+    color: var(--text);
+    transition: border-color 0.2s, background 0.2s;
+  }
+
+  .probe-btn:hover,
+  .probe-btn.is-active {
+    border-color: var(--na-teal);
+    background: var(--na-teal-faint);
+  }
+
+  .probe-route {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    color: var(--na-teal-bright);
+    display: block;
+    margin-bottom: 4px;
+  }
+
+  .probe-desc {
+    font-size: 13px;
+    color: var(--text-2);
+  }
+
+  .fw-console pre {
+    margin: 0 0 12px;
+    padding: 14px 16px;
+    font-size: 11.5px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+
+  .toggle-row {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 16px;
+  }
+
+  .tog-btn {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid var(--na-border);
+    background: var(--na-elev);
+    color: var(--text-2);
+    cursor: pointer;
+  }
+
+  .tog-btn.is-on {
+    border-color: var(--na-teal);
+    background: var(--na-teal);
+    color: #000000;
+    font-weight: 500;
+  }
+
+  /* Results & Checklist */
+  .results { text-align: center; padding: 34px 24px; }
+
+  .results-score {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 500;
+    font-size: clamp(44px, 7vw, 68px);
+    line-height: 1;
+    margin: 12px 0;
+    color: var(--na-teal-bright);
+  }
+
+  .verdict {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 26px;
+    color: var(--text);
+    margin: 8px 0;
+  }
+
+  .verdict-detail {
+    color: var(--text-2);
+    font-size: 15px;
+    max-width: 520px;
+    margin: 0 auto 22px;
+  }
+
+  .checklist-progress {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--na-teal);
+    margin-bottom: 10px;
+  }
 
   .hidden { display: none !important; }
 
   #confetti-canvas {
     position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
     pointer-events: none;
     z-index: 9999;
   }
 
-  footer {
-    text-align: center;
-    margin-top: 2rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
-    color: var(--text-faint);
-    letter-spacing: 0.1em;
+  @media (max-width: 920px) {
+    .mode-panel { grid-template-columns: repeat(2, 1fr); }
+    .scheme-strip { grid-template-columns: repeat(3, 1fr); }
+    .fw-grid { grid-template-columns: 1fr; }
+    .ws-facts { grid-template-columns: 1fr; }
   }
 
-  @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
-  }
-
-  @media (max-width: 640px) {
-    body { padding: 1rem 0.75rem; }
+  @media (max-width: 600px) {
+    .na-wrap { padding: 0 20px; }
     .mode-panel { grid-template-columns: 1fr; }
-    .panel { padding: 1.25rem; }
-    .cidr-readout { font-size: 1.4rem; min-width: 68px; }
+    .scheme-strip { grid-template-columns: repeat(2, 1fr); }
   }
 </style>
 </head>
 <body>
+<div class="noise-overlay"></div>
 <canvas id="confetti-canvas"></canvas>
 
-<div class="container">
-  <header>
-    <div class="eyebrow">// IT Vocational Training • Module 03</div>
-    <h1>Network <span>Architect</span></h1>
-    <p class="subtitle">One flat network works fine, right up until it doesn't. Watch a network drown in its own chatter, learn where the boundary line goes, then design subnets for real clients.</p>
-  </header>
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="/index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="/index.html">Home</a>
+      <a href="/simulations/index.html">Tools</a>
+      <a href="/cyber-city/index.html" rel="nofollow">Cyber City Hub</a>
+      <a href="/resources/index.html">Resources</a>
+      <a href="/flashcards/index.html">Flashcards</a>
+      <a href="/index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
 
-  <div class="mode-panel">
-    <button class="mode-card active" data-mode="flat">
-      <div class="mode-icon">01</div>
-      <h3>The Flat Network</h3>
-      <p>Watch one network degrade as the business grows. See why subnets exist.</p>
+<div class="na-wrap">
+  <nav class="breadcrumb" aria-label="Breadcrumb">
+    <a href="/index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="/simulations/index.html">Simulations</a>
+    <span class="sep">/</span>
+    <span>Network Architect</span>
+  </nav>
+
+  <section class="na-masthead">
+    <div class="na-kicker">// IT &amp; Cyber Simulation · Cyber City Darwin Companion Lab</div>
+    <h1>Network Architect</h1>
+    <p class="na-desc">Interactive training tool covering broadcast domains, 32-bit CIDR boundaries, variable-length subnet allocation, and six-zone critical infrastructure isolation used on the Cyber City Darwin model.</p>
+    <div class="na-meta-line">
+      <span>SCHEME · <strong>10.zone.site.0/24 + 203.0.113.0/24</strong></span>
+      <span>STAGES · <strong>Flat LAN, CIDR Boundary, VLSM Briefs, Zone Isolation</strong></span>
+      <span>GROUNDING · <strong>ASD CI Fortify &amp; Essentials for OT</strong></span>
+    </div>
+  </section>
+
+  <div class="mode-panel" role="tablist" aria-label="Training stages">
+    <button type="button" class="mode-card active" data-mode="flat">
+      <div class="mode-step">// Stage 01</div>
+      <h3>Flat Network Failure</h3>
+      <p>Observe broadcast load and lateral exposure when Darwin sites share one flat /24.</p>
     </button>
-    <button class="mode-card" data-mode="workshop">
-      <div class="mode-icon">02</div>
-      <h3>The Workshop</h3>
-      <p>Slide the network/host boundary and watch the maths respond live.</p>
+    <button type="button" class="mode-card" data-mode="workshop">
+      <div class="mode-step">// Stage 02</div>
+      <h3>CIDR &amp; Zone Scheme</h3>
+      <p>Move the 32-bit network/host boundary and inspect the 10.zone.site.0/24 map.</p>
     </button>
-    <button class="mode-card" data-mode="commission">
-      <div class="mode-icon">03</div>
-      <h3>The Commission</h3>
-      <p>Real client briefs. Size a subnet for every department; live with the result.</p>
+    <button type="button" class="mode-card" data-mode="commission">
+      <div class="mode-step">// Stage 03</div>
+      <h3>VLSM Commissioning</h3>
+      <p>Size subnets for three Territory briefs so day-one hosts and planned hires fit.</p>
+    </button>
+    <button type="button" class="mode-card" data-mode="isolation">
+      <div class="mode-step">// Stage 04</div>
+      <h3>Cyber City Isolation</h3>
+      <p>Test zone firewall rules, mirror-port visibility, and the physical OT pull-cable plinth.</p>
     </button>
   </div>
 
-  <!-- ============ MODE 1: THE FLAT NETWORK ============ -->
+  <!-- ============ STAGE 01: FLAT NETWORK FAILURE ============ -->
   <section id="flat-section">
     <div class="stats">
-      <div class="stats-item"><span class="stats-label">Devices</span><span class="stats-value" id="fl-devices">6</span></div>
-      <div class="stats-item"><span class="stats-label">Broadcasts/min</span><span class="stats-value" id="fl-broadcasts">~90</span></div>
-      <div class="stats-item"><span class="stats-label">Network health</span><div class="health-track"><div class="health-fill" id="fl-health"></div></div></div>
+      <div class="stats-item"><span class="stats-label">Endpoints</span><span class="stats-value" id="fl-devices">6</span></div>
+      <div class="stats-item"><span class="stats-label">Broadcasts / min</span><span class="stats-value" id="fl-broadcasts">~84</span></div>
+      <div class="stats-item"><span class="stats-label">Segment health</span><div class="health-track"><div class="health-fill" id="fl-health"></div></div></div>
     </div>
 
     <div class="panel">
-      <div class="panel-label" id="fl-canvas-label">// 192.168.10.0/24 — one broadcast domain</div>
-      <canvas id="flat-canvas" height="360"></canvas>
-      <div class="brief" id="fl-narration">Monday, 9 am. Your client has six machines in Admin, all on a single flat network: <strong>192.168.10.0/24</strong>. Every device shares one broadcast domain: when any machine shouts <em>"who has 192.168.10.7?"</em>, every other machine hears it and must stop to check. With six devices, that's nothing. Watch what happens as the business grows.</div>
-      <div id="fl-feedback"></div>
+      <div class="panel-label" id="fl-canvas-label">// 10.0.0.0/24: single flat broadcast domain</div>
+      <canvas id="flat-canvas" height="350"></canvas>
+      <div class="brief" id="fl-narration">Bench prototype, 9:00 am. Six campus workstations at <strong>Charles Darwin University</strong> sit on a single flat subnet: <strong>10.0.0.0/24</strong>. Every endpoint shares one Layer-2 broadcast domain: whenever a host sends an ARP request (<em>"who has 10.0.0.20?"</em>), every other interface receives the frame and interrupts its CPU to inspect it. Step through what happens when civic offices, cloud racks, Port OT controllers, and open visitor Wi-Fi are patched into the same flat switch.</div>
       <div class="controls">
-        <button class="btn btn-primary" id="fl-action">A department moves in →</button>
-        <button class="btn hidden" id="fl-replay">Replay from the start</button>
+        <button type="button" class="na-btn na-btn-primary" id="fl-action">Patch in next Darwin precinct &rarr;</button>
+        <button type="button" class="na-btn hidden" id="fl-replay">Reset stage</button>
       </div>
     </div>
   </section>
 
-  <!-- ============ MODE 2: THE WORKSHOP ============ -->
+  <!-- ============ STAGE 02: CIDR & ZONE SCHEME WORKSHOP ============ -->
   <section id="workshop-section" class="hidden">
     <div class="stats">
-      <div class="stats-item"><span class="stats-label">Boundary</span><span class="stats-value" id="ws-stat-prefix">/26</span></div>
-      <div class="stats-item"><span class="stats-label">Subnets</span><span class="stats-value" id="ws-stat-subnets">4</span></div>
-      <div class="stats-item"><span class="stats-label">Usable hosts each</span><span class="stats-value" id="ws-stat-hosts">62</span></div>
+      <div class="stats-item"><span class="stats-label">Active prefix</span><span class="stats-value" id="ws-stat-prefix">/26</span></div>
+      <div class="stats-item"><span class="stats-label">Subnets in /24</span><span class="stats-value" id="ws-stat-subnets">4</span></div>
+      <div class="stats-item"><span class="stats-label">Usable hosts / subnet</span><span class="stats-value" id="ws-stat-hosts">62</span></div>
       <div class="stats-item"><span class="stats-label">Challenges</span><span class="stats-value good" id="ws-stat-quiz">0 / 5</span></div>
     </div>
 
     <div class="panel">
-      <div class="panel-label">// The boundary — 192.168.10.0, mask sliding from /24 to /30</div>
+      <div class="panel-label">// Cyber City 10.zone.site.0/24 base selector (click any zone to load its bits)</div>
+      <div class="scheme-strip" id="ws-scheme-strip">
+        <button type="button" class="scheme-card" data-base="10.10.1" data-zname="Vital OT: Port (VLAN 101)">
+          <div class="scheme-head"><span class="z-swatch" style="background:var(--zone-ot)"></span><span>Vital OT</span></div>
+          <div class="scheme-sub">10.10.1.0</div>
+        </button>
+        <button type="button" class="scheme-card" data-base="10.20.1" data-zname="Gov & Defence: Enclave">
+          <div class="scheme-head"><span class="z-swatch" style="background:var(--zone-gov)"></span><span>Gov &amp; Def</span></div>
+          <div class="scheme-sub">10.20.1.0</div>
+        </button>
+        <button type="button" class="scheme-card is-selected" data-base="10.30.2" data-zname="Community: Casuarina (VLAN 302)">
+          <div class="scheme-head"><span class="z-swatch" style="background:var(--zone-comm)"></span><span>Community</span></div>
+          <div class="scheme-sub">10.30.2.0</div>
+        </button>
+        <button type="button" class="scheme-card" data-base="10.40.1" data-zname="Data & Cloud: Hall (VLAN 401)">
+          <div class="scheme-head"><span class="z-swatch" style="background:var(--zone-cloud)"></span><span>Data &amp; Cloud</span></div>
+          <div class="scheme-sub">10.40.1.0</div>
+        </button>
+        <button type="button" class="scheme-card" data-base="10.99.0" data-zname="Management: Core (VLAN 999)">
+          <div class="scheme-head"><span class="z-swatch" style="background:var(--zone-mgmt)"></span><span>Net Core</span></div>
+          <div class="scheme-sub">10.99.0.0</div>
+        </button>
+        <button type="button" class="scheme-card" data-base="203.0.113" data-zname="Outside: Public Range">
+          <div class="scheme-head"><span class="z-swatch" style="background:var(--zone-out)"></span><span>Outside</span></div>
+          <div class="scheme-sub">203.0.113.0</div>
+        </button>
+      </div>
+
+      <div class="panel-label" id="ws-boundary-label">// 32-bit boundary: 10.30.2.0, sliding from /24 to /30</div>
       <div class="binary-wrap">
         <div class="binary-row" id="ws-addr-row"></div>
         <div class="binary-row" id="ws-mask-row"></div>
       </div>
       <div class="bit-legend">
-        <span class="lg-base">■ base network bits (fixed /24)</span>
-        <span class="lg-sub">■ borrowed subnet bits</span>
-        <span class="lg-host">■ host bits</span>
+        <span class="lg-base">Base network bits (fixed /24: 10.zone.site)</span>
+        <span class="lg-sub">Borrowed subnet bits</span>
+        <span class="lg-host">Host bits</span>
       </div>
+
       <div class="boundary-controls">
-        <button class="step-btn" id="ws-minus" aria-label="Move boundary left">−</button>
-        <input type="range" id="ws-slider" min="24" max="30" step="1" value="26" aria-label="Network/host boundary">
-        <button class="step-btn" id="ws-plus" aria-label="Move boundary right">+</button>
+        <button type="button" class="step-btn" id="ws-minus" aria-label="Move boundary left">-</button>
+        <input type="range" id="ws-slider" min="24" max="30" step="1" value="26" aria-label="Network and host bit boundary">
+        <button type="button" class="step-btn" id="ws-plus" aria-label="Move boundary right">+</button>
         <div class="cidr-readout" id="ws-cidr">/26</div>
       </div>
+
       <div class="ws-facts">
-        <div class="fact"><div class="fact-num" id="ws-mask-dec">255.255.255.192</div><div class="fact-label">Subnet mask</div></div>
-        <div class="fact"><div class="fact-num hl" id="ws-subnets">4</div><div class="fact-label">Subnets created</div><div class="fact-note" id="ws-subnets-note"></div></div>
-        <div class="fact"><div class="fact-num hl" id="ws-hosts">62</div><div class="fact-label">Usable hosts / subnet</div><div class="fact-note" id="ws-hosts-note"></div></div>
+        <div class="fact">
+          <div class="fact-num" id="ws-mask-dec">255.255.255.192</div>
+          <div class="fact-label">Dotted decimal mask</div>
+          <div class="fact-note" id="ws-zone-note">Community: Casuarina (VLAN 302)</div>
+        </div>
+        <div class="fact">
+          <div class="fact-num hl" id="ws-subnets">4</div>
+          <div class="fact-label">Subnets carved from /24</div>
+          <div class="fact-note" id="ws-subnets-note"></div>
+        </div>
+        <div class="fact">
+          <div class="fact-num hl" id="ws-hosts">62</div>
+          <div class="fact-label">Usable hosts per subnet</div>
+          <div class="fact-note" id="ws-hosts-note"></div>
+        </div>
       </div>
-      <div class="panel-label" id="ws-ranges-label">// The first subnets this boundary creates</div>
+
+      <div class="panel-label">// First subnets produced inside this /24</div>
       <div style="overflow-x:auto;">
         <table class="range-table">
-          <thead><tr><th>Network</th><th>First usable</th><th>Last usable</th><th>Broadcast</th></tr></thead>
+          <thead><tr><th>Network ID</th><th>First usable</th><th>Last usable</th><th>Broadcast</th></tr></thead>
           <tbody id="ws-ranges"></tbody>
         </table>
       </div>
@@ -683,1029 +1020,1286 @@
     </div>
 
     <div class="panel" id="ws-quiz-panel">
-      <div class="panel-label">// Challenge <span id="ws-quiz-pos">1 / 5</span> — answer by setting the slider above</div>
+      <div class="panel-label">// Challenge <span id="ws-quiz-pos">1 / 5</span>: set the slider above and lock in</div>
       <div class="brief" id="ws-quiz-text"></div>
       <div id="ws-quiz-feedback"></div>
       <div class="controls">
-        <button class="btn btn-primary" id="ws-lock">Lock in <span id="ws-lock-cidr">/26</span></button>
-        <button class="btn hidden" id="ws-quiz-next">Next Challenge →</button>
+        <button type="button" class="na-btn na-btn-primary" id="ws-lock">Lock in <span id="ws-lock-cidr">/26</span></button>
+        <button type="button" class="na-btn hidden" id="ws-quiz-next">Next challenge &rarr;</button>
       </div>
     </div>
 
     <div class="panel results hidden" id="ws-results">
-      <div class="panel-label">// Workshop complete</div>
+      <div class="panel-label">// Stage 02 complete</div>
       <div class="results-score" id="ws-final"></div>
       <div class="verdict" id="ws-verdict"></div>
       <div class="verdict-detail" id="ws-detail"></div>
-      <div class="controls" style="max-width:420px;margin:0 auto;">
-        <button class="btn" id="ws-restart">Run Challenges Again</button>
-        <button class="btn btn-primary" id="ws-to-commission">Next: The Commission →</button>
+      <div class="controls" style="justify-content:center;">
+        <button type="button" class="na-btn" id="ws-restart">Repeat challenges</button>
+        <button type="button" class="na-btn na-btn-primary" id="ws-to-commission">Continue to VLSM Commissioning &rarr;</button>
       </div>
     </div>
   </section>
 
-  <!-- ============ MODE 3: THE COMMISSION ============ -->
+  <!-- ============ STAGE 03: VLSM COMMISSIONING ============ -->
   <section id="commission-section" class="hidden">
     <div class="stats">
       <div class="stats-item"><span class="stats-label">Brief</span><span class="stats-value" id="cm-position">1 / 3</span></div>
       <div class="stats-item"><span class="stats-label">Commissioned</span><span class="stats-value good" id="cm-passed">0</span></div>
-      <div class="stats-item"><span class="stats-label">Failed designs</span><span class="stats-value bad" id="cm-fails">0</span></div>
+      <div class="stats-item"><span class="stats-label">Rejected designs</span><span class="stats-value bad" id="cm-fails">0</span></div>
     </div>
 
     <div class="panel" id="cm-design-panel">
-      <div class="panel-label" id="cm-title">// Client brief</div>
+      <div class="panel-label" id="cm-title">// Precinct brief</div>
       <div class="brief" id="cm-brief"></div>
-      <div class="panel-label">// Assign a subnet size to every department</div>
+      <div class="panel-label">// Select a subnet prefix for each segment</div>
       <div id="cm-depts"></div>
-      <div class="panel-label" style="margin-top:1.25rem;">// 192.168.10.0/24 address space — 256 addresses total</div>
+      <div class="panel-label" style="margin-top:20px;" id="cm-bar-label">// 256-address /24 block allocation (largest blocks aligned first)</div>
       <div class="addr-bar" id="cm-bar"></div>
       <div class="addr-legend" id="cm-legend"></div>
       <div id="cm-prompt"></div>
       <div class="controls">
-        <button class="btn btn-primary" id="cm-commission">Commission the Network →</button>
+        <button type="button" class="na-btn na-btn-primary" id="cm-commission">Commission precinct subnets &rarr;</button>
       </div>
     </div>
 
     <div class="panel hidden" id="cm-results-panel">
-      <div class="panel-label">// Commissioning report</div>
+      <div class="panel-label">// Commissioning test report</div>
       <div id="cm-verdicts"></div>
-      <div class="controls" style="margin-top:1rem;">
-        <button class="btn" id="cm-retry">Revise the Design</button>
-        <button class="btn btn-primary hidden" id="cm-next">Next Brief →</button>
+      <div class="controls" style="margin-top:16px;">
+        <button type="button" class="na-btn" id="cm-retry">Revise subnet sizes</button>
+        <button type="button" class="na-btn na-btn-primary hidden" id="cm-next">Next brief &rarr;</button>
       </div>
     </div>
 
     <div class="panel results hidden" id="cm-final-results">
-      <div class="panel-label">// The Commission complete</div>
+      <div class="panel-label">// Stage 03 complete</div>
       <div class="results-score" id="cm-final"></div>
       <div class="verdict" id="cm-final-verdict"></div>
       <div class="verdict-detail" id="cm-final-detail"></div>
-      <div class="controls" style="max-width:300px;margin:0 auto;">
-        <button class="btn btn-primary" id="cm-restart">Run Again</button>
+      <div class="controls" style="justify-content:center;">
+        <button type="button" class="na-btn" id="cm-restart">Run briefs again</button>
+        <button type="button" class="na-btn na-btn-primary" id="cm-to-isolation">Continue to Cyber City Isolation &rarr;</button>
       </div>
     </div>
   </section>
 
-  <footer>// Module 03 of 03 • Network Architect</footer>
+  <!-- ============ STAGE 04: CYBER CITY ISOLATION & FIREWALL LAB ============ -->
+  <section id="isolation-section" class="hidden">
+    <div class="stats">
+      <div class="stats-item"><span class="stats-label">Default policy</span><span class="stats-value" id="fw-stat-policy">Default-Deny</span></div>
+      <div class="stats-item"><span class="stats-label">OT Isolation Plinth</span><span class="stats-value good" id="fw-stat-plinth">Connected</span></div>
+      <div class="stats-item"><span class="stats-label">Vendor WireGuard</span><span class="stats-value" id="fw-stat-vpn">Disabled (Off)</span></div>
+      <div class="stats-item"><span class="stats-label">SOC Mirror Visibility</span><span class="stats-value" id="fw-stat-soc">OT + Core Switches</span></div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-label">// Physical controls &amp; Linux nftables posture</div>
+      <div class="brief">
+        Subnets create boundaries; the <strong>4-port Linux firewall (10.99.0.1)</strong> and <strong>dedicated OT switch (TP-Link TL-SG108E)</strong> enforce what crosses them. Toggle the physical OT Isolation Plinth (<a href="https://www.cyber.gov.au/publication/ci-fortify-advice-for-isolating-vital-systems" target="_blank" rel="noopener">ASD CI Fortify</a>) and Vendor WireGuard tunnel (<a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">ASD Essentials for OT PRO-20</a>), then send test probes across the six Cyber City zones.
+      </div>
+
+      <div class="toggle-row">
+        <button type="button" class="tog-btn is-on" id="togDefaultDeny">Firewall: Default-Deny Active</button>
+        <button type="button" class="tog-btn" id="togPullPlinth">Pull OT Isolation Plinth Cable</button>
+        <button type="button" class="tog-btn" id="togVendorTicket">Approve Vendor WireGuard + MFA Window</button>
+      </div>
+
+      <div class="fw-grid">
+        <div class="probe-list" id="fwProbeList">
+          <button type="button" class="probe-btn is-active" data-probe="uni_ot">
+            <span class="probe-route">10.30.1.105 (CDU Wi-Fi) &rarr; 10.10.1.20:502 (Port Crane PLC)</span>
+            <span class="probe-desc">Red team attempts unauthenticated pymodbus boom-gate write from Community into Vital OT.</span>
+          </button>
+          <button type="button" class="probe-btn" data-probe="hmi_ot">
+            <span class="probe-route">10.10.1.10 (Port HMI) &rarr; 10.10.1.20:502 (Port Crane PLC)</span>
+            <span class="probe-desc">Local Vital OT operator polls the Port controller directly across the dedicated TL-SG108E OT switch.</span>
+          </button>
+          <button type="button" class="probe-btn" data-probe="web_dmz">
+            <span class="probe-route">203.0.113.11 (Residence 1) &rarr; 10.30.10.10:443 (CDU Screened DMZ)</span>
+            <span class="probe-desc">Resident browses the public University HTTPS web server hosted inside VLAN 310.</span>
+          </button>
+          <button type="button" class="probe-btn" data-probe="vendor_bms">
+            <span class="probe-route">203.0.113.50 (Contractor) &rarr; 10.99.0.50 &rarr; 10.10.6.20 (Data Hall BMS)</span>
+            <span class="probe-desc">Third-party chiller technician requests remote maintenance access into Vital OT cooling (VLAN 106).</span>
+          </button>
+          <button type="button" class="probe-btn" data-probe="ev_cloud">
+            <span class="probe-route">203.0.113.60 (Connected EV 4G) &rarr; 198.51.100.20:1883 (Overseas Broker)</span>
+            <span class="probe-desc">Jordan's EV ute streams GPS telemetry while parked inside Defence (10.20.1.0/24). Check what the SOC sees.</span>
+          </button>
+        </div>
+
+        <div class="fw-console">
+          <div class="panel-label">// Firewall decision, Suricata IDS &amp; OT continuity</div>
+          <div id="fwVerdictBox" class="feedback good"></div>
+          <pre id="fwRuleSnippet"></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PERSISTENT LEARNING CHECKLIST ============ -->
+  <section class="panel" id="architect-checklist-section">
+    <div class="panel-label">// Companion training checklist (saved in your browser)</div>
+    <div class="checklist-progress" id="naChecklistStatus">// mastery progress: 0 of 8 verified</div>
+    <ul class="checklist checklist-interactive" id="naChecklist">
+      <li data-idx="0">Explain why adding devices to a flat /24 compounds ARP and discovery broadcast traffic across every interface.</li>
+      <li data-idx="1">Calculate usable hosts per subnet as 2^(host bits) minus 2, accounting for the network ID and broadcast address.</li>
+      <li data-idx="2">Map Cyber City's deterministic 10.zone.site.0/24 scheme across Vital OT (10), Gov/Defence (20), Community (30), Data/Cloud (40), and Management (99).</li>
+      <li data-idx="3">Allocate variable-length subnets largest block first so every block aligns cleanly to its power-of-two address boundary.</li>
+      <li data-idx="4">Include stated near-term growth when sizing subnets so new devices do not fail DHCP onto 169.254.x.x APIPA addresses.</li>
+      <li data-idx="5">Segment supermarket refrigeration controllers (VLAN 303) away from retail point-of-sale tills (VLAN 302).</li>
+      <li data-idx="6">Verify that pulling the single cable at the OT Isolation Plinth severs external paths while local OpenPLC loops keep running (<a href="https://www.cyber.gov.au/publication/ci-fortify-advice-for-isolating-vital-systems" target="_blank" rel="noopener">ASD CI Fortify</a>).</li>
+      <li data-idx="7">Identify why the Cyber City SOC (10.20.9.10) sees mirrored switch frames from internal VLANs yet remains blind to 4G EV and Starlink CGNAT paths.</li>
+    </ul>
+
+    <div class="cta-row" style="margin-top:20px;">
+      <a class="btn btn-primary" href="/cyber-city/index.html" rel="nofollow">Open Cyber City Darwin Hub &rarr;</a>
+      <a class="btn btn-ghost" href="/simulations/it-cyber/firewall-gatekeeper.html">Open Firewall Gatekeeper &rarr;</a>
+    </div>
+  </section>
+
+  <p class="last-updated">Last updated 23 November 2026</p>
 </div>
 
+<footer class="site footer-plate" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="/index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// related tools</h4>
+        <ul>
+          <li><a href="/simulations/it-cyber/firewall-gatekeeper.html">Firewall Gatekeeper</a></li>
+          <li><a href="/simulations/networking/04-ip-calculator.html">IP Address Calculator</a></li>
+          <li><a href="/simulations/networking/07-switch-config.html">Switch Configuration Lab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="/simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v2.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="/search.js" defer></script>
 <script>
-// ================= CONFETTI =================
-const confettiCanvas = document.getElementById('confetti-canvas');
-const cctx = confettiCanvas.getContext('2d');
-let confettiParticles = [];
-let confettiAnimating = false;
+(function () {
+  'use strict';
 
-function sizeCanvas() {
-  confettiCanvas.width = window.innerWidth;
-  confettiCanvas.height = window.innerHeight;
-}
-sizeCanvas();
-window.addEventListener('resize', sizeCanvas);
+  var confettiCanvas = document.getElementById('confetti-canvas');
+  var cctx = confettiCanvas.getContext('2d');
+  var confettiParticles = [];
+  var confettiAnimating = false;
 
-const confettiColors = ['#64d2ff', '#c084fc', '#4ade80', '#fbbf24', '#f87171', '#60a5fa', '#ffffff'];
+  function sizeConfetti() {
+    confettiCanvas.width = window.innerWidth;
+    confettiCanvas.height = window.innerHeight;
+  }
+  sizeConfetti();
+  window.addEventListener('resize', sizeConfetti);
 
-function launchConfetti() {
-  const origins = [
-    { x: 0, y: window.innerHeight, angleBase: -60 },
-    { x: window.innerWidth, y: window.innerHeight, angleBase: -120 }
+  /* Strict Cyber City 6-zone palette + teal chrome only */
+  var confettiColours = ['#1ac9c9', '#f472b6', '#a78bfa', '#60a5fa', '#fb923c', '#facc15', '#f5f5f7'];
+
+  function launchConfetti() {
+    if (reducedMotion) return;
+    var origins = [
+      { x: 0, y: window.innerHeight, angleBase: -60 },
+      { x: window.innerWidth, y: window.innerHeight, angleBase: -120 }
+    ];
+    origins.forEach(function (o) {
+      for (var i = 0; i < 40; i++) {
+        var angle = (o.angleBase + (Math.random() * 46 - 23)) * Math.PI / 180;
+        var speed = 11 + Math.random() * 13;
+        confettiParticles.push({
+          x: o.x,
+          y: o.y,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed,
+          size: 5 + Math.random() * 5,
+          colour: confettiColours[Math.floor(Math.random() * confettiColours.length)],
+          rotation: Math.random() * 360,
+          spin: (Math.random() - 0.5) * 10,
+          life: 1
+        });
+      }
+    });
+    if (!confettiAnimating) {
+      confettiAnimating = true;
+      animateConfetti();
+    }
+  }
+
+  function animateConfetti() {
+    cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    confettiParticles.forEach(function (p) {
+      p.vy += 0.34;
+      p.vx *= 0.99;
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rotation += p.spin;
+      p.life -= 0.01;
+      cctx.save();
+      cctx.translate(p.x, p.y);
+      cctx.rotate(p.rotation * Math.PI / 180);
+      cctx.globalAlpha = Math.max(0, p.life);
+      cctx.fillStyle = p.colour;
+      cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+      cctx.restore();
+    });
+    confettiParticles = confettiParticles.filter(function (p) {
+      return p.life > 0 && p.y < confettiCanvas.height + 40;
+    });
+    if (confettiParticles.length > 0) {
+      requestAnimationFrame(animateConfetti);
+    } else {
+      confettiAnimating = false;
+      cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
+    }
+  }
+
+  function el(id) { return document.getElementById(id); }
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* =====================================================================
+     STAGE 01: FLAT NETWORK FAILURE -> CYBER CITY ZONES
+     ===================================================================== */
+  var flatDepartments = [
+    { name: 'CDU Campus', zoneLabel: '10.30.1.0/24', machines: 6, colour: '#60a5fa', cx: 0.17, cy: 0.28, narration: '' },
+    { name: 'Parliament & Police', zoneLabel: '10.20.x.0/24', machines: 8, colour: '#a78bfa', cx: 0.83, cy: 0.28,
+      narration: '<strong>NT Parliament House and Police</strong> connect (8 hosts, including the CUPS print server). Because the switch is still one flat <strong>10.0.0.0/24</strong> broadcast domain, every ARP request and DHCP renewal from Campus interrupts Government hosts as well.' },
+    { name: 'Data Hall', zoneLabel: '10.40.1.0/24', machines: 9, colour: '#fb923c', cx: 0.17, cy: 0.76,
+      narration: '<strong>Darwin Data Centre</strong> racks come online (9 hosts). Broadcast load compounds rather than adding linearly: each new interface both transmits broadcasts and processes everyone else\'s chatter.' },
+    { name: 'Port & Water OT', zoneLabel: '10.10.x.0/24', machines: 8, colour: '#f472b6', cx: 0.83, cy: 0.76,
+      narration: '<strong>Port of Darwin and Bagot Rd Water Tower</strong> OpenPLC controllers are patched straight into the same switch. Industrial Modbus TCP controllers on port 502 have no built-in password check, and 31 endpoints now share one broadcast domain.' },
+    { name: 'Open Visitor Wi-Fi', zoneLabel: 'Untrusted', machines: 11, colour: '#f5f5f7', cx: 0.50, cy: 0.79,
+      narration: 'An <strong>Open Visitor Wi-Fi</strong> access point is plugged into a spare switch port. Untrusted phones and laptops now sit Layer-2 adjacent to Parliament servers and Vital OT crane and pump PLCs with zero router or firewall between them.' }
   ];
-  origins.forEach(o => {
-    for (let i = 0; i < 55; i++) {
-      const angle = (o.angleBase + (Math.random() * 50 - 25)) * Math.PI / 180;
-      const speed = 12 + Math.random() * 14;
-      confettiParticles.push({
-        x: o.x, y: o.y,
-        vx: Math.cos(angle) * speed, vy: Math.sin(angle) * speed,
-        size: 6 + Math.random() * 6,
-        colour: confettiColors[Math.floor(Math.random() * confettiColors.length)],
-        rotation: Math.random() * 360,
-        spin: (Math.random() - 0.5) * 12,
-        shape: Math.random() > 0.5 ? 'rect' : 'streamer',
-        life: 1
-      });
-    }
-  });
-  if (!confettiAnimating) { confettiAnimating = true; animateConfetti(); }
-}
 
-function animateConfetti() {
-  cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height);
-  confettiParticles.forEach(p => {
-    p.vy += 0.35; p.vx *= 0.99;
-    p.x += p.vx; p.y += p.vy;
-    p.rotation += p.spin; p.life -= 0.008;
-    cctx.save();
-    cctx.translate(p.x, p.y);
-    cctx.rotate(p.rotation * Math.PI / 180);
-    cctx.globalAlpha = Math.max(0, p.life);
-    cctx.fillStyle = p.colour;
-    if (p.shape === 'streamer') cctx.fillRect(-p.size, -p.size / 4, p.size * 2, p.size / 2);
-    else cctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
-    cctx.restore();
-  });
-  confettiParticles = confettiParticles.filter(p => p.life > 0 && p.y < confettiCanvas.height + 50);
-  if (confettiParticles.length > 0) requestAnimationFrame(animateConfetti);
-  else { confettiAnimating = false; cctx.clearRect(0, 0, confettiCanvas.width, confettiCanvas.height); }
-}
+  var flatCompromiseNarration = 'A laptop on <strong>Open Visitor Wi-Fi</strong> runs a three-second ARP and port 502 scan. On a flat /24, discovery requires zero routing: it immediately locates the <strong>Port of Darwin boom-gate PLC</strong> and <strong>Parliament print server</strong> and toggles coil 1 directly.';
 
-const el = id => document.getElementById(id);
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var flatSegmentNarration = 'You segment the tabletop into <strong>10.zone.site.0/24 subnets</strong> behind the <strong>Linux nftables firewall (10.99.0.1)</strong> and move Vital OT onto its dedicated <strong>TP-Link TL-SG108E switch</strong>. Broadcasts stop at each gateway, and default-deny rules drop Community-to-OT Modbus probes immediately.';
 
-// =====================================================================
-// CONTENT — edit these arrays to extend the module. Logic lives below.
-// =====================================================================
+  var flatCanvas = el('flat-canvas');
+  var fctx = flatCanvas.getContext('2d');
+  var flNodes = [];
+  var flRipples = [];
+  var flStage = 0;
+  var flSegmented = false;
+  var flCompromised = false;
+  var flRunning = false;
+  var flPhase = 'grow';
+  var flTick = 0;
 
-// ---- Mode 1: the departments that move onto the flat network, in order.
-// Stage 0 (Admin) is preloaded. Each click on the action button adds the next.
-const flatDepartments = [
-  { name: 'Admin', machines: 6, colour: '#60a5fa', cx: 0.16, cy: 0.28,
-    narration: '' }, // preloaded; opening narration is in the HTML above
-  { name: 'Finance', machines: 8, colour: '#c084fc', cx: 0.84, cy: 0.28,
-    narration: 'Finance moves in: eight more devices, including the <strong>payroll file server</strong> and two printers. Still one flat network, so every ARP request, DHCP renewal and discovery broadcast from any of these 14 devices interrupts <em>all</em> of them.' },
-  { name: 'Sales', machines: 10, colour: '#4ade80', cx: 0.16, cy: 0.78,
-    narration: 'Sales arrives with ten laptops. Broadcast load doesn\u2019t just add up, it compounds: every new device both <strong>sends</strong> broadcasts and must <strong>process everyone else\u2019s</strong>. The network is getting noisy and nothing is even "wrong" yet.' },
-  { name: 'Warehouse', machines: 8, colour: '#64d2ff', cx: 0.84, cy: 0.78,
-    narration: 'Warehouse comes online: barcode scanners and dispatch terminals. <strong>32 devices, one broadcast domain.</strong> Every machine now burns real CPU time on chatter that has nothing to do with it, and a single faulty NIC could storm the whole building.' },
-  { name: 'Guest Wi-Fi', machines: 12, colour: '#fbbf24', cx: 0.5, cy: 0.80,
-    narration: 'Management adds <strong>Guest Wi-Fi</strong>\u2026 onto the same flat network. Visitors\u2019 personal laptops now sit in the same broadcast domain as the payroll server. There is no boundary of any kind between them.' }
-];
-
-const flatCompromiseNarration = 'A visitor\u2019s laptop is <strong style="color:var(--danger)">infected</strong>. On a flat network, discovery is free: one broadcast sweep and it has already found the Finance printers and the payroll file server. Nothing separates guest traffic from finance traffic, because to the network they <em>are</em> the same network.';
-
-const flatSegmentNarration = 'You carve the /24 into <strong>one subnet per department</strong>, joined by a router. Routers do not forward broadcasts, so each department\u2019s chatter now stays inside its own boundary. And because guest traffic must cross the router to reach Finance, you finally have a chokepoint where security policy can be enforced. <strong>This is what subnetting is for.</strong> The maths comes next.';
-
-// ---- Mode 2: quiz challenges, answered by setting the slider.
-const workshopChallenges = [
-  { text: 'The design calls for <strong>as many subnets as possible</strong>, but every subnet must still offer <strong>at least 50 usable hosts</strong>. Set the boundary.',
-    answer: 26, minHosts: 50, minSubnets: 0,
-    success: '/26 gives 62 usable hosts per subnet (2\u2076 \u2212 2) across 4 subnets. Borrow one more bit (/27) and you\u2019d double the subnets but drop to 30 usable hosts: below the requirement.' },
-  { text: 'You need <strong>at least 6 separate subnets</strong>, and each must hold <strong>at least 20 hosts</strong>.',
-    answer: 27, minHosts: 20, minSubnets: 6,
-    success: '/27 creates 8 subnets of 30 usable hosts each. /26 has plenty of hosts but only 4 subnets; /28 has plenty of subnets but only 14 usable hosts. The boundary always trades one against the other.' },
-  { text: 'One department has <strong>100 devices</strong> that must share a single subnet. Give them the <strong>smallest subnet that still fits</strong>; no wasted half-network.',
-    answer: 25, minHosts: 100, minSubnets: 0,
-    success: '/25 offers 126 usable hosts (2\u2077 \u2212 2): the tightest fit for 100 devices. /26 tops out at 62; leaving it at /24 fits too, but hands the entire network to one department.' },
-  { text: 'Router-to-router links need <strong>exactly 2 usable addresses</strong> each: one router at either end. Carve so nothing is wasted on them.',
-    answer: 30, minHosts: 2, minSubnets: 0,
-    success: '/30 leaves 2 host bits: 4 addresses, of which 2 are usable. One address per router, zero waste. This is the classic point-to-point link size.' },
-  { text: 'A CCTV rollout needs <strong>lots of small segments</strong>: at least <strong>12 subnets</strong>, each with <strong>at least 10 usable hosts</strong>.',
-    answer: 28, minHosts: 10, minSubnets: 12,
-    success: '/28 yields 16 subnets of 14 usable hosts each. /27 falls short with only 8 subnets; /29 has the subnet count but only 6 usable hosts per subnet.' }
-];
-
-// ---- Mode 3: client briefs. `growth` hosts arrive AFTER commissioning.
-// Hints about growth are stated in the brief, so failing to plan for it is a
-// (recoverable) lesson, not a trick.
-const commissionBriefs = [
-  {
-    title: 'Brief 01 \u2014 The Branch Office',
-    brief: '<strong>Client:</strong> Territory Allied Services, new branch office. You have <strong>192.168.10.0/24</strong>. Three departments are moving in:<ul><li><strong>Admin</strong> \u2014 20 devices</li><li><strong>Sales</strong> \u2014 25 devices</li><li><strong>Warehouse</strong> \u2014 10 devices (scanners and dispatch terminals)</li></ul>Give each department its own subnet, sized to what it actually needs.',
-    departments: [
-      { name: 'Admin', need: 20, growth: 0, growthNote: '' },
-      { name: 'Sales', need: 25, growth: 0, growthNote: '' },
-      { name: 'Warehouse', need: 10, growth: 0, growthNote: '' }
-    ],
-    moral: 'Several designs pass this brief; what matters is that every department fits and no block is grossly oversized. That discipline is what keeps address space in reserve for whatever the client asks for next.'
-  },
-  {
-    title: 'Brief 02 \u2014 The Clinic',
-    brief: '<strong>Client:</strong> Stuart Highway Medical Clinic. You have <strong>192.168.10.0/24</strong>. Four departments:<ul><li><strong>Reception &amp; Wards</strong> \u2014 50 devices</li><li><strong>Consulting</strong> \u2014 25 devices</li><li><strong>Radiology</strong> \u2014 12 devices, <em>and the practice manager mentions they\u2019re hiring 6 more staff next quarter</em></li><li><strong>Records</strong> \u2014 10 devices</li></ul>Design it so nothing breaks when Radiology grows.',
-    departments: [
-      { name: 'Reception & Wards', need: 50, growth: 0, growthNote: '' },
-      { name: 'Consulting', need: 25, growth: 0, growthNote: '' },
-      { name: 'Radiology', need: 12, growth: 6, growthNote: 'hiring 6 more next quarter' },
-      { name: 'Records', need: 10, growth: 0, growthNote: '' }
-    ],
-    moral: 'Departments aren\u2019t the same size, so their subnets shouldn\u2019t be either. Sizing for the number in the brief alone is how networks fail three months after handover: size for the stated need <em>plus the growth the client told you about</em>.'
-  },
-  {
-    title: 'Brief 03 \u2014 The Campus',
-    brief: '<strong>Client:</strong> Top End Training Campus. You still have only <strong>192.168.10.0/24</strong>, and five networks must fit inside it:<ul><li><strong>Teaching Labs</strong> \u2014 100 devices</li><li><strong>Staff</strong> \u2014 50 devices, <em>with 8 new hires already signed for next term</em></li><li><strong>Admin</strong> \u2014 25 devices</li><li><strong>Servers</strong> \u2014 10 devices</li><li><strong>CCTV</strong> \u2014 4 cameras</li></ul>Equal-sized subnets cannot fit this. Every block must be exactly as big as it needs to be, and no bigger.',
-    departments: [
-      { name: 'Teaching Labs', need: 100, growth: 0, growthNote: '' },
-      { name: 'Staff', need: 50, growth: 8, growthNote: '8 new hires next term' },
-      { name: 'Admin', need: 25, growth: 0, growthNote: '' },
-      { name: 'Servers', need: 10, growth: 0, growthNote: '' },
-      { name: 'CCTV', need: 4, growth: 0, growthNote: '' }
-    ],
-    moral: 'This is VLSM thinking: variable-length subnet masks. The /25 + /26 + /27 + /28 + /29 design uses 248 of 256 addresses; there was no room for a single oversized block. Real networks are designed exactly this way, largest requirement first.'
-  }
-];
-
-const commissionPalette = ['#64d2ff', '#c084fc', '#4ade80', '#fbbf24', '#60a5fa', '#f472b6'];
-
-// =====================================================================
-// SHARED SUBNET MATHS
-// =====================================================================
-function blockSize(prefix) { return Math.pow(2, 32 - prefix); }        // addresses in the block
-function usableHosts(prefix) { return blockSize(prefix) - 2; }          // minus network + broadcast
-function subnetCount(prefix) { return Math.pow(2, prefix - 24); }       // when carving a /24
-
-// =====================================================================
-// MODE 1: THE FLAT NETWORK
-// =====================================================================
-const flatCanvas = el('flat-canvas');
-const fctx = flatCanvas.getContext('2d');
-
-let flNodes = [];          // {ox, oy, cluster, colour, flash, compromised, server}
-let flRipples = [];        // {x, y, r, max, cluster}
-let flStage = 0;           // how many departments (beyond none) are loaded
-let flSegmented = false;
-let flCompromised = false;
-let flRunning = false;
-let flPhase = 'grow';      // grow -> compromised -> segmented -> done
-let flTick = 0;
-
-function flatDeviceCount() {
-  let n = 0;
-  for (let i = 0; i < flStage; i++) n += flatDepartments[i].machines;
-  return n;
-}
-
-function sizeFlatCanvas() {
-  const w = flatCanvas.parentElement.clientWidth - 2;
-  flatCanvas.width = Math.max(300, w);
-  flatCanvas.height = Math.min(420, Math.max(300, Math.round(w * 0.52)));
-}
-
-function addFlatDepartment(index) {
-  const d = flatDepartments[index];
-  for (let m = 0; m < d.machines; m++) {
-    const angle = (m / d.machines) * Math.PI * 2 + Math.random() * 0.6;
-    const r = 0.045 + Math.random() * 0.075;
-    flNodes.push({
-      ox: Math.cos(angle) * r,
-      oy: Math.sin(angle) * r * 0.85,
-      cluster: index,
-      colour: d.colour,
-      flash: 0,
-      compromised: false,
-      server: (index === 1 && m === 0) // the payroll server in Finance
-    });
-  }
-}
-
-function nodePos(n) {
-  const d = flatDepartments[n.cluster];
-  const w = flatCanvas.width, h = flatCanvas.height, s = Math.min(w, h);
-  return { x: d.cx * w + n.ox * s * 1.6, y: d.cy * h + n.oy * s * 1.6 };
-}
-
-function clusterBox(index) {
-  const d = flatDepartments[index];
-  const w = flatCanvas.width, h = flatCanvas.height, s = Math.min(w, h);
-  const rw = s * 0.16 * 1.6 + 26, rh = s * 0.14 * 1.6 + 30;
-  return { x: d.cx * w - rw, y: d.cy * h - rh, w: rw * 2, h: rh * 2 };
-}
-
-function spawnRipple() {
-  if (flNodes.length === 0) return;
-  const n = flNodes[Math.floor(Math.random() * flNodes.length)];
-  const p = nodePos(n);
-  let max;
-  if (flSegmented) {
-    const b = clusterBox(n.cluster);
-    max = Math.max(b.w, b.h) * 0.62;
-  } else {
-    max = Math.hypot(flatCanvas.width, flatCanvas.height) * 0.75;
-  }
-  flRipples.push({ x: p.x, y: p.y, r: reducedMotion ? max * 0.7 : 0, max, cluster: n.cluster, alpha: reducedMotion ? 0.5 : 1 });
-}
-
-function drawFlat() {
-  const w = flatCanvas.width, h = flatCanvas.height;
-  fctx.clearRect(0, 0, w, h);
-  flTick++;
-
-  // spawn ripples: frequency scales with device count for the drama
-  const rate = flSegmented ? 0.010 : Math.min(0.09, flNodes.length * 0.0022);
-  if (Math.random() < rate) spawnRipple();
-
-  // subnet boxes + router (segmented state)
-  if (flSegmented) {
-    for (let i = 0; i < flStage; i++) {
-      const b = clusterBox(i);
-      fctx.strokeStyle = 'rgba(100, 210, 255, 0.35)';
-      fctx.lineWidth = 1.5;
-      fctx.setLineDash([6, 5]);
-      fctx.strokeRect(b.x, b.y, b.w, b.h);
-      fctx.setLineDash([]);
-      // link cluster to router
-      const d = flatDepartments[i];
-      fctx.strokeStyle = 'rgba(138, 148, 171, 0.3)';
-      fctx.beginPath();
-      fctx.moveTo(d.cx * w, d.cy * h);
-      fctx.lineTo(w * 0.5, h * 0.46);
-      fctx.stroke();
-    }
-    // router
-    fctx.fillStyle = '#4ade80';
-    fctx.strokeStyle = 'rgba(74, 222, 128, 0.4)';
-    fctx.lineWidth = 2;
-    fctx.beginPath();
-    fctx.rect(w * 0.5 - 13, h * 0.46 - 9, 26, 18);
-    fctx.fill();
-    fctx.stroke();
-    fctx.fillStyle = '#0a0e1a';
-    fctx.font = '600 8px "JetBrains Mono", monospace';
-    fctx.textAlign = 'center';
-    fctx.fillText('RTR', w * 0.5, h * 0.46 + 3);
-    fctx.fillStyle = 'rgba(74, 222, 128, 0.85)';
-    fctx.font = '600 9px "JetBrains Mono", monospace';
-    fctx.fillText('broadcasts stop here', w * 0.5, h * 0.46 + 26);
+  function flatDeviceCount() {
+    var n = 0;
+    for (var i = 0; i < flStage; i++) n += flatDepartments[i].machines;
+    return n;
   }
 
-  // compromise lines (flat state only)
-  if (flCompromised && !flSegmented) {
-    const bad = flNodes.find(n => n.compromised);
-    if (bad) {
-      const bp = nodePos(bad);
-      const pulse = 0.35 + 0.3 * Math.sin(flTick / 14);
-      const targets = flNodes.filter(n => n.cluster === 1).slice(0, 3);
-      targets.forEach(t => {
-        const tp = nodePos(t);
-        fctx.strokeStyle = 'rgba(248, 113, 113, ' + pulse + ')';
-        fctx.lineWidth = 1.4;
-        fctx.setLineDash([5, 5]);
-        fctx.beginPath();
-        fctx.moveTo(bp.x, bp.y);
-        fctx.lineTo(tp.x, tp.y);
-        fctx.stroke();
-        fctx.setLineDash([]);
+  function sizeFlatCanvas() {
+    var w = flatCanvas.parentElement.clientWidth - 2;
+    flatCanvas.width = Math.max(300, w);
+    flatCanvas.height = Math.min(400, Math.max(290, Math.round(w * 0.48)));
+  }
+
+  function addFlatDepartment(index) {
+    var d = flatDepartments[index];
+    for (var m = 0; m < d.machines; m++) {
+      var angle = (m / d.machines) * Math.PI * 2 + Math.random() * 0.5;
+      var r = 0.045 + Math.random() * 0.07;
+      flNodes.push({
+        ox: Math.cos(angle) * r,
+        oy: Math.sin(angle) * r * 0.85,
+        cluster: index,
+        colour: d.colour,
+        flash: 0,
+        compromised: false,
+        critical: (index === 3 && m === 0) || (index === 1 && m === 0)
       });
     }
   }
 
-  // ripples
-  flRipples.forEach(rp => {
+  function nodePos(n) {
+    var d = flatDepartments[n.cluster];
+    var w = flatCanvas.width, h = flatCanvas.height, s = Math.min(w, h);
+    return { x: d.cx * w + n.ox * s * 1.6, y: d.cy * h + n.oy * s * 1.6 };
+  }
+
+  function clusterBox(index) {
+    var d = flatDepartments[index];
+    var w = flatCanvas.width, h = flatCanvas.height, s = Math.min(w, h);
+    var rw = s * 0.16 * 1.6 + 26, rh = s * 0.135 * 1.6 + 28;
+    return { x: d.cx * w - rw, y: d.cy * h - rh, w: rw * 2, h: rh * 2 };
+  }
+
+  function spawnRipple() {
+    if (flNodes.length === 0) return;
+    var n = flNodes[Math.floor(Math.random() * flNodes.length)];
+    var p = nodePos(n);
+    var max;
     if (flSegmented) {
-      const b = clusterBox(rp.cluster);
-      fctx.save();
-      fctx.beginPath();
-      fctx.rect(b.x, b.y, b.w, b.h);
-      fctx.clip();
+      var b = clusterBox(n.cluster);
+      max = Math.max(b.w, b.h) * 0.6;
+    } else {
+      max = Math.hypot(flatCanvas.width, flatCanvas.height) * 0.75;
     }
-    const fade = 1 - rp.r / rp.max;
-    fctx.strokeStyle = 'rgba(100, 210, 255, ' + (0.45 * fade * rp.alpha) + ')';
-    fctx.lineWidth = 1.5;
-    fctx.beginPath();
-    fctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
-    fctx.stroke();
-    if (flSegmented) fctx.restore();
+    flRipples.push({ x: p.x, y: p.y, r: reducedMotion ? max * 0.7 : 0, max: max, cluster: n.cluster, alpha: reducedMotion ? 0.5 : 1 });
+  }
 
-    // flash nodes the ripple passes (only nodes it can reach)
-    flNodes.forEach(n => {
-      if (flSegmented && n.cluster !== rp.cluster) return;
-      const p = nodePos(n);
-      if (Math.abs(Math.hypot(p.x - rp.x, p.y - rp.y) - rp.r) < 9) n.flash = 1;
-    });
-    rp.r += reducedMotion ? rp.max * 0.05 : 2.4;
-    if (reducedMotion) rp.alpha -= 0.04;
-  });
-  flRipples = flRipples.filter(rp => rp.r < rp.max && rp.alpha > 0);
+  function drawFlat() {
+    var w = flatCanvas.width, h = flatCanvas.height;
+    fctx.clearRect(0, 0, w, h);
+    flTick++;
 
-  // nodes
-  flNodes.forEach(n => {
-    const p = nodePos(n);
-    const base = n.compromised ? '#f87171' : n.colour;
-    fctx.fillStyle = base;
-    fctx.beginPath();
-    fctx.arc(p.x, p.y, n.server ? 6.5 : 4.5, 0, Math.PI * 2);
-    fctx.fill();
-    if (n.server) {
-      fctx.strokeStyle = 'rgba(232, 236, 245, 0.8)';
+    var rate = flSegmented ? 0.01 : Math.min(0.085, flNodes.length * 0.0022);
+    if (Math.random() < rate) spawnRipple();
+
+    if (flSegmented) {
+      for (var i = 0; i < flStage; i++) {
+        var b = clusterBox(i);
+        var d = flatDepartments[i];
+        fctx.strokeStyle = d.colour;
+        fctx.globalAlpha = 0.42;
+        fctx.lineWidth = 1.4;
+        fctx.setLineDash([5, 4]);
+        fctx.strokeRect(b.x, b.y, b.w, b.h);
+        fctx.setLineDash([]);
+        fctx.globalAlpha = 1;
+
+        fctx.strokeStyle = 'rgba(250, 204, 21, 0.34)';
+        fctx.beginPath();
+        fctx.moveTo(d.cx * w, d.cy * h);
+        fctx.lineTo(w * 0.5, h * 0.45);
+        fctx.stroke();
+      }
+      fctx.fillStyle = '#facc15';
+      fctx.strokeStyle = '#000000';
+      fctx.lineWidth = 1.5;
+      fctx.beginPath();
+      fctx.rect(w * 0.5 - 24, h * 0.45 - 10, 48, 20);
+      fctx.fill();
+      fctx.stroke();
+      fctx.fillStyle = '#000000';
+      fctx.font = '500 9px "JetBrains Mono", monospace';
+      fctx.textAlign = 'center';
+      fctx.fillText('FW .99.1', w * 0.5, h * 0.45 + 3);
+      fctx.fillStyle = '#1ac9c9';
+      fctx.fillText('broadcasts + lateral scans blocked', w * 0.5, h * 0.45 + 24);
+    }
+
+    if (flCompromised && !flSegmented) {
+      var bad = flNodes.find(function (n) { return n.compromised; });
+      if (bad) {
+        var bp = nodePos(bad);
+        var pulse = 0.4 + 0.3 * Math.sin(flTick / 12);
+        var targets = flNodes.filter(function (n) { return n.cluster === 3 || n.cluster === 1; }).slice(0, 4);
+        targets.forEach(function (t) {
+          var tp = nodePos(t);
+          fctx.strokeStyle = 'rgba(244, 114, 182, ' + pulse + ')';
+          fctx.lineWidth = 1.6;
+          fctx.setLineDash([5, 4]);
+          fctx.beginPath();
+          fctx.moveTo(bp.x, bp.y);
+          fctx.lineTo(tp.x, tp.y);
+          fctx.stroke();
+          fctx.setLineDash([]);
+        });
+      }
+    }
+
+    flRipples.forEach(function (rp) {
+      if (flSegmented) {
+        var b = clusterBox(rp.cluster);
+        fctx.save();
+        fctx.beginPath();
+        fctx.rect(b.x, b.y, b.w, b.h);
+        fctx.clip();
+      }
+      var fade = 1 - rp.r / rp.max;
+      fctx.strokeStyle = 'rgba(26, 201, 201, ' + (0.42 * fade * rp.alpha) + ')';
       fctx.lineWidth = 1.4;
-      fctx.stroke();
-    }
-    if (n.flash > 0) {
-      fctx.strokeStyle = 'rgba(255, 255, 255, ' + (n.flash * 0.85) + ')';
-      fctx.lineWidth = 1.6;
       fctx.beginPath();
-      fctx.arc(p.x, p.y, (n.server ? 6.5 : 4.5) + 3, 0, Math.PI * 2);
+      fctx.arc(rp.x, rp.y, rp.r, 0, Math.PI * 2);
       fctx.stroke();
-      n.flash -= 0.06;
-    }
-    if (n.compromised) {
-      const pulse = 5.5 + 2.5 * Math.sin(flTick / 10);
-      fctx.strokeStyle = 'rgba(248, 113, 113, 0.7)';
-      fctx.lineWidth = 1.6;
-      fctx.beginPath();
-      fctx.arc(p.x, p.y, pulse + 3, 0, Math.PI * 2);
-      fctx.stroke();
-    }
-  });
+      if (flSegmented) fctx.restore();
 
-  // cluster labels
-  fctx.font = '600 10px "JetBrains Mono", monospace';
-  fctx.textAlign = 'center';
-  for (let i = 0; i < flStage; i++) {
-    const d = flatDepartments[i];
-    fctx.fillStyle = 'rgba(138, 148, 171, 0.9)';
-    let label = d.name.toUpperCase();
-    if (flSegmented) label += '  \u00b7  SUBNET ' + (i + 1);
-    fctx.fillText(label, d.cx * w, d.cy * h + Math.min(w, h) * 0.16 * 1.6 + 22);
-  }
-
-  if (flRunning) requestAnimationFrame(drawFlat);
-}
-
-function updateFlatStats() {
-  const devices = flatDeviceCount();
-  el('fl-devices').textContent = devices;
-  let health, bpm;
-  if (flSegmented) {
-    const largest = Math.max(...flatDepartments.slice(0, flStage).map(d => d.machines));
-    bpm = largest * 14;
-    health = 96;
-  } else {
-    bpm = devices * 14 + Math.max(0, devices - 14) * Math.max(0, devices - 14) * 2;
-    health = Math.max(18, Math.round(100 - Math.max(0, devices - 6) * 2.1));
-    if (flCompromised) health = Math.max(10, health - 12);
-  }
-  el('fl-broadcasts').textContent = '~' + bpm + (flSegmented ? ' per subnet' : '');
-  const fill = el('fl-health');
-  fill.style.width = health + '%';
-  fill.style.background = health > 70 ? 'var(--success)' : (health > 40 ? 'var(--warn)' : 'var(--danger)');
-}
-
-function setFlatNarration(html, tone) {
-  const box = el('fl-narration');
-  box.innerHTML = html;
-  box.style.borderLeftColor = tone === 'danger' ? 'var(--danger)' : (tone === 'good' ? 'var(--success)' : 'var(--purple)');
-}
-
-function flatAction() {
-  const btn = el('fl-action');
-  if (flPhase === 'grow') {
-    flStage++;
-    addFlatDepartment(flStage - 1);
-    setFlatNarration(flatDepartments[flStage - 1].narration, 'normal');
-    updateFlatStats();
-    if (flStage === flatDepartments.length) {
-      btn.disabled = true;
-      // the compromise lands shortly after Guest Wi-Fi appears
-      setTimeout(() => {
-        flCompromised = true;
-        const guests = flNodes.filter(n => n.cluster === 4);
-        if (guests.length) guests[Math.floor(guests.length / 2)].compromised = true;
-        setFlatNarration(flatCompromiseNarration, 'danger');
-        el('fl-canvas-label').textContent = '// 192.168.10.0/24 — one broadcast domain, zero boundaries';
-        updateFlatStats();
-        flPhase = 'compromised';
-        btn.textContent = 'Segment the network \u2192';
-        btn.disabled = false;
-      }, reducedMotion ? 400 : 1800);
-    }
-  } else if (flPhase === 'compromised') {
-    flSegmented = true;
-    flRipples = [];
-    flNodes.forEach(n => { n.compromised = false; });
-    setFlatNarration(flatSegmentNarration, 'good');
-    el('fl-canvas-label').textContent = '// Five subnets, five broadcast domains, one router';
-    updateFlatStats();
-    launchConfetti();
-    flPhase = 'done';
-    el('fl-action').textContent = 'Next: The Workshop \u2192';
-    el('fl-replay').classList.remove('hidden');
-  } else if (flPhase === 'done') {
-    switchMode('workshop');
-  }
-}
-
-function resetFlat() {
-  flNodes = []; flRipples = [];
-  flStage = 1; flSegmented = false; flCompromised = false; flPhase = 'grow';
-  addFlatDepartment(0);
-  sizeFlatCanvas();
-  updateFlatStats();
-  el('fl-canvas-label').textContent = '// 192.168.10.0/24 — one broadcast domain';
-  setFlatNarration('Monday, 9 am. Your client has six machines in Admin, all on a single flat network: <strong>192.168.10.0/24</strong>. Every device shares one broadcast domain: when any machine shouts <em>"who has 192.168.10.7?"</em>, every other machine hears it and must stop to check. With six devices, that\u2019s nothing. Watch what happens as the business grows.', 'normal');
-  const btn = el('fl-action');
-  btn.textContent = 'A department moves in \u2192';
-  btn.disabled = false;
-  el('fl-replay').classList.add('hidden');
-}
-
-el('fl-action').addEventListener('click', flatAction);
-el('fl-replay').addEventListener('click', resetFlat);
-window.addEventListener('resize', () => { if (flRunning) sizeFlatCanvas(); });
-
-function startFlatLoop() {
-  if (!flRunning) {
-    flRunning = true;
-    sizeFlatCanvas();
-    requestAnimationFrame(drawFlat);
-  }
-}
-function stopFlatLoop() { flRunning = false; }
-
-// =====================================================================
-// MODE 2: THE WORKSHOP
-// =====================================================================
-const WS_ADDR_BITS = '110000001010100000001010' + '00000000'; // 192.168.10.0
-let wsPrefix = 26;
-let wsQuizIndex = 0, wsQuizSolved = 0, wsQuizDone = false;
-
-function buildBinaryRow(rowEl, label) {
-  rowEl.innerHTML = '';
-  const lab = document.createElement('div');
-  lab.className = 'binary-row-label';
-  lab.textContent = label;
-  rowEl.appendChild(lab);
-  for (let o = 0; o < 4; o++) {
-    if (o > 0) {
-      const dot = document.createElement('div');
-      dot.className = 'octet-dot';
-      dot.textContent = '.';
-      rowEl.appendChild(dot);
-    }
-    const grp = document.createElement('div');
-    grp.className = 'octet-group';
-    const bits = document.createElement('div');
-    bits.className = 'octet-bits';
-    for (let b = 0; b < 8; b++) {
-      const cell = document.createElement('div');
-      cell.className = 'bit';
-      bits.appendChild(cell);
-    }
-    const dec = document.createElement('div');
-    dec.className = 'octet-dec';
-    grp.appendChild(bits);
-    grp.appendChild(dec);
-    rowEl.appendChild(grp);
-  }
-}
-
-function maskOctets(prefix) {
-  const out = [];
-  for (let o = 0; o < 4; o++) {
-    let v = 0;
-    for (let b = 0; b < 8; b++) {
-      const idx = o * 8 + b;
-      if (idx < prefix) v += Math.pow(2, 7 - b);
-    }
-    out.push(v);
-  }
-  return out;
-}
-
-function paintBinaryRow(rowEl, bitString, prefix) {
-  const groups = rowEl.querySelectorAll('.octet-group');
-  groups.forEach((grp, o) => {
-    const cells = grp.querySelectorAll('.bit');
-    let dec = 0;
-    cells.forEach((cell, b) => {
-      const idx = o * 8 + b;
-      const bit = bitString[idx];
-      cell.textContent = bit;
-      if (bit === '1') dec += Math.pow(2, 7 - b);
-      cell.className = 'bit ' + (idx < 24 ? 'b-base' : (idx < prefix ? 'b-sub' : 'b-host'));
-    });
-    grp.querySelector('.octet-dec').textContent = dec;
-  });
-}
-
-function updateWorkshop() {
-  const p = wsPrefix;
-  const maskBits = '1'.repeat(p) + '0'.repeat(32 - p);
-  paintBinaryRow(el('ws-addr-row'), WS_ADDR_BITS, p);
-  paintBinaryRow(el('ws-mask-row'), maskBits, p);
-
-  el('ws-cidr').textContent = '/' + p;
-  el('ws-lock-cidr').textContent = '/' + p;
-  el('ws-stat-prefix').textContent = '/' + p;
-  el('ws-slider').value = p;
-  el('ws-minus').disabled = p <= 24;
-  el('ws-plus').disabled = p >= 30;
-
-  const m = maskOctets(p);
-  el('ws-mask-dec').textContent = m.join('.');
-
-  const subs = subnetCount(p);
-  const hosts = usableHosts(p);
-  const hostBits = 32 - p;
-  const borrowed = p - 24;
-  el('ws-subnets').textContent = subs;
-  el('ws-stat-subnets').textContent = subs;
-  el('ws-subnets-note').innerHTML = p === 24
-    ? 'No bits borrowed yet: this is still one network.'
-    : '2<sup>' + borrowed + '</sup> \u2014 one doubling per borrowed bit.';
-  el('ws-hosts').textContent = hosts;
-  el('ws-stat-hosts').textContent = hosts;
-  el('ws-hosts-note').innerHTML = '2<sup>' + hostBits + '</sup> \u2212 2 = ' + hosts + '. The \u22122: every subnet spends one address on its network ID and one on its broadcast address.';
-
-  // ranges table
-  const body = el('ws-ranges');
-  body.innerHTML = '';
-  const size = blockSize(p);
-  const shown = Math.min(4, subs);
-  for (let i = 0; i < shown; i++) {
-    const start = i * size;
-    const tr = document.createElement('tr');
-    tr.innerHTML = '<td class="net">192.168.10.' + start + '/' + p + '</td>' +
-      '<td>.' + (start + 1) + '</td>' +
-      '<td>.' + (start + size - 2) + '</td>' +
-      '<td class="bcast">.' + (start + size - 1) + '</td>';
-    body.appendChild(tr);
-  }
-  el('ws-range-note').textContent = subs > shown
-    ? '\u2026 and ' + (subs - shown) + ' more, continuing every ' + size + ' addresses up to .255.'
-    : (p === 24 ? 'The whole /24 as one network: 254 usable addresses between .1 and .254.' : 'That is every subnet this boundary creates.');
-}
-
-function setPrefix(p) {
-  wsPrefix = Math.min(30, Math.max(24, p));
-  updateWorkshop();
-}
-
-el('ws-slider').addEventListener('input', e => setPrefix(parseInt(e.target.value, 10)));
-el('ws-minus').addEventListener('click', () => setPrefix(wsPrefix - 1));
-el('ws-plus').addEventListener('click', () => setPrefix(wsPrefix + 1));
-
-function loadWsChallenge() {
-  const c = workshopChallenges[wsQuizIndex];
-  el('ws-quiz-pos').textContent = (wsQuizIndex + 1) + ' / ' + workshopChallenges.length;
-  el('ws-quiz-text').innerHTML = c.text;
-  el('ws-quiz-feedback').innerHTML = '';
-  el('ws-lock').classList.remove('hidden');
-  el('ws-lock').disabled = false;
-  el('ws-quiz-next').classList.add('hidden');
-}
-
-el('ws-lock').addEventListener('click', () => {
-  const c = workshopChallenges[wsQuizIndex];
-  const p = wsPrefix;
-  const hosts = usableHosts(p);
-  const subs = subnetCount(p);
-  const fbBox = el('ws-quiz-feedback');
-  fbBox.innerHTML = '';
-  const fb = document.createElement('div');
-
-  if (p === c.answer) {
-    wsQuizSolved++;
-    el('ws-stat-quiz').textContent = wsQuizSolved + ' / ' + workshopChallenges.length;
-    launchConfetti();
-    fb.className = 'feedback good';
-    fb.innerHTML = '<div class="feedback-title">\u2713 /' + p + ' is the boundary</div>' + c.success;
-    fbBox.appendChild(fb);
-    el('ws-lock').disabled = true;
-    el('ws-quiz-next').textContent = wsQuizIndex === workshopChallenges.length - 1 ? 'See Results \u2192' : 'Next Challenge \u2192';
-    el('ws-quiz-next').classList.remove('hidden');
-  } else {
-    el('ws-lock').classList.add('shake');
-    setTimeout(() => el('ws-lock').classList.remove('shake'), 350);
-    fb.className = 'feedback bad';
-    let msg;
-    if (c.minHosts && hosts < c.minHosts) {
-      msg = 'At /' + p + ' each subnet offers only <strong>' + hosts + ' usable hosts</strong>; the brief needs at least ' + c.minHosts + '. In the field this is the subnet that fills up mid-rollout. Give some bits back to the host side.';
-    } else if (c.minSubnets && subs < c.minSubnets) {
-      msg = '/' + p + ' carves only <strong>' + subs + ' subnet' + (subs === 1 ? '' : 's') + '</strong>; the brief needs at least ' + c.minSubnets + '. Borrow more bits for the network side.';
-    } else {
-      msg = '/' + p + ' meets the raw requirement, but it isn\u2019t the tightest boundary: you can move it further and still satisfy the brief. Oversized subnets are address space some other subnet never gets.';
-    }
-    fb.innerHTML = '<div class="feedback-title">\u2717 Not /' + p + '</div>' + msg;
-    fbBox.appendChild(fb);
-  }
-});
-
-el('ws-quiz-next').addEventListener('click', () => {
-  wsQuizIndex++;
-  if (wsQuizIndex >= workshopChallenges.length) {
-    wsQuizDone = true;
-    el('ws-quiz-panel').classList.add('hidden');
-    el('ws-results').classList.remove('hidden');
-    el('ws-final').textContent = wsQuizSolved + '/' + workshopChallenges.length;
-    el('ws-verdict').textContent = 'Boundary set.';
-    el('ws-detail').textContent = 'Every subnetting question is the same trade: bits given to the network side multiply subnets, bits left on the host side multiply addresses. You\u2019ve now driven that boundary in both directions. Time to design for a client.';
-    launchConfetti();
-    setTimeout(launchConfetti, 400);
-  } else {
-    loadWsChallenge();
-  }
-});
-
-el('ws-restart').addEventListener('click', () => {
-  wsQuizIndex = 0; wsQuizSolved = 0; wsQuizDone = false;
-  el('ws-stat-quiz').textContent = '0 / ' + workshopChallenges.length;
-  el('ws-results').classList.add('hidden');
-  el('ws-quiz-panel').classList.remove('hidden');
-  loadWsChallenge();
-});
-
-el('ws-to-commission').addEventListener('click', () => switchMode('commission'));
-
-// =====================================================================
-// MODE 3: THE COMMISSION
-// =====================================================================
-let cmIndex = 0, cmPassed = 0, cmFails = 0;
-let cmSelections = [];   // prefix per department, or null
-
-function loadCommission() {
-  const brief = commissionBriefs[cmIndex];
-  cmSelections = brief.departments.map(() => null);
-  el('cm-position').textContent = (cmIndex + 1) + ' / ' + commissionBriefs.length;
-  el('cm-title').textContent = '// ' + brief.title;
-  el('cm-brief').innerHTML = brief.brief;
-  el('cm-prompt').innerHTML = '';
-  el('cm-results-panel').classList.add('hidden');
-  el('cm-design-panel').classList.remove('hidden');
-
-  const wrap = el('cm-depts');
-  wrap.innerHTML = '';
-  brief.departments.forEach((d, di) => {
-    const row = document.createElement('div');
-    row.className = 'dept-row';
-    const head = document.createElement('div');
-    head.className = 'dept-head';
-    const needTotal = d.need + d.growth;
-    head.innerHTML = '<span class="dept-name"><span class="dept-swatch" style="background:' + commissionPalette[di % commissionPalette.length] + '"></span>' + d.name + '</span>' +
-      '<span class="dept-need">needs ' + d.need + ' hosts' + (d.growth ? ' <em>+ ' + d.growthNote + '</em>' : '') + '</span>';
-    row.appendChild(head);
-
-    const opts = document.createElement('div');
-    opts.className = 'size-opts';
-    for (let p = 25; p <= 30; p++) {
-      const b = document.createElement('button');
-      b.className = 'size-opt';
-      b.innerHTML = '<strong>/' + p + '</strong> \u00b7 ' + usableHosts(p) + ' usable';
-      b.dataset.dept = di;
-      b.dataset.prefix = p;
-      b.addEventListener('click', () => {
-        cmSelections[di] = p;
-        opts.querySelectorAll('.size-opt').forEach(x => x.classList.toggle('selected', parseInt(x.dataset.prefix, 10) === p));
-        renderAddrBar(false);
+      flNodes.forEach(function (n) {
+        if (flSegmented && n.cluster !== rp.cluster) return;
+        var p = nodePos(n);
+        if (Math.abs(Math.hypot(p.x - rp.x, p.y - rp.y) - rp.r) < 9) n.flash = 1;
       });
-      opts.appendChild(b);
+      rp.r += reducedMotion ? rp.max * 0.05 : 2.3;
+      if (reducedMotion) rp.alpha -= 0.04;
+    });
+    flRipples = flRipples.filter(function (rp) { return rp.r < rp.max && rp.alpha > 0; });
+
+    flNodes.forEach(function (n) {
+      var p = nodePos(n);
+      fctx.fillStyle = n.compromised ? '#f472b6' : n.colour;
+      fctx.beginPath();
+      fctx.arc(p.x, p.y, n.critical ? 6.5 : 4.5, 0, Math.PI * 2);
+      fctx.fill();
+      if (n.critical) {
+        fctx.strokeStyle = '#f5f5f7';
+        fctx.lineWidth = 1.3;
+        fctx.stroke();
+      }
+      if (n.flash > 0) {
+        fctx.strokeStyle = 'rgba(245, 245, 247, ' + (n.flash * 0.8) + ')';
+        fctx.lineWidth = 1.4;
+        fctx.beginPath();
+        fctx.arc(p.x, p.y, (n.critical ? 6.5 : 4.5) + 3, 0, Math.PI * 2);
+        fctx.stroke();
+        n.flash -= 0.06;
+      }
+      if (n.compromised) {
+        var pulseR = 6 + 2.5 * Math.sin(flTick / 10);
+        fctx.strokeStyle = 'rgba(244, 114, 182, 0.85)';
+        fctx.lineWidth = 1.6;
+        fctx.beginPath();
+        fctx.arc(p.x, p.y, pulseR + 3, 0, Math.PI * 2);
+        fctx.stroke();
+      }
+    });
+
+    fctx.font = '500 10px "JetBrains Mono", monospace';
+    fctx.textAlign = 'center';
+    for (var j = 0; j < flStage; j++) {
+      var dept = flatDepartments[j];
+      fctx.fillStyle = dept.colour;
+      var lbl = dept.name.toUpperCase();
+      if (flSegmented) lbl += ' · ' + dept.zoneLabel;
+      fctx.fillText(lbl, dept.cx * w, dept.cy * h + Math.min(w, h) * 0.15 * 1.6 + 20);
     }
-    row.appendChild(opts);
-    wrap.appendChild(row);
-  });
-  renderAddrBar(false);
-}
 
-// largest blocks first: with power-of-two sizes this keeps every block
-// aligned to its own boundary, which is also standard VLSM practice
-function allocate(brief, selections) {
-  const chosen = brief.departments
-    .map((d, i) => ({ i, prefix: selections[i] }))
-    .filter(x => x.prefix !== null)
-    .sort((a, b) => a.prefix - b.prefix);
-  let cursor = 0;
-  const allocs = {};
-  chosen.forEach(c => {
-    const size = blockSize(c.prefix);
-    if (cursor + size <= 256) {
-      allocs[c.i] = { start: cursor, size, prefix: c.prefix, exhausted: false };
-      cursor += size;
-    } else {
-      allocs[c.i] = { start: null, size, prefix: c.prefix, exhausted: true };
-    }
-  });
-  return { allocs, used: cursor };
-}
-
-function renderAddrBar(final) {
-  const brief = commissionBriefs[cmIndex];
-  const { allocs, used } = allocate(brief, cmSelections);
-  const bar = el('cm-bar');
-  const legend = el('cm-legend');
-  bar.innerHTML = '';
-  legend.innerHTML = '';
-
-  // draw in allocation order (largest first) so segments line up with reality
-  const order = Object.keys(allocs).map(Number).sort((a, b) => {
-    const A = allocs[a], B = allocs[b];
-    if (A.exhausted !== B.exhausted) return A.exhausted ? 1 : -1;
-    return (A.start ?? 999) - (B.start ?? 999);
-  });
-
-  order.forEach(di => {
-    const a = allocs[di];
-    if (a.exhausted) return;
-    const seg = document.createElement('div');
-    seg.className = 'addr-seg';
-    seg.style.width = (a.size / 256 * 100) + '%';
-    seg.style.background = commissionPalette[di % commissionPalette.length];
-    if (a.size >= 32) seg.textContent = '/' + a.prefix;
-    seg.title = brief.departments[di].name + ' \u2014 192.168.10.' + a.start + '/' + a.prefix;
-    bar.appendChild(seg);
-  });
-
-  brief.departments.forEach((d, di) => {
-    const item = document.createElement('span');
-    const a = allocs[di];
-    if (!cmSelections[di]) {
-      item.className = 'lg-item';
-      item.innerHTML = '<span class="lg-dot" style="background:var(--border)"></span>' + d.name + ': \u2014';
-    } else if (a.exhausted) {
-      item.className = 'lg-item exhausted';
-      item.innerHTML = '<span class="lg-dot" style="background:var(--danger)"></span>' + d.name + ': \u2717 no space left';
-    } else {
-      item.className = 'lg-item';
-      item.innerHTML = '<span class="lg-dot" style="background:' + commissionPalette[di % commissionPalette.length] + '"></span>' + d.name + ': .' + a.start + '\u2013.' + (a.start + a.size - 1);
-    }
-    legend.appendChild(item);
-  });
-
-  const free = document.createElement('span');
-  free.className = 'lg-item';
-  const freeAddrs = Math.max(0, 256 - used);
-  free.innerHTML = '<span class="lg-dot" style="background:repeating-linear-gradient(45deg,var(--bg-elev),var(--bg-elev) 3px,#101524 3px,#101524 6px);border:1px solid var(--border)"></span>free: ' + freeAddrs + ' addresses';
-  legend.appendChild(free);
-}
-
-el('cm-commission').addEventListener('click', () => {
-  const brief = commissionBriefs[cmIndex];
-  if (cmSelections.some(s => s === null)) {
-    el('cm-prompt').innerHTML = '<div class="feedback caution"><div class="feedback-title">Every department needs a subnet</div>Assign a size to each department before commissioning. An unconnected department is not a design choice a client will accept.</div>';
-    return;
+    if (flRunning) requestAnimationFrame(drawFlat);
   }
-  el('cm-prompt').innerHTML = '';
-  runCommission(brief);
-});
 
-function runCommission(brief) {
-  const { allocs } = allocate(brief, cmSelections);
-  el('cm-design-panel').classList.add('hidden');
-  const panel = el('cm-results-panel');
-  panel.classList.remove('hidden');
-  const out = el('cm-verdicts');
-  out.innerHTML = '';
-  el('cm-next').classList.add('hidden');
-  el('cm-retry').disabled = true;
+  function updateFlatStats() {
+    var devices = flatDeviceCount();
+    el('fl-devices').textContent = devices;
+    var health, bpm;
+    if (flSegmented) {
+      var largest = Math.max.apply(null, flatDepartments.slice(0, flStage).map(function (d) { return d.machines; }));
+      bpm = largest * 14;
+      health = 96;
+    } else {
+      bpm = devices * 14 + Math.max(0, devices - 12) * Math.max(0, devices - 12) * 2;
+      health = Math.max(16, Math.round(100 - Math.max(0, devices - 6) * 2.1));
+      if (flCompromised) health = 10;
+    }
+    el('fl-broadcasts').textContent = '~' + bpm + (flSegmented ? ' per zone' : '');
+    var fill = el('fl-health');
+    fill.style.width = health + '%';
+    fill.style.background = health > 70 ? '#1ac9c9' : (health > 40 ? '#facc15' : '#f472b6');
+  }
 
-  let pass = true;
-  const items = [];  // {delay, html, cls}
-  let delay = 0;
-  const step = reducedMotion ? 80 : 650;
+  function setFlatNarration(html, tone) {
+    var box = el('fl-narration');
+    box.innerHTML = html;
+    box.style.borderLeftColor = tone === 'danger' ? '#f472b6' : (tone === 'good' ? '#59e0df' : '#1ac9c9');
+  }
 
-  // day one: does everyone get connected and fit?
-  brief.departments.forEach((d, di) => {
-    const a = allocs[di];
-    if (a.exhausted) {
-      pass = false;
-      items.push({ cls: 'bad', html: '<div class="feedback-title">\u2717 ' + d.name + ' \u2014 no address space</div>The /24 ran out before ' + d.name + ' was reached: a /' + a.prefix + ' needs ' + a.size + ' contiguous addresses and fewer than that remain. Their switch is patched in and nothing on it can get an address. Earlier subnets are holding more space than their departments use.' });
+  function flatAction() {
+    var btn = el('fl-action');
+    if (flPhase === 'grow') {
+      flStage++;
+      addFlatDepartment(flStage - 1);
+      setFlatNarration(flatDepartments[flStage - 1].narration, 'normal');
+      updateFlatStats();
+      if (flStage === flatDepartments.length) {
+        btn.disabled = true;
+        setTimeout(function () {
+          flCompromised = true;
+          var guests = flNodes.filter(function (n) { return n.cluster === 4; });
+          if (guests.length) guests[Math.floor(guests.length / 2)].compromised = true;
+          setFlatNarration(flatCompromiseNarration, 'danger');
+          el('fl-canvas-label').textContent = '// 10.0.0.0/24: flat broadcast domain, Modbus TCP 502 exposed';
+          updateFlatStats();
+          flPhase = 'compromised';
+          btn.textContent = 'Segment into Cyber City zones \u2192';
+          btn.disabled = false;
+        }, reducedMotion ? 350 : 1500);
+      }
+    } else if (flPhase === 'compromised') {
+      flSegmented = true;
+      flRipples = [];
+      flNodes.forEach(function (n) { n.compromised = false; });
+      setFlatNarration(flatSegmentNarration, 'good');
+      el('fl-canvas-label').textContent = '// Segmented 10.zone.site.0/24 architecture behind firewall 10.99.0.1';
+      updateFlatStats();
+      launchConfetti();
+      flPhase = 'done';
+      btn.textContent = 'Next: CIDR & Zone Scheme \u2192';
+      el('fl-replay').classList.remove('hidden');
+    } else if (flPhase === 'done') {
+      switchMode('workshop');
+    }
+  }
+
+  function resetFlat() {
+    flNodes = [];
+    flRipples = [];
+    flStage = 1;
+    flSegmented = false;
+    flCompromised = false;
+    flPhase = 'grow';
+    addFlatDepartment(0);
+    sizeFlatCanvas();
+    updateFlatStats();
+    el('fl-canvas-label').textContent = '// 10.0.0.0/24: single flat broadcast domain';
+    setFlatNarration('Bench prototype, 9:00 am. Six campus workstations at <strong>Charles Darwin University</strong> sit on a single flat subnet: <strong>10.0.0.0/24</strong>. Every endpoint shares one Layer-2 broadcast domain: whenever a host sends an ARP request (<em>"who has 10.0.0.20?"</em>), every other interface receives the frame and interrupts its CPU to inspect it. Step through what happens when civic offices, cloud racks, Port OT controllers, and open visitor Wi-Fi are patched into the same flat switch.', 'normal');
+    var btn = el('fl-action');
+    btn.textContent = 'Patch in next Darwin precinct \u2192';
+    btn.disabled = false;
+    el('fl-replay').classList.add('hidden');
+  }
+
+  el('fl-action').addEventListener('click', flatAction);
+  el('fl-replay').addEventListener('click', resetFlat);
+  window.addEventListener('resize', function () { if (flRunning) sizeFlatCanvas(); });
+
+  function startFlatLoop() {
+    if (!flRunning) {
+      flRunning = true;
+      sizeFlatCanvas();
+      requestAnimationFrame(drawFlat);
+    }
+  }
+  function stopFlatLoop() { flRunning = false; }
+
+  /* =====================================================================
+     STAGE 02: 32-BIT CIDR & 10.ZONE.SITE.0/24 WORKSHOP
+     ===================================================================== */
+  var wsBaseOctets = [10, 30, 2];
+  var wsZoneDesc = 'Community: Casuarina (VLAN 302)';
+  var wsPrefix = 26;
+  var wsQuizIndex = 0;
+  var wsQuizSolved = 0;
+
+  var workshopChallenges = [
+    {
+      text: 'Casuarina precinct needs <strong>as many subnets as possible</strong> inside its /24, while keeping <strong>at least 50 usable hosts</strong> in every subnet. Set the CIDR boundary.',
+      answer: 26, minHosts: 50, minSubnets: 0,
+      success: '/26 provides 62 usable hosts per subnet (2^6 minus 2) across 4 subnets. Moving to /27 doubles the subnet count to 8, but drops usable hosts to 30.'
+    },
+    {
+      text: 'A regional hospital floor plan requires <strong>at least 6 separate subnets</strong> inside one /24, and each subnet must hold <strong>at least 20 usable endpoints</strong>.',
+      answer: 27, minHosts: 20, minSubnets: 6,
+      success: '/27 creates 8 subnets of 30 usable hosts each. /26 creates only 4 subnets, whereas /28 drops each subnet to 14 usable hosts.'
+    },
+    {
+      text: 'Charles Darwin University student Wi-Fi needs <strong>100 endpoints</strong> on one subnet. Choose the <strong>smallest prefix that fits</strong> so half the /24 remains free for labs and DMZ servers.',
+      answer: 25, minHosts: 100, minSubnets: 0,
+      success: '/25 yields 126 usable hosts (2^7 minus 2), leaving the upper 128 addresses (.128 to .255) free for smaller VLSM blocks.'
+    },
+    {
+      text: 'The point-to-point transit link between the <strong>Cable Landing Station (203.0.113.250)</strong> and core router needs <strong>2 usable addresses only</strong>. Carve the tightest prefix.',
+      answer: 30, minHosts: 2, minSubnets: 0,
+      success: '/30 leaves 2 host bits (4 total addresses: network, two router interfaces, and broadcast) with zero wasted host addresses.'
+    },
+    {
+      text: 'An OT sensor and refrigeration rollout needs <strong>at least 12 isolated micro-segments</strong> inside a /24, each supporting <strong>at least 10 controllers and probes</strong>.',
+      answer: 28, minHosts: 10, minSubnets: 12,
+      success: '/28 carves 16 subnets with 14 usable hosts per segment, cleanly isolating PLC and DS18B20 temperature controller groups.'
+    }
+  ];
+
+  function blockSize(prefix) { return Math.pow(2, 32 - prefix); }
+  function usableHosts(prefix) { return blockSize(prefix) - 2; }
+  function subnetCount(prefix) { return Math.pow(2, prefix - 24); }
+
+  function octetsToBits(octets) {
+    return octets.map(function (n) {
+      var s = n.toString(2);
+      while (s.length < 8) s = '0' + s;
+      return s;
+    }).join('') + '00000000';
+  }
+
+  function buildBinaryRow(rowEl, label) {
+    rowEl.innerHTML = '';
+    var lab = document.createElement('div');
+    lab.className = 'binary-row-label';
+    lab.textContent = label;
+    rowEl.appendChild(lab);
+    for (var o = 0; o < 4; o++) {
+      if (o > 0) {
+        var dot = document.createElement('div');
+        dot.className = 'octet-dot';
+        dot.textContent = '.';
+        rowEl.appendChild(dot);
+      }
+      var grp = document.createElement('div');
+      grp.className = 'octet-group';
+      var bits = document.createElement('div');
+      bits.className = 'octet-bits';
+      for (var b = 0; b < 8; b++) {
+        var cell = document.createElement('div');
+        cell.className = 'bit';
+        bits.appendChild(cell);
+      }
+      var dec = document.createElement('div');
+      dec.className = 'octet-dec';
+      grp.appendChild(bits);
+      grp.appendChild(dec);
+      rowEl.appendChild(grp);
+    }
+  }
+
+  function maskOctets(prefix) {
+    var out = [];
+    for (var o = 0; o < 4; o++) {
+      var v = 0;
+      for (var b = 0; b < 8; b++) {
+        var idx = o * 8 + b;
+        if (idx < prefix) v += Math.pow(2, 7 - b);
+      }
+      out.push(v);
+    }
+    return out;
+  }
+
+  function paintBinaryRow(rowEl, bitString, prefix) {
+    var groups = rowEl.querySelectorAll('.octet-group');
+    groups.forEach(function (grp, o) {
+      var cells = grp.querySelectorAll('.bit');
+      var dec = 0;
+      cells.forEach(function (cell, b) {
+        var idx = o * 8 + b;
+        var bit = bitString[idx];
+        cell.textContent = bit;
+        if (bit === '1') dec += Math.pow(2, 7 - b);
+        cell.className = 'bit ' + (idx < 24 ? 'b-base' : (idx < prefix ? 'b-sub' : 'b-host'));
+      });
+      grp.querySelector('.octet-dec').textContent = dec;
+    });
+  }
+
+  function updateWorkshop() {
+    var p = wsPrefix;
+    var baseStr = wsBaseOctets.join('.');
+    var addrBits = octetsToBits(wsBaseOctets);
+    var maskBits = '';
+    for (var k = 0; k < 32; k++) maskBits += (k < p ? '1' : '0');
+
+    paintBinaryRow(el('ws-addr-row'), addrBits, p);
+    paintBinaryRow(el('ws-mask-row'), maskBits, p);
+
+    el('ws-boundary-label').textContent = '// 32-bit boundary: ' + baseStr + '.0, sliding from /24 to /30';
+    el('ws-zone-note').textContent = wsZoneDesc;
+    el('ws-cidr').textContent = '/' + p;
+    el('ws-lock-cidr').textContent = '/' + p;
+    el('ws-stat-prefix').textContent = '/' + p;
+    el('ws-slider').value = p;
+    el('ws-minus').disabled = p <= 24;
+    el('ws-plus').disabled = p >= 30;
+
+    el('ws-mask-dec').textContent = maskOctets(p).join('.');
+
+    var subs = subnetCount(p);
+    var hosts = usableHosts(p);
+    var hostBits = 32 - p;
+    var borrowed = p - 24;
+    el('ws-subnets').textContent = subs;
+    el('ws-stat-subnets').textContent = subs;
+    el('ws-subnets-note').innerHTML = p === 24
+      ? 'Zero borrowed bits: full Cyber City site /24.'
+      : '2<sup>' + borrowed + '</sup> subnets carved inside ' + baseStr + '.0/24.';
+    el('ws-hosts').textContent = hosts;
+    el('ws-stat-hosts').textContent = hosts;
+    el('ws-hosts-note').innerHTML = '2<sup>' + hostBits + '</sup> minus 2 = ' + hosts + ' (1 network ID + 1 broadcast reserved).';
+
+    var body = el('ws-ranges');
+    body.innerHTML = '';
+    var size = blockSize(p);
+    var shown = Math.min(4, subs);
+    for (var i = 0; i < shown; i++) {
+      var start = i * size;
+      var tr = document.createElement('tr');
+      tr.innerHTML = '<td class="net">' + baseStr + '.' + start + '/' + p + '</td>' +
+        '<td>.' + (start + 1) + '</td>' +
+        '<td>.' + (start + size - 2) + '</td>' +
+        '<td class="bcast">.' + (start + size - 1) + '</td>';
+      body.appendChild(tr);
+    }
+    el('ws-range-note').textContent = subs > shown
+      ? 'Plus ' + (subs - shown) + ' additional /' + p + ' blocks stepping by ' + size + ' up to .255.'
+      : (p === 24 ? 'Standard Cyber City site block: .1 gateway, .10/.20/.30 fixed controllers, .100 to .199 DHCP.' : 'All ' + subs + ' subnets shown above.');
+  }
+
+  function setPrefix(p) {
+    wsPrefix = Math.min(30, Math.max(24, p));
+    updateWorkshop();
+  }
+
+  document.querySelectorAll('#ws-scheme-strip .scheme-card').forEach(function (card) {
+    card.addEventListener('click', function () {
+      document.querySelectorAll('#ws-scheme-strip .scheme-card').forEach(function (c) {
+        c.classList.toggle('is-selected', c === card);
+      });
+      wsBaseOctets = card.getAttribute('data-base').split('.').map(function (x) { return parseInt(x, 10); });
+      wsZoneDesc = card.getAttribute('data-zname');
+      updateWorkshop();
+    });
+  });
+
+  el('ws-slider').addEventListener('input', function (e) { setPrefix(parseInt(e.target.value, 10)); });
+  el('ws-minus').addEventListener('click', function () { setPrefix(wsPrefix - 1); });
+  el('ws-plus').addEventListener('click', function () { setPrefix(wsPrefix + 1); });
+
+  function loadWsChallenge() {
+    var c = workshopChallenges[wsQuizIndex];
+    el('ws-quiz-pos').textContent = (wsQuizIndex + 1) + ' / ' + workshopChallenges.length;
+    el('ws-quiz-text').innerHTML = c.text;
+    el('ws-quiz-feedback').innerHTML = '';
+    el('ws-lock').classList.remove('hidden');
+    el('ws-lock').disabled = false;
+    el('ws-quiz-next').classList.add('hidden');
+  }
+
+  el('ws-lock').addEventListener('click', function () {
+    var c = workshopChallenges[wsQuizIndex];
+    var p = wsPrefix;
+    var hosts = usableHosts(p);
+    var subs = subnetCount(p);
+    var fbBox = el('ws-quiz-feedback');
+    fbBox.innerHTML = '';
+    var fb = document.createElement('div');
+
+    if (p === c.answer) {
+      wsQuizSolved++;
+      el('ws-stat-quiz').textContent = wsQuizSolved + ' / ' + workshopChallenges.length;
+      launchConfetti();
+      fb.className = 'feedback good';
+      fb.innerHTML = '<div class="feedback-title">Verified: /' + p + '</div>' + c.success;
+      fbBox.appendChild(fb);
+      el('ws-lock').disabled = true;
+      el('ws-quiz-next').textContent = wsQuizIndex === workshopChallenges.length - 1 ? 'View Stage 02 summary \u2192' : 'Next challenge \u2192';
+      el('ws-quiz-next').classList.remove('hidden');
+    } else {
+      el('ws-lock').classList.add('shake');
+      setTimeout(function () { el('ws-lock').classList.remove('shake'); }, 320);
+      fb.className = 'feedback bad';
+      var msg;
+      if (c.minHosts && hosts < c.minHosts) {
+        msg = '/' + p + ' provides only <strong>' + hosts + ' usable hosts</strong>, which is under the ' + c.minHosts + '-host requirement. Move the slider left to return bits to the host portion.';
+      } else if (c.minSubnets && subs < c.minSubnets) {
+        msg = '/' + p + ' carves only <strong>' + subs + ' subnet' + (subs === 1 ? '' : 's') + '</strong>, fewer than the ' + c.minSubnets + ' required. Borrow additional network bits to the right.';
+      } else {
+        msg = '/' + p + ' fits the host count, but leaves oversized slack when a tighter prefix still satisfies the brief.';
+      }
+      fb.innerHTML = '<div class="feedback-title">Not /' + p + '</div>' + msg;
+      fbBox.appendChild(fb);
+    }
+  });
+
+  el('ws-quiz-next').addEventListener('click', function () {
+    wsQuizIndex++;
+    if (wsQuizIndex >= workshopChallenges.length) {
+      el('ws-quiz-panel').classList.add('hidden');
+      el('ws-results').classList.remove('hidden');
+      el('ws-final').textContent = wsQuizSolved + ' / ' + workshopChallenges.length;
+      el('ws-verdict').textContent = 'CIDR boundaries verified.';
+      el('ws-detail').textContent = 'Each bit moved across the mask doubles the subnet count while halving the address block. Next, combine unequal prefix sizes inside a single /24 using VLSM.';
+      launchConfetti();
+    } else {
+      loadWsChallenge();
+    }
+  });
+
+  el('ws-restart').addEventListener('click', function () {
+    wsQuizIndex = 0;
+    wsQuizSolved = 0;
+    el('ws-stat-quiz').textContent = '0 / ' + workshopChallenges.length;
+    el('ws-results').classList.add('hidden');
+    el('ws-quiz-panel').classList.remove('hidden');
+    loadWsChallenge();
+  });
+
+  el('ws-to-commission').addEventListener('click', function () { switchMode('commission'); });
+
+  /* =====================================================================
+     STAGE 03: VLSM COMMISSIONING BRIEFS
+     ===================================================================== */
+  var commissionPalette = ['#60a5fa', '#f472b6', '#a78bfa', '#fb923c', '#facc15', '#f5f5f7'];
+
+  var commissionBriefs = [
+    {
+      title: 'Brief 01: Casuarina Retail & Cold-Chain Split (10.30.2.0/24)',
+      baseNet: '10.30.2',
+      brief: '<strong>Precinct:</strong> Casuarina Square retail and supermarket refrigeration. You hold <strong>10.30.2.0/24</strong> (256 addresses) and must separate cold-chain controllers from shop tills:<ul><li><strong>Retail Point-of-Sale Tills:</strong> 20 endpoints</li><li><strong>Centre Staff &amp; Kiosks:</strong> 25 endpoints</li><li><strong>Supermarket Refrigeration (Supervisor, Case PLCs &amp; Independent Alarm):</strong> 10 endpoints</li></ul>Assign each segment an appropriate prefix.',
+      departments: [
+        { name: 'Retail POS Tills', need: 20, growth: 0, growthNote: '', colour: '#60a5fa' },
+        { name: 'Centre Staff & Kiosks', need: 25, growth: 0, growthNote: '', colour: '#fb923c' },
+        { name: 'Refrigeration Controllers', need: 10, growth: 0, growthNote: '', colour: '#f472b6' }
+      ],
+      moral: 'Separating the 10 refrigeration endpoints into their own tight /28 (or /27) keeps cold-chain Modbus controllers off the retail till broadcast domain while leaving half the /24 in reserve.'
+    },
+    {
+      title: 'Brief 02: Royal Darwin Hospital Wing & Generator ATS (10.10.4.0/24)',
+      baseNet: '10.10.4',
+      brief: '<strong>Precinct:</strong> Royal Darwin Hospital clinical and plant network inside <strong>10.10.4.0/24</strong>. Four segments require isolation:<ul><li><strong>Ward &amp; Emergency Stations:</strong> 50 endpoints</li><li><strong>Outpatient Consulting:</strong> 25 endpoints</li><li><strong>Pathology &amp; Imaging:</strong> 12 endpoints, <em>plus 6 new diagnostic analysers arriving next quarter</em></li><li><strong>OpenPLC Generator Changeover &amp; Plant:</strong> 10 endpoints</li></ul>Size every block so next quarter\'s analysers do not exhaust DHCP.',
+      departments: [
+        { name: 'Ward & Emergency', need: 50, growth: 0, growthNote: '', colour: '#f472b6' },
+        { name: 'Outpatient Consulting', need: 25, growth: 0, growthNote: '', colour: '#60a5fa' },
+        { name: 'Pathology & Imaging', need: 12, growth: 6, growthNote: '6 new analysers next quarter', colour: '#a78bfa' },
+        { name: 'Generator ATS & Plant', need: 10, growth: 0, growthNote: '', colour: '#facc15' }
+      ],
+      moral: 'Pathology needed 12 hosts on day one plus 6 scheduled analysers (18 total), which overflows a /28 (14 usable) three months after handover. Sizing to /27 (30 usable) prevents unplanned clinical re-addressing.'
+    },
+    {
+      title: 'Brief 03: Charles Darwin University Precinct (10.30.1.0/24)',
+      baseNet: '10.30.1',
+      brief: '<strong>Precinct:</strong> CDU campus and screened web DMZ packed into a single <strong>10.30.1.0/24</strong> block:<ul><li><strong>Student Wi-Fi &amp; Labs:</strong> 100 endpoints</li><li><strong>Academic &amp; TAFE Staff:</strong> 50 endpoints, <em>with 8 sessional lecturers starting next term</em></li><li><strong>Campus Administration:</strong> 25 endpoints</li><li><strong>Screened DMZ (HTTPS Web &amp; FreeRADIUS):</strong> 10 endpoints</li><li><strong>Gate &amp; Car Park Sensors:</strong> 4 endpoints</li></ul>Fixed-size subnets cannot fit this brief; every prefix must match its exact requirement.',
+      departments: [
+        { name: 'Student Wi-Fi & Labs', need: 100, growth: 0, growthNote: '', colour: '#60a5fa' },
+        { name: 'Academic & TAFE Staff', need: 50, growth: 8, growthNote: '8 sessional staff next term', colour: '#a78bfa' },
+        { name: 'Campus Administration', need: 25, growth: 0, growthNote: '', colour: '#fb923c' },
+        { name: 'Screened DMZ & RADIUS', need: 10, growth: 0, growthNote: '', colour: '#facc15' },
+        { name: 'Car Park Sensors', need: 4, growth: 0, growthNote: '', colour: '#f472b6' }
+      ],
+      moral: 'Classic VLSM packing: /25 (126) + /26 (62) + /27 (30) + /28 (14) + /29 (6) consumes 248 of the 256 addresses cleanly in descending block order.'
+    }
+  ];
+
+  var cmIndex = 0, cmPassed = 0, cmFails = 0;
+  var cmSelections = [];
+
+  function loadCommission() {
+    var brief = commissionBriefs[cmIndex];
+    cmSelections = brief.departments.map(function () { return null; });
+    el('cm-position').textContent = (cmIndex + 1) + ' / ' + commissionBriefs.length;
+    el('cm-title').textContent = '// ' + brief.title;
+    el('cm-brief').innerHTML = brief.brief;
+    el('cm-bar-label').textContent = '// ' + brief.baseNet + '.0/24 address space: 256 addresses total';
+    el('cm-prompt').innerHTML = '';
+    el('cm-results-panel').classList.add('hidden');
+    el('cm-design-panel').classList.remove('hidden');
+
+    var wrap = el('cm-depts');
+    wrap.innerHTML = '';
+    brief.departments.forEach(function (d, di) {
+      var row = document.createElement('div');
+      row.className = 'dept-row';
+      var head = document.createElement('div');
+      head.className = 'dept-head';
+      head.innerHTML = '<span class="dept-name"><span class="dept-swatch" style="background:' + d.colour + '"></span>' + d.name + '</span>' +
+        '<span class="dept-need">requires ' + d.need + ' hosts' + (d.growth ? ' <em>+ ' + d.growthNote + '</em>' : '') + '</span>';
+      row.appendChild(head);
+
+      var opts = document.createElement('div');
+      opts.className = 'size-opts';
+      for (var p = 25; p <= 30; p++) {
+        (function (prefixVal) {
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'size-opt';
+          b.innerHTML = '<strong>/' + prefixVal + '</strong> · ' + usableHosts(prefixVal) + ' usable';
+          b.addEventListener('click', function () {
+            cmSelections[di] = prefixVal;
+            opts.querySelectorAll('.size-opt').forEach(function (x, xi) {
+              x.classList.toggle('selected', (xi + 25) === prefixVal);
+            });
+            renderAddrBar();
+          });
+          opts.appendChild(b);
+        })(p);
+      }
+      row.appendChild(opts);
+      wrap.appendChild(row);
+    });
+    renderAddrBar();
+  }
+
+  function allocate(brief, selections) {
+    var chosen = brief.departments
+      .map(function (d, i) { return { i: i, prefix: selections[i] }; })
+      .filter(function (x) { return x.prefix !== null; })
+      .sort(function (a, b) { return a.prefix - b.prefix; });
+    var cursor = 0;
+    var allocs = {};
+    chosen.forEach(function (c) {
+      var size = blockSize(c.prefix);
+      if (cursor + size <= 256) {
+        allocs[c.i] = { start: cursor, size: size, prefix: c.prefix, exhausted: false };
+        cursor += size;
+      } else {
+        allocs[c.i] = { start: null, size: size, prefix: c.prefix, exhausted: true };
+      }
+    });
+    return { allocs: allocs, used: cursor };
+  }
+
+  function renderAddrBar() {
+    var brief = commissionBriefs[cmIndex];
+    var res = allocate(brief, cmSelections);
+    var allocs = res.allocs;
+    var used = res.used;
+    var bar = el('cm-bar');
+    var legend = el('cm-legend');
+    bar.innerHTML = '';
+    legend.innerHTML = '';
+
+    var order = Object.keys(allocs).map(Number).sort(function (a, b) {
+      var A = allocs[a], B = allocs[b];
+      if (A.exhausted !== B.exhausted) return A.exhausted ? 1 : -1;
+      return (A.start === null ? 999 : A.start) - (B.start === null ? 999 : B.start);
+    });
+
+    order.forEach(function (di) {
+      var a = allocs[di];
+      if (a.exhausted) return;
+      var seg = document.createElement('div');
+      seg.className = 'addr-seg';
+      seg.style.width = (a.size / 256 * 100) + '%';
+      seg.style.background = brief.departments[di].colour;
+      if (a.size >= 32) seg.textContent = '/' + a.prefix;
+      seg.title = brief.departments[di].name + ': ' + brief.baseNet + '.' + a.start + '/' + a.prefix;
+      bar.appendChild(seg);
+    });
+
+    brief.departments.forEach(function (d, di) {
+      var item = document.createElement('span');
+      var a = allocs[di];
+      if (!cmSelections[di]) {
+        item.className = 'lg-item';
+        item.innerHTML = '<span class="lg-dot" style="background:var(--na-border)"></span>' + d.name + ': unassigned';
+      } else if (a.exhausted) {
+        item.className = 'lg-item exhausted';
+        item.innerHTML = '<span class="lg-dot" style="background:var(--zone-ot)"></span>' + d.name + ': out of /24 space';
+      } else {
+        item.className = 'lg-item';
+        item.innerHTML = '<span class="lg-dot" style="background:' + d.colour + '"></span>' + d.name + ': .' + a.start + ' to .' + (a.start + a.size - 1);
+      }
+      legend.appendChild(item);
+    });
+
+    var free = document.createElement('span');
+    free.className = 'lg-item';
+    free.innerHTML = '<span class="lg-dot" style="border:1px solid var(--na-border)"></span>unallocated: ' + Math.max(0, 256 - used) + ' addresses';
+    legend.appendChild(free);
+  }
+
+  el('cm-commission').addEventListener('click', function () {
+    var brief = commissionBriefs[cmIndex];
+    if (cmSelections.some(function (s) { return s === null; })) {
+      el('cm-prompt').innerHTML = '<div class="feedback caution"><div class="feedback-title">Incomplete allocation</div>Select a subnet prefix for every segment before commissioning the precinct.</div>';
       return;
     }
-    const usable = a.size - 2;
-    const range = '192.168.10.' + a.start + '/' + a.prefix + ' (usable .' + (a.start + 1) + '\u2013.' + (a.start + a.size - 2) + ')';
-    if (usable < d.need) {
-      pass = false;
-      items.push({ cls: 'bad', html: '<div class="feedback-title">\u2717 ' + d.name + ' \u2014 doesn\u2019t fit on day one</div>' + d.name + ' has ' + d.need + ' devices but ' + range + ' offers only ' + usable + ' usable addresses. The overflow machines fail DHCP, self-assign 169.254.x.x addresses, and can reach nothing. The phone starts ringing before lunch.' });
-    } else {
-      items.push({ cls: 'good', html: '<div class="feedback-title">\u2713 ' + d.name + ' connected</div>' + range + ' \u2014 ' + usable + ' usable addresses for ' + d.need + ' devices.' });
-    }
+    el('cm-prompt').innerHTML = '';
+    runCommission(brief);
   });
 
-  // the growth events, three months later
-  const growthDepts = brief.departments.filter(d => d.growth > 0);
-  if (growthDepts.length && !brief.departments.some((d, di) => allocs[di].exhausted)) {
-    items.push({ cls: 'caution', html: '<div class="feedback-title">Three months later\u2026</div>The client calls back. Time to find out whether the design survives contact with the growth they warned you about.' });
-    growthDepts.forEach(d => {
-      const di = brief.departments.indexOf(d);
-      const a = allocs[di];
-      if (a.exhausted) return;
-      const usable = a.size - 2;
-      const total = d.need + d.growth;
-      if (usable < total) {
+  function runCommission(brief) {
+    var allocs = allocate(brief, cmSelections).allocs;
+    el('cm-design-panel').classList.add('hidden');
+    var panel = el('cm-results-panel');
+    panel.classList.remove('hidden');
+    var out = el('cm-verdicts');
+    out.innerHTML = '';
+    el('cm-next').classList.add('hidden');
+    el('cm-retry').disabled = true;
+
+    var pass = true;
+    var items = [];
+    var delay = 0;
+    var step = reducedMotion ? 60 : 520;
+
+    brief.departments.forEach(function (d, di) {
+      var a = allocs[di];
+      if (a.exhausted) {
         pass = false;
-        items.push({ cls: 'bad', html: '<div class="feedback-title">\u2717 ' + d.name + ' outgrew its subnet</div>' + d.name + ' added ' + d.growth + ' devices, taking them to ' + total + '. The /' + a.prefix + ' you allocated tops out at ' + usable + ' usable addresses; the new machines have nowhere to live, and re-addressing a live department is a weekend job nobody thanks you for. The brief did mention the hiring.' });
+        items.push({ cls: 'bad', html: '<div class="feedback-title">Address space exhausted: ' + d.name + '</div>' + brief.baseNet + '.0/24 ran out of space before ' + d.name + ' could receive a /' + a.prefix + ' (' + a.size + ' addresses). Trim oversized prefixes on earlier segments.' });
+        return;
+      }
+      var usable = a.size - 2;
+      var range = brief.baseNet + '.' + a.start + '/' + a.prefix + ' (usable .' + (a.start + 1) + ' to .' + (a.start + a.size - 2) + ')';
+      if (usable < d.need) {
+        pass = false;
+        items.push({ cls: 'bad', html: '<div class="feedback-title">Day-one DHCP exhaustion: ' + d.name + '</div>' + d.name + ' has ' + d.need + ' endpoints, yet ' + range + ' provides only ' + usable + ' usable addresses. Overflow hosts fall back to 169.254.x.x APIPA addresses.' });
       } else {
-        items.push({ cls: 'good', html: '<div class="feedback-title">\u2713 ' + d.name + ' absorbed the growth</div>' + d.growth + ' new devices arrived and slotted straight in: ' + total + ' of ' + usable + ' usable addresses now in service. This is what sizing for stated growth buys you.' });
+        items.push({ cls: 'good', html: '<div class="feedback-title">Connected: ' + d.name + '</div>' + range + ' provides ' + usable + ' usable addresses for ' + d.need + ' day-one endpoints.' });
       }
     });
-  }
 
-  // waste advisories (never fatal on their own)
-  if (pass) {
-    brief.departments.forEach((d, di) => {
-      const a = allocs[di];
-      if (a.exhausted) return;
-      const usable = a.size - 2;
-      const total = d.need + d.growth;
-      if (usable >= total * 4) {
-        items.push({ cls: 'caution', html: '<div class="feedback-title">Oversized: ' + d.name + '</div>A /' + a.prefix + ' gives ' + usable + ' usable addresses for ' + total + ' devices; most of the block sits idle. It works, but on a single /24 this slack is exactly what causes exhaustion on bigger jobs.' });
-      }
+    var growthDepts = brief.departments.filter(function (d) { return d.growth > 0; });
+    if (growthDepts.length && !brief.departments.some(function (d, di) { return allocs[di].exhausted; })) {
+      items.push({ cls: 'caution', html: '<div class="feedback-title">Three-month expansion check</div>Testing whether your allocated prefixes absorb the scheduled arrivals noted in the brief.' });
+      growthDepts.forEach(function (d) {
+        var di = brief.departments.indexOf(d);
+        var a = allocs[di];
+        if (a.exhausted) return;
+        var usable = a.size - 2;
+        var total = d.need + d.growth;
+        if (usable < total) {
+          pass = false;
+          items.push({ cls: 'bad', html: '<div class="feedback-title">Subnet outgrown: ' + d.name + '</div>Adding ' + d.growth + ' scheduled endpoints pushes ' + d.name + ' to ' + total + ' hosts, exceeding the ' + usable + ' usable addresses in /' + a.prefix + '.' });
+        } else {
+          items.push({ cls: 'good', html: '<div class="feedback-title">Expansion absorbed: ' + d.name + '</div>All ' + d.growth + ' scheduled additions fit cleanly (' + total + ' of ' + usable + ' usable addresses in service).' });
+        }
+      });
+    }
+
+    if (pass) {
+      brief.departments.forEach(function (d, di) {
+        var a = allocs[di];
+        if (a.exhausted) return;
+        var usable = a.size - 2;
+        var total = d.need + d.growth;
+        if (usable >= total * 4) {
+          items.push({ cls: 'caution', html: '<div class="feedback-title">Advisory (oversized block): ' + d.name + '</div>/' + a.prefix + ' allocates ' + usable + ' usable hosts for ' + total + ' endpoints. Acceptable when spare space exists, though tighter sizing preserves room on dense /24s.' });
+        }
+      });
+      items.push({ cls: 'good', html: '<div class="feedback-title">Precinct commissioned</div>' + brief.moral });
+    } else {
+      cmFails++;
+      el('cm-fails').textContent = cmFails;
+      items.push({ cls: 'bad', html: '<div class="feedback-title">Commissioning halted</div>Size each segment to cover day-one endpoints plus stated growth while keeping total block sizes at or under 256 addresses.' });
+    }
+
+    items.forEach(function (item) {
+      setTimeout(function () {
+        var fb = document.createElement('div');
+        fb.className = 'feedback ' + item.cls;
+        fb.innerHTML = item.html;
+        out.appendChild(fb);
+      }, delay);
+      delay += step;
     });
+
+    setTimeout(function () {
+      el('cm-retry').disabled = false;
+      if (pass) {
+        cmPassed++;
+        el('cm-passed').textContent = cmPassed;
+        launchConfetti();
+        el('cm-next').textContent = cmIndex === commissionBriefs.length - 1 ? 'View Stage 03 summary \u2192' : 'Next brief \u2192';
+        el('cm-next').classList.remove('hidden');
+        el('cm-retry').textContent = 'Adjust sizes anyway';
+      } else {
+        el('cm-retry').textContent = 'Revise subnet sizes';
+      }
+    }, delay + 80);
   }
 
-  // final verdict
-  if (pass) {
-    items.push({ cls: 'good', html: '<div class="feedback-title">\u2713 Network commissioned</div>' + brief.moral });
-  } else {
-    cmFails++;
-    el('cm-fails').textContent = cmFails;
-    items.push({ cls: 'bad', html: '<div class="feedback-title">\u2717 Design rejected</div>Match each block to its department\u2019s need <strong>plus any growth the brief mentions</strong>, and remember the whole design must fit inside 256 addresses. Revise and commission again.' });
-  }
-
-  items.forEach(item => {
-    setTimeout(() => {
-      const fb = document.createElement('div');
-      fb.className = 'feedback ' + item.cls;
-      fb.innerHTML = item.html;
-      out.appendChild(fb);
-      fb.scrollIntoView({ behavior: reducedMotion ? 'auto' : 'smooth', block: 'nearest' });
-    }, delay);
-    delay += step;
+  el('cm-retry').addEventListener('click', function () {
+    el('cm-results-panel').classList.add('hidden');
+    el('cm-design-panel').classList.remove('hidden');
+    renderAddrBar();
   });
 
-  setTimeout(() => {
-    el('cm-retry').disabled = false;
-    if (pass) {
-      cmPassed++;
-      el('cm-passed').textContent = cmPassed;
+  el('cm-next').addEventListener('click', function () {
+    cmIndex++;
+    if (cmIndex >= commissionBriefs.length) {
+      el('cm-results-panel').classList.add('hidden');
+      el('cm-final-results').classList.remove('hidden');
+      el('cm-final').textContent = cmPassed + ' / ' + commissionBriefs.length;
+      el('cm-final-verdict').textContent = cmFails === 0 ? 'All three precincts commissioned cleanly.' : 'VLSM briefs completed.';
+      el('cm-final-detail').textContent = 'Subnets establish clean routing boundaries; next, test how the Cyber City firewall, mirror ports, and physical OT Isolation Plinth govern traffic between them.';
       launchConfetti();
-      el('cm-next').textContent = cmIndex === commissionBriefs.length - 1 ? 'See Results \u2192' : 'Next Brief \u2192';
-      el('cm-next').classList.remove('hidden');
-      el('cm-retry').textContent = 'Redesign Anyway';
     } else {
-      el('cm-retry').textContent = 'Revise the Design';
-    }
-  }, delay + 100);
-}
-
-el('cm-retry').addEventListener('click', () => {
-  el('cm-results-panel').classList.add('hidden');
-  el('cm-design-panel').classList.remove('hidden');
-  renderAddrBar(false);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-});
-
-el('cm-next').addEventListener('click', () => {
-  cmIndex++;
-  if (cmIndex >= commissionBriefs.length) {
-    el('cm-results-panel').classList.add('hidden');
-    el('cm-final-results').classList.remove('hidden');
-    el('cm-final').textContent = cmPassed + '/' + commissionBriefs.length;
-    if (cmFails === 0) {
-      el('cm-final-verdict').textContent = 'Clean commissions across the board.';
-      el('cm-final-detail').textContent = 'Every design fit, survived its growth events, and wasted nothing worth mentioning. This is the whole job: read the need, add the stated growth, pick the block, check it all fits. You just did VLSM design like a working network engineer.';
-    } else if (cmFails <= 2) {
-      el('cm-final-verdict').textContent = 'Solid design work.';
-      el('cm-final-detail').textContent = 'A rejected design or two is how everyone learns this: the consequences you saw (APIPA addresses, weekend re-addressing, departments with no space) are precisely what sloppy subnetting costs in production.';
-    } else {
-      el('cm-final-verdict').textContent = 'Worth another run.';
-      el('cm-final-detail').textContent = 'The reliable method: for each department take stated need plus stated growth, choose the smallest block whose usable count covers it, then confirm the blocks total 256 addresses or fewer. Run the briefs again with that checklist.';
-    }
-    launchConfetti();
-    setTimeout(launchConfetti, 400);
-  } else {
-    loadCommission();
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  }
-});
-
-el('cm-restart').addEventListener('click', () => {
-  cmIndex = 0; cmPassed = 0; cmFails = 0;
-  el('cm-passed').textContent = '0';
-  el('cm-fails').textContent = '0';
-  el('cm-final-results').classList.add('hidden');
-  loadCommission();
-});
-
-// ================= MODE SWITCHING =================
-function switchMode(mode) {
-  document.querySelectorAll('.mode-card').forEach(x => x.classList.toggle('active', x.dataset.mode === mode));
-  el('flat-section').classList.toggle('hidden', mode !== 'flat');
-  el('workshop-section').classList.toggle('hidden', mode !== 'workshop');
-  el('commission-section').classList.toggle('hidden', mode !== 'commission');
-
-  if (mode === 'flat') {
-    resetFlat();
-    startFlatLoop();
-  } else {
-    stopFlatLoop();
-    if (mode === 'workshop') {
-      wsQuizIndex = 0; wsQuizSolved = 0; wsQuizDone = false;
-      el('ws-stat-quiz').textContent = '0 / ' + workshopChallenges.length;
-      el('ws-results').classList.add('hidden');
-      el('ws-quiz-panel').classList.remove('hidden');
-      setPrefix(26);
-      loadWsChallenge();
-    } else {
-      cmIndex = 0; cmPassed = 0; cmFails = 0;
-      el('cm-passed').textContent = '0';
-      el('cm-fails').textContent = '0';
-      el('cm-final-results').classList.add('hidden');
       loadCommission();
     }
+  });
+
+  el('cm-restart').addEventListener('click', function () {
+    cmIndex = 0; cmPassed = 0; cmFails = 0;
+    el('cm-passed').textContent = '0';
+    el('cm-fails').textContent = '0';
+    el('cm-final-results').classList.add('hidden');
+    loadCommission();
+  });
+
+  el('cm-to-isolation').addEventListener('click', function () { switchMode('isolation'); });
+
+  /* =====================================================================
+     STAGE 04: CYBER CITY FIREWALL & OT ISOLATION LAB
+     ===================================================================== */
+  var fwState = {
+    defaultDeny: true,
+    plinthPulled: false,
+    vendorApproved: false,
+    activeProbe: 'uni_ot'
+  };
+
+  function renderFirewallLab() {
+    el('fw-stat-policy').textContent = fwState.defaultDeny ? 'Default-Deny' : 'Flat Allow (Unsafe)';
+    el('fw-stat-policy').className = 'stats-value ' + (fwState.defaultDeny ? 'good' : 'bad');
+
+    el('fw-stat-plinth').textContent = fwState.plinthPulled ? 'Unplugged (OT Air-Gapped)' : 'Connected';
+    el('fw-stat-plinth').className = 'stats-value ' + (fwState.plinthPulled ? 'warn' : 'good');
+
+    el('fw-stat-vpn').textContent = fwState.vendorApproved ? 'Ticket Open (wg0 + MFA)' : 'Disabled (Off)';
+    el('fw-stat-vpn').className = 'stats-value ' + (fwState.vendorApproved ? 'good' : '');
+
+    el('togDefaultDeny').classList.toggle('is-on', fwState.defaultDeny);
+    el('togPullPlinth').classList.toggle('is-on', fwState.plinthPulled);
+    el('togVendorTicket').classList.toggle('is-on', fwState.vendorApproved);
+
+    var box = el('fwVerdictBox');
+    var pre = el('fwRuleSnippet');
+    var p = fwState.activeProbe;
+
+    if (p === 'uni_ot') {
+      if (fwState.plinthPulled) {
+        box.className = 'feedback good';
+        box.innerHTML = '<div class="feedback-title">Blocked physically: OT Isolation Plinth pulled</div>The single RJ45 uplink between the TP-Link TL-SG108E OT switch and City Firewall is unplugged. Zero packets from Community can reach 10.10.1.20, while local Port crane and Hospital generator loops keep running.';
+        pre.textContent = '# Physical layer: OT plinth coupler disconnected\n# Port PLC 10.10.1.20 local OpenPLC scan cycle: RUNNING (10 ms)\n# SOC Suricata (OT mirror tap): local HMI polling normal, zero cross-zone frames';
+      } else if (fwState.defaultDeny) {
+        box.className = 'feedback good';
+        box.innerHTML = '<div class="feedback-title">Dropped + logged: Community to Vital OT denied</div>The Linux firewall drops TCP port 502 from VLAN 301 (10.30.1.0/24) toward Vital OT (10.10.0.0/16) and forwards a UNI-to-OT alert to SOC rsyslog (10.20.9.10:514).';
+        pre.textContent = 'table inet cybercity {\n  chain forward {\n    type filter hook forward priority 0; policy drop;\n    ip saddr 10.30.0.0/16 ip daddr 10.10.0.0/16 tcp dport 502 log prefix "UNI-to-OT-DROP: " drop\n  }\n}';
+      } else {
+        box.className = 'feedback bad';
+        box.innerHTML = '<div class="feedback-title">Compromised: Port boom gate opened</div>With default-deny disabled and the OT plinth connected, pymodbus writes coil 1 on 10.10.1.20:502 directly from University Wi-Fi. Subnets without firewall policy only stop broadcasts, not routed attacks.';
+        pre.textContent = '# WARNING: forward policy accept\npython3 -c "from pymodbus.client import ModbusTcpClient; ModbusTcpClient(\'10.10.1.20\').write_coil(1, True)"\n# Result: SG90 boom gate lifted from untrusted campus host';
+      }
+    } else if (p === 'hmi_ot') {
+      box.className = 'feedback good';
+      box.innerHTML = '<div class="feedback-title">Permitted locally: Vital OT survives isolation</div>Port HMI (10.10.1.10) and Port PLC (10.10.1.20) sit in the same VLAN 101 on the dedicated TL-SG108E OT switch. Even with the OT Isolation Plinth cable pulled (' + (fwState.plinthPulled ? 'currently unplugged' : 'try pulling it above') + '), local operational control continues uninterrupted per ASD CI Fortify.';
+      pre.textContent = '# Host firewall on Port PLC (10.10.1.20)\nsudo nft add rule inet filter input ip saddr 10.10.1.10 tcp dport 502 accept\nsudo nft add rule inet filter input tcp dport 502 drop\n# SOC OT mirror adapter: passive visibility maintained';
+    } else if (p === 'web_dmz') {
+      if (fwState.defaultDeny) {
+        box.className = 'feedback good';
+        box.innerHTML = '<div class="feedback-title">Permitted to Screened DMZ (VLAN 310) only</div>Public users on 203.0.113.0/24 reach nginx HTTPS (10.30.10.10:443) signed by the Cyber City CA, while the firewall blocks VLAN 310 from initiating connections inward to campus VLAN 301, Defence, or Vital OT.';
+        pre.textContent = '# Screened subnet rule (allow inbound 443 to DMZ only)\nip daddr 10.30.10.10 tcp dport 443 ct state new accept\nip saddr 10.30.10.0/24 ip daddr { 10.10.0.0/16, 10.20.0.0/16, 10.30.1.0/24 } drop';
+      } else {
+        box.className = 'feedback caution';
+        box.innerHTML = '<div class="feedback-title">Reachable, but DMZ cannot contain a web breach</div>HTTPS 443 works, yet without default-deny egress rules a compromised web container at 10.30.10.10 could pivot straight into internal subnets.';
+        pre.textContent = '# Missing DMZ egress containment when forward policy is accept';
+      }
+    } else if (p === 'vendor_bms') {
+      if (fwState.plinthPulled) {
+        box.className = 'feedback good';
+        box.innerHTML = '<div class="feedback-title">Blocked physically: Emergency OT disconnect active</div>Pulling the OT Isolation Plinth severs vendor jump-host paths into Data Hall cooling (10.10.6.20), matching ASD Essentials for OT RES-03 emergency disconnect.';
+        pre.textContent = '# Emergency vendor disconnect:\nsudo wg-quick down wg0\n# Physical OT Plinth: UNPLUGGED (Data Hall fan runs on local DS18B20 thermal loop)';
+      } else if (!fwState.vendorApproved) {
+        box.className = 'feedback good';
+        box.innerHTML = '<div class="feedback-title">Blocked by default: WireGuard wg0 interface down</div>Per ASD Essentials for OT PRO-20, vendor remote access stays disabled until an approved maintenance window activates wg0 and enforces SSH key + MFA on jump host 10.99.0.50.';
+        pre.textContent = '# Vendor tunnel status: INACTIVE (UDP 51820 closed)\n# Contractor 203.0.113.50 cannot reach 10.99.0.50 or 10.10.6.20';
+      } else if (fwState.defaultDeny) {
+        box.className = 'feedback good';
+        box.innerHTML = '<div class="feedback-title">Permitted via MFA Jump Host (scoped &amp; logged)</div>Contractor authenticates to WireGuard (10.99.50.2) and MFA jump host (10.99.0.50), reaching only 10.10.6.20:443 for the duration of the ticket, with every session logged to SOC 10.20.9.10.';
+        pre.textContent = '# Scoped jump-host rule during approved ticket\nip saddr 10.99.0.50 ip daddr 10.10.6.20 tcp dport 443 log prefix "VENDOR-BMS: " accept';
+      } else {
+        box.className = 'feedback bad';
+        box.innerHTML = '<div class="feedback-title">Over-privileged vendor VPN</div>Without default-deny scoping, an active vendor session can reach every PLC on 10.10.0.0/16 rather than just the single Data Hall chiller controller.';
+        pre.textContent = '# Flat VPN risk: contractor can scan 10.10.1.20, .3.20, and .4.20';
+      }
+    } else if (p === 'ev_cloud') {
+      box.className = 'feedback caution';
+      box.innerHTML = '<div class="feedback-title">SOC Blind Spot: Zero packets cross city switches</div>Even with Default-Deny active and Defence on a dedicated firewall port (10.20.1.0/24), Jordan\'s EV ute transmits over its built-in 4G modem (203.0.113.60) through the Cable Landing Station to 198.51.100.20. The SOC receives the gate PIR syslog alert (10.20.1.30), yet Suricata mirror taps see zero EV packets. Mobile policy (<a href="https://www.cyber.gov.au/ism/2026-09/guidelines-for-enterprise-mobility" target="_blank" rel="noopener">ISM-2099 to ISM-2101</a>) must complement network segmentation.';
+      pre.textContent = '# SOC rsyslog (10.20.9.10 UDP 514):\n08:25:00 10.20.1.30 DEF-GATE: vehicle entered base car park\n\n# SOC Suricata (Core + OT switch mirror ports):\n0 packets matching 203.0.113.60 or 198.51.100.20 (traffic uses 4G cellular path)';
+    }
   }
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
 
-document.querySelectorAll('.mode-card').forEach(x => {
-  x.addEventListener('click', () => switchMode(x.dataset.mode));
-});
+  el('togDefaultDeny').addEventListener('click', function () {
+    fwState.defaultDeny = !fwState.defaultDeny;
+    renderFirewallLab();
+  });
+  el('togPullPlinth').addEventListener('click', function () {
+    fwState.plinthPulled = !fwState.plinthPulled;
+    renderFirewallLab();
+  });
+  el('togVendorTicket').addEventListener('click', function () {
+    fwState.vendorApproved = !fwState.vendorApproved;
+    renderFirewallLab();
+  });
 
-// ================= INIT =================
-buildBinaryRow(el('ws-addr-row'), 'Address');
-buildBinaryRow(el('ws-mask-row'), 'Mask');
-updateWorkshop();
-loadWsChallenge();
-loadCommission();
-resetFlat();
-startFlatLoop();
+  document.querySelectorAll('#fwProbeList .probe-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('#fwProbeList .probe-btn').forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+      });
+      fwState.activeProbe = btn.getAttribute('data-probe');
+      renderFirewallLab();
+    });
+  });
+
+  /* =====================================================================
+     PERSISTENT CHECKLIST
+     ===================================================================== */
+  var CHECK_KEY = 'ntwi_network_architect_checklist_v2';
+  var savedChecks = {};
+  try { savedChecks = JSON.parse(localStorage.getItem(CHECK_KEY) || '{}'); } catch (e) { savedChecks = {}; }
+  var checkListEl = el('naChecklist');
+  var checkStatusEl = el('naChecklistStatus');
+  if (checkListEl) {
+    var items = checkListEl.querySelectorAll('li[data-idx]');
+    var updateProgress = function () {
+      var done = checkListEl.querySelectorAll('li.done').length;
+      checkStatusEl.textContent = '// mastery progress: ' + done + ' of ' + items.length + ' verified';
+    };
+    items.forEach(function (li) {
+      var k = li.getAttribute('data-idx');
+      if (savedChecks[k]) li.classList.add('done');
+      li.addEventListener('click', function () {
+        li.classList.toggle('done');
+        savedChecks[k] = li.classList.contains('done');
+        try { localStorage.setItem(CHECK_KEY, JSON.stringify(savedChecks)); } catch (e) {}
+        updateProgress();
+      });
+    });
+    updateProgress();
+  }
+
+  /* =====================================================================
+     STAGE SWITCHER & INIT
+     ===================================================================== */
+  function switchMode(mode) {
+    document.querySelectorAll('.mode-card').forEach(function (x) {
+      x.classList.toggle('active', x.getAttribute('data-mode') === mode);
+    });
+    el('flat-section').classList.toggle('hidden', mode !== 'flat');
+    el('workshop-section').classList.toggle('hidden', mode !== 'workshop');
+    el('commission-section').classList.toggle('hidden', mode !== 'commission');
+    el('isolation-section').classList.toggle('hidden', mode !== 'isolation');
+
+    if (mode === 'flat') {
+      resetFlat();
+      startFlatLoop();
+    } else {
+      stopFlatLoop();
+      if (mode === 'workshop') {
+        updateWorkshop();
+      } else if (mode === 'commission') {
+        renderAddrBar();
+      } else if (mode === 'isolation') {
+        renderFirewallLab();
+      }
+    }
+  }
+
+  document.querySelectorAll('.mode-card').forEach(function (x) {
+    x.addEventListener('click', function () { switchMode(x.getAttribute('data-mode')); });
+  });
+
+  buildBinaryRow(el('ws-addr-row'), 'Address');
+  buildBinaryRow(el('ws-mask-row'), 'Mask');
+  updateWorkshop();
+  loadWsChallenge();
+  loadCommission();
+  renderFirewallLab();
+  resetFlat();
+  startFlatLoop();
+})();
 </script>
 </body>
 </html>

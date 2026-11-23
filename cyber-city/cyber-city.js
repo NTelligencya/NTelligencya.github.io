@@ -12,13 +12,14 @@
       summary: 'Supply chain crane, boom gate, and navigation lights driven by OpenPLC over Modbus TCP on the dedicated OT backbone switch.',
       hardware: 'Raspberry Pi 4 running OpenPLC + SG90 boom gate servo + status LEDs; wired to TP-Link TL-SG108E OT backbone switch.',
       weakness: 'Before hardening, the university zone can reach TCP port 502 (Modbus has no authentication); one pymodbus coil write opens the boom gate.',
-      control: 'Default-deny on the city firewall, PLC host firewall allowing only HMI 10.10.1.10, Suricata alert on unauthorized Modbus, and physical OT isolation plinth.',
+      control: 'Default-deny on the city firewall, PLC host firewall allowing only HMI 10.10.1.10, Suricata alert on unauthorised Modbus, and physical OT isolation plinth.',
       code: '# Attacker test (before): open boom gate coil 1 on TCP 502\npython3 -c "from pymodbus.client import ModbusTcpClient; c=ModbusTcpClient(\'10.10.1.20\'); c.write_coil(1, True)"\n\n# Blue team host rule on Port PLC (accept HMI only)\nsudo nft add rule inet filter input tcp dport 502 ip saddr != 10.10.1.10 drop',
-      img: 'assets/trotec%20city%20models/Hwy-signs.png',
-      imgCaption: 'Stuart Highway approach and freight corridor leading to the Port of Darwin Mini District.',
+      img: 'assets/trotec%20city%20models/port-crane.jpeg',
+      imgCaption: '3 mm MDF Port of Darwin gantry crane and SG90 boom gate on the workbench (port-crane.jpeg).',
       svgCut: 'assets/Laser%20files/hwy-signs-cutsheet.svg',
       svgLabel: 'Download hwy-signs-cutsheet.svg',
-      pageUrl: null
+      pageUrl: 'port-of-darwin/index.html',
+      pageLabel: 'Open Port of Darwin Page'
     },
     power: {
       id: 'power',
@@ -36,7 +37,8 @@
       imgCaption: 'Unpainted and painted 3 mm MDF Bagot Road iconic water tower (iconic-watertower-bagot-rd.jpeg).',
       svgCut: 'assets/Laser%20files/watertower-cutsheet.svg',
       svgLabel: 'Download watertower-cutsheet.svg',
-      pageUrl: null
+      pageUrl: 'power-and-water/index.html',
+      pageLabel: 'Open Power and Water Page'
     },
     hospital: {
       id: 'hospital',
@@ -54,7 +56,8 @@
       imgCaption: 'Unpainted and painted 3 mm MDF Royal Darwin Hospital and St John Ambulance model (Royal-Darwin-Hospital.jpeg).',
       svgCut: 'assets/Laser%20files/hospital-cutsheet.svg',
       svgLabel: 'Download hospital-cutsheet.svg',
-      pageUrl: null
+      pageUrl: 'royal-darwin-hospital/index.html',
+      pageLabel: 'Open Royal Darwin Hospital Page'
     },
     bus: {
       id: 'bus',
@@ -69,17 +72,18 @@
       control: 'Hardware-interlocked safe state in PLC ladder logic plus OT backbone segmentation.',
       code: '# Regenerate parametric Darwinbus 3 mm MDF SVG cut sheet\ncd "cyber-city/assets/Laser files/Generator" && python3 gen.py',
       img: 'assets/trotec%20city%20models/bus.jpeg',
-      imgCaption: '3 mm MDF finger-jointed Route 111 Darwinbus model (bus.jpeg), ready for afternoon Trotec test cut.',
+      imgCaption: '3 mm MDF finger-jointed Route 111 Darwinbus model (bus.jpeg), ready for Trotec test cut.',
       svgCut: 'assets/Laser%20files/bus-cutsheet.svg',
       svgLabel: 'Download bus-cutsheet.svg',
-      pageUrl: null
+      pageUrl: 'darwinbus-and-airport/index.html',
+      pageLabel: 'Open Darwinbus & Airport Page'
     },
     core: {
       id: 'core',
       name: 'Network Core & OT Isolation Point',
       zone: 'Network Equipment',
       zoneKey: 'mgmt',
-      subnet: '10.99.0.0/24 (VLAN 99)',
+      subnet: '10.99.0.0/24 (VLAN 999)',
       address: 'Firewall 10.99.0.1 · OT Switch .2 · Core Switch .3',
       summary: 'Four-box spine south of the Stuart Highway: OT backbone switch, physical OT isolation plinth, Linux nftables firewall, and shared core switch.',
       hardware: 'TP-Link TL-SG108E (OT), TP-Link TL-SG116E (Core), 4-NIC Linux firewall PC, and labelled single-cable OT isolation plinth.',
@@ -90,8 +94,8 @@
       imgCaption: '3 mm MDF laser-engraved Stuart Highway distance signs along the network spine (Hwy-signs.png).',
       svgCut: 'assets/Laser%20files/hwy-signs-cutsheet.svg',
       svgLabel: 'Download hwy-signs-cutsheet.svg',
-      pageUrl: '../simulations/it-cyber/network-architect.html',
-      pageLabel: 'Open Network Architect Lab'
+      pageUrl: 'network-core/index.html',
+      pageLabel: 'Open Network Core Page'
     },
     datacentre: {
       id: 'datacentre',
@@ -109,7 +113,8 @@
       imgCaption: 'Unpainted and painted 3 mm MDF Darwin Data Centre tower (data-centre.jpeg).',
       svgCut: 'assets/Laser%20files/data-centre-cutsheet.svg',
       svgLabel: 'Download data-centre-cutsheet.svg',
-      pageUrl: null
+      pageUrl: 'data-centre/index.html',
+      pageLabel: 'Open Data Centre Page'
     },
     defence: {
       id: 'defence',
@@ -127,8 +132,8 @@
       imgCaption: 'Government & Defence fleet aesthetic in 3 mm laser-cut MDF (police-vehicle.jpeg).',
       svgCut: 'assets/Laser%20files/police-vehicle-cutsheet.svg',
       svgLabel: 'Download police-vehicle-cutsheet.svg',
-      pageUrl: 'connected-ev/index.html',
-      pageLabel: 'Open Connected EV Scenario Lab'
+      pageUrl: 'defence-base/index.html',
+      pageLabel: 'Open Defence Base Page'
     },
     parliament: {
       id: 'parliament',
@@ -139,7 +144,7 @@
       address: 'Print/File Server 10.20.3.10',
       summary: 'Government offices and police station intentionally sharing the core switch with Community VLANs so students compare 802.1Q separation against physical separation.',
       hardware: '180 x 100 x 80 mm laser-cut Parliament House (houses a Raspberry Pi 4 on M2.5 mounts running a CUPS PDF print server) + MDF Police Hilux utility.',
-      weakness: 'Shared core switch invites VLAN-hopping checks if trunk native VLANs or DTP/tagging are misconfigured; unrestricted CUPS printer share.',
+      weakness: 'Shared core switch invites VLAN-hopping checks if trunk native VLANs or tagging are misconfigured; unrestricted CUPS printer share.',
       control: 'Tagged-only 802.1Q trunk with unused ports disabled on a dummy VLAN, default-deny firewalling, and group-restricted CUPS printing.',
       code: '# Scan from University toward Parliament & Police VLANs to verify trunk + firewall isolation\nnmap -sS 10.20.2.0/24 10.20.3.0/24',
       img: 'assets/trotec%20city%20models/parliament-house.jpeg',
@@ -148,7 +153,8 @@
       svgLabel: 'Download public-building-cutsheet.svg',
       svgCut2: 'assets/Laser%20files/police-vehicle-cutsheet.svg',
       svgLabel2: 'Download police-vehicle-cutsheet.svg',
-      pageUrl: null
+      pageUrl: 'parliament-and-police/index.html',
+      pageLabel: 'Open Parliament & Police Page'
     },
     soc: {
       id: 'soc',
@@ -160,12 +166,13 @@
       summary: 'The laptop beside the board collecting rsyslog (UDP 514) and watching switch mirror ports via Suricata, plus an honest lesson in what it cannot see.',
       hardware: 'Wall-of-screens MDF facade + Linux SOC laptop with two IP-less USB Ethernet capture adapters plugged into OT and Core mirror ports.',
       weakness: 'Blind to traffic that never crosses city switches: Jordan\'s connected EV on 4G/5G and Residence 2\'s Starlink link never appear on SOC mirror ports.',
-      control: 'Six custom Suricata rules (unauthorized Port/Supermarket Modbus, plain-text BMS login, dangerous defrost setpoint) + passive receive-only capture NICs.',
+      control: 'Six custom Suricata rules (unauthorised Port/Supermarket Modbus, plain-text BMS login, dangerous defrost setpoint) + passive receive-only capture NICs.',
       code: '# Watch live Suricata alerts across both mirrored switches\ntail -f /var/log/suricata/fast.log',
       img: 'assets/trotec%20city%20models/data-centre.jpeg',
       imgCaption: 'Monitored city infrastructure feeding rsyslog and mirrored switch frames to 10.20.9.10.',
       svgCut: null,
-      pageUrl: null
+      pageUrl: 'soc/index.html',
+      pageLabel: 'Open SOC Page'
     },
     university: {
       id: 'university',
@@ -183,7 +190,8 @@
       imgCaption: 'Laser-cut and engraved 3 mm MDF Charles Darwin University entrance sign (Uni-front-entrance.png).',
       svgCut: 'assets/Laser%20files/cdu-entrance-sign-cutsheet.svg',
       svgLabel: 'Download cdu-entrance-sign-cutsheet.svg',
-      pageUrl: null
+      pageUrl: 'university/index.html',
+      pageLabel: 'Open University & DMZ Page'
     },
     shopping: {
       id: 'shopping',
@@ -201,7 +209,8 @@
       imgCaption: 'Unpainted and painted 3 mm MDF Casuarina Square entrance and 4WD model (shopping-centre.jpeg).',
       svgCut: 'assets/Laser%20files/shopping-centre-cutsheet.svg',
       svgLabel: 'Download shopping-centre-cutsheet.svg',
-      pageUrl: null
+      pageUrl: 'casuarina-and-supermarket/index.html',
+      pageLabel: 'Open Casuarina & Supermarket Page'
     },
     carousel: {
       id: 'carousel',
@@ -215,10 +224,12 @@
       weakness: 'Remote start web page placed directly on the kiosk office network allows any office host to spin the ride at full speed.',
       control: 'Move ride controller off the office VLAN onto dedicated VLAN 304 and fit a hardwired power-cut emergency stop independent of software.',
       code: '# Smooth PWM LED + 28BYJ-48 stepper foundation using gpiozero\nfrom gpiozero import PWMLED, Button\nleds = [PWMLED(p) for p in (5, 6, 13, 19)]',
-      img: 'assets/trotec%20city%20models/shopping-centre.jpeg',
-      imgCaption: 'Waterfront Carousel SVG cut sheet is intentionally reserved for bespoke fairground design.',
-      svgCut: null,
-      pageUrl: null
+      img: 'assets/trotec%20city%20models/caurosel.jpeg',
+      imgCaption: 'Unpainted and painted 3 mm MDF Darwin Waterfront saltwater crocodile carousel (caurosel.jpeg), paired with waterfront-carousel-cutsheet.svg.',
+      svgCut: 'assets/Laser%20files/waterfront-carousel-cutsheet.svg',
+      svgLabel: 'Download waterfront-carousel-cutsheet.svg',
+      pageUrl: 'waterfront-carousel/index.html',
+      pageLabel: 'Open Motorised Carousel Lab'
     },
     residences: {
       id: 'residences',
@@ -236,7 +247,8 @@
       imgCaption: 'Laser-cut 3 mm MDF Darwin elevated tropical residence on the workbench (home1.jpeg).',
       svgCut: 'assets/Laser%20files/home1-verandah-house-cutsheet.svg',
       svgLabel: 'Download home1-verandah-house-cutsheet.svg',
-      pageUrl: null
+      pageUrl: 'residences-and-vendor/index.html',
+      pageLabel: 'Open Residences & Vendor Page'
     },
     starlink: {
       id: 'starlink',
@@ -274,7 +286,8 @@
       img: 'assets/trotec%20city%20models/data-centre.jpeg',
       imgCaption: 'Controlled third-party maintenance path into Data Centre and Vital OT controllers.',
       svgCut: null,
-      pageUrl: null
+      pageUrl: 'residences-and-vendor/index.html',
+      pageLabel: 'Open Residences & Vendor Page'
     },
     ev: {
       id: 'ev',
@@ -288,10 +301,10 @@
       weakness: 'Plain-text MQTT/HTTP uploads to 198.51.100.20, unsigned remote UNLOCK commands, unfiltered Gateway ECU, and unauthenticated CAN bus frames.',
       control: 'ISM-2099/2100/2101 & PSPF 13.10.3 policy (no government phone pairing), TLS on port 8883, signed commands with replay protection, and Gateway ECU allow-listing.',
       code: '# Overseas cloud command that unlocks Jordan\'s ute while parked at Defence (before fix)\nmosquitto_pub -h 198.51.100.20 -t "ev/EVU-0417/cmd" -m "UNLOCK"',
-      img: 'assets/trotec%20city%20models/police-vehicle.jpeg',
-      imgCaption: '3 mm MDF utility vehicle form factor (police-vehicle.jpeg); interactive 5-stop lab linked below.',
+      img: 'assets/trotec%20city%20models/ev-ute.jpeg',
+      imgCaption: '3 mm MDF dual-cab Connected EV ute on the workbench (ev-ute.jpeg); interactive 5-stop lab linked below.',
       svgCut: 'assets/Laser%20files/police-vehicle-cutsheet.svg',
-      svgLabel: 'Download police-vehicle-cutsheet.svg',
+      svgLabel: 'Download Dual-Cab Ute Cut Sheet (.svg)',
       pageUrl: 'connected-ev/index.html',
       pageLabel: 'Open Connected EV Interactive Lab'
     }
@@ -306,7 +319,7 @@
     out: '#f5f5f7'
   };
 
-  var activeStationId = 'starlink';
+  var activeStationId = 'ev';
   var activeView = 'physical';
 
   var inspZoneDot = document.getElementById('inspZoneDot');
@@ -324,7 +337,7 @@
   var inspActions = document.getElementById('inspActions');
 
   function renderInspector(id) {
-    var st = STATIONS[id] || STATIONS.starlink;
+    var st = STATIONS[id] || STATIONS.ev;
     activeStationId = st.id;
 
     inspZoneDot.style.background = ZONE_COLORS[st.zoneKey] || '#f5f5f7';
@@ -340,6 +353,27 @@
     inspImg.setAttribute('src', st.img);
     inspImg.setAttribute('alt', st.name + ' 3 mm MDF model');
     inspImgCaption.textContent = '// ASSET: ' + st.imgCaption;
+    if (st.photoStem) {
+      (function (expectedId, stem, label) {
+        var aliases = stem === 'waterfront-carousel' ? ['waterfront-carousel', 'crocodile-carousel', 'image2'] : [stem];
+        var exts = ['.jpeg', '.jpg', '.png', '.webp'];
+        var list = [];
+        aliases.forEach(function (a) { exts.forEach(function (e) { list.push({ file: a + e, url: 'assets/trotec%20city%20models/' + encodeURIComponent(a) + e }); }); });
+        (function tryExt(idx) {
+          if (idx >= list.length) return;
+          var candidate = list[idx].url;
+          var p = new Image();
+          p.onload = function () {
+            if (activeStationId === expectedId) {
+              inspImg.setAttribute('src', candidate);
+              inspImgCaption.textContent = '// ASSET: 3 mm MDF workbench model (' + list[idx].file + ').';
+            }
+          };
+          p.onerror = function () { tryExt(idx + 1); };
+          p.src = candidate;
+        })(0);
+      })(st.id, st.photoStem, st.name);
+    }
 
     while (inspActions.firstChild) {
       inspActions.removeChild(inspActions.firstChild);
@@ -441,7 +475,7 @@
     });
   });
 
-  /* Persistent 16-item Cyber City build & learning checklist */
+  /* Persistent Cyber City build & learning checklist */
   var CHECK_KEY = 'ntwi_cybercity_hub_checklist_v1';
   var checkListEl = document.getElementById('hubChecklist');
   var checkStatusEl = document.getElementById('hubChecklistStatus');
@@ -474,5 +508,5 @@
   }
 
   setMapView('physical');
-  renderInspector('starlink');
+  renderInspector('ev');
 })();

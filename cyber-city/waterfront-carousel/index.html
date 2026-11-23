@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Waterfront Motorised Carousel · Cyber City Darwin · NT World Ink</title>
+<meta name="description" content="Interactive Waterfront Motorised Carousel workbench page for Cyber City Darwin covering 28BYJ-48 stepper + ULN2003 wiring, 4 PWM LEDs, VLAN 304 segmentation, and hardwired emergency stop.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../station-common.css">
+<style>
+  .carousel-sim {
+    background: var(--cc-panel);
+    border: 1px solid var(--cc-border);
+    border-radius: 10px;
+    overflow: hidden;
+    margin: 22px 0 30px;
+  }
+
+  .carousel-sim-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.05fr;
+    border-top: 1px solid var(--rule);
+  }
+
+  .carousel-stage {
+    background: #050608;
+    padding: 22px;
+    border-right: 1px solid var(--rule);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .carousel-controls-pane {
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .ctrl-block {
+    background: var(--cc-elev);
+    border: 1px solid var(--cc-border);
+    border-radius: 8px;
+    padding: 13px 15px;
+  }
+
+  .ctrl-block-label {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--cc-teal);
+    display: block;
+    margin-bottom: 8px;
+  }
+
+  .estop-btn {
+    width: 100%;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 12px 16px;
+    border-radius: 8px;
+    border: 1.5px solid var(--zone-ot);
+    background: rgba(244, 114, 182, 0.08);
+    color: var(--zone-ot);
+    cursor: pointer;
+    font-weight: 500;
+  }
+
+  .estop-btn.is-tripped {
+    background: var(--zone-ot);
+    color: #000000;
+  }
+
+  .carousel-telemetry {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 11.5px;
+    line-height: 1.6;
+    color: var(--text-2);
+    background: #050608;
+    border: 1px solid var(--cc-border);
+    border-radius: 6px;
+    padding: 11px 13px;
+  }
+
+  @media (max-width: 860px) {
+    .carousel-sim-grid { grid-template-columns: 1fr; }
+    .carousel-stage { border-right: none; border-bottom: 1px solid var(--rule); }
+  }
+</style>
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../connected-ev/index.html">Connected EV Lab</a>
+      <a href="../starlink-satellite/index.html">Starlink LEO</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-station">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>Waterfront Motorised Carousel</span>
+  </nav>
+
+  <section class="station-masthead">
+    <div class="station-kicker">
+      <span class="zone-dot" style="background:var(--zone-comm)"></span>
+      <span>Blue Zone · Community · 10.30.4.0/24 (VLAN 304) · Saltwater Crocodile Carousel + Trotec Cut Sheet</span>
+    </div>
+    <div class="hero-model-split">
+      <div>
+        <h1>Waterfront Motorised Carousel</h1>
+        <p class="station-desc">140 mm laser-cut 3 mm MDF Darwin Waterfront crocodile carousel featuring four saddled saltwater crocodiles, scalloped palm-harbour and cameo valances, an octagonal finger-jointed plinth, 28BYJ-48 stepper drive, four PWM canopy LEDs, and a hardwired emergency stop.</p>
+
+        <div class="station-meta-grid">
+          <div class="station-meta-cell">
+            <span>Subnet &amp; Host</span>
+            <strong>10.30.4.20 · VLAN 304</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Stepper Drive</span>
+            <strong>28BYJ-48 · 4096 steps/rev</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Trotec Cut Sheet</span>
+            <strong>waterfront-carousel-cutsheet.svg</strong>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#motor-workbench">Test Motorised Workbench Below &darr;</a>
+          <a class="btn btn-download" href="../assets/Laser%20files/waterfront-carousel-cutsheet.svg" download>Crocodile Carousel Cut Sheet (.svg)</a>
+        </div>
+      </div>
+
+      <figure class="hero-model-card">
+        <img src="../assets/trotec%20city%20models/caurosel.jpeg" alt="3 mm MDF Waterfront Motorised Carousel schematic showing 28BYJ-48 stepper, ULN2003 driver, 4 PWM LEDs, and physical emergency stop">
+        <figcaption class="hero-model-caption">
+          // TROTEC 3 MM MDF MODEL: Unpainted and painted Darwin Waterfront saltwater crocodile carousel (caurosel.jpeg), paired with waterfront-carousel-cutsheet.svg.
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<main class="content-body">
+  <section class="container-station part" id="motor-workbench">
+    <div class="part-header">
+      <span class="part-tag">Interactive motorised carousel workbench</span>
+      <span>Live 28BYJ-48 half-step &amp; E-stop simulator</span>
+    </div>
+    <h2>Drive the 140 mm turntable, test a kiosk VLAN override, and trip the physical E-stop</h2>
+    <p class="summary">Before segmentation, a web start page left on the kiosk office LAN lets any laptop request unsafe overspeed. Test VLAN 304 isolation and confirm why the emergency stop is wired inline with the 5 V motor rail rather than GPIO software.</p>
+
+    <div class="carousel-sim">
+      <div class="topo-bar">
+        <span class="topo-bar-label">// live 140 mm 3 mm mdf turntable &amp; uln2003 coil phase</span>
+        <div class="topo-btn-group">
+          <button type="button" class="topo-btn is-active" id="btnRideStart">Start Ride (GPIO 23)</button>
+          <button type="button" class="topo-btn" id="btnRideStop">Soft Stop (GPIO 24)</button>
+          <button type="button" class="topo-btn" id="btnVlan304">Isolate on VLAN 304</button>
+          <button type="button" class="topo-btn" id="btnRogueSpin">Test Rogue Office POST</button>
+        </div>
+      </div>
+
+      <div class="carousel-sim-grid">
+        <div class="carousel-stage">
+          <svg viewBox="0 0 320 320" width="270" height="270" role="img" aria-label="Top-down animated 140 mm laser-cut 3 mm MDF carousel turntable">
+            <circle cx="160" cy="160" r="144" fill="#0d1015" stroke="#262a32" stroke-width="2"/>
+            <g id="turntableGroup" transform="rotate(0 160 160)">
+              <!-- 140 mm 3 mm MDF disc with 8 scalloped canopy sectors -->
+              <circle cx="160" cy="160" r="122" fill="#1d1814" stroke="#d4b499" stroke-width="2.5"/>
+              <line x1="160" y1="38" x2="160" y2="282" stroke="#8a725e" stroke-width="1.3"/>
+              <line x1="38" y1="160" x2="282" y2="160" stroke="#8a725e" stroke-width="1.3"/>
+              <line x1="74" y1="74" x2="246" y2="246" stroke="#8a725e" stroke-width="1.3"/>
+              <line x1="246" y1="74" x2="74" y2="246" stroke="#8a725e" stroke-width="1.3"/>
+              <!-- 4 Slotted MDF Saltwater Crocodiles -->
+              <rect x="148" y="54" width="24" height="14" rx="3" fill="#2a211b" stroke="#f5f5f7" stroke-width="1.3"/>
+              <rect x="252" y="148" width="14" height="24" rx="3" fill="#2a211b" stroke="#f5f5f7" stroke-width="1.3"/>
+              <rect x="148" y="252" width="24" height="14" rx="3" fill="#2a211b" stroke="#f5f5f7" stroke-width="1.3"/>
+              <rect x="54" y="148" width="14" height="24" rx="3" fill="#2a211b" stroke="#f5f5f7" stroke-width="1.3"/>
+              <!-- 4 Canopy PWM LEDs (GPIO 5, 6, 13, 19) -->
+              <circle id="pwmLed0" cx="198" cy="72" r="7" fill="#60a5fa"/>
+              <circle id="pwmLed1" cx="248" cy="198" r="7" fill="#60a5fa"/>
+              <circle id="pwmLed2" cx="122" cy="248" r="7" fill="#60a5fa"/>
+              <circle id="pwmLed3" cx="72" cy="122" r="7" fill="#60a5fa"/>
+            </g>
+            <!-- Centre D-shaft hub -->
+            <circle cx="160" cy="160" r="20" fill="#111419" stroke="#1ac9c9" stroke-width="2"/>
+            <text x="160" y="164" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">5 MM</text>
+          </svg>
+        </div>
+
+        <div class="carousel-controls-pane">
+          <div class="ctrl-block">
+            <span class="ctrl-block-label">// target speed: <strong id="rpmVal">6</strong> rpm (safe cap: 1 to 12 rpm)</span>
+            <input type="range" id="rpmSlider" min="1" max="12" step="1" value="6" aria-label="Carousel speed in RPM">
+          </div>
+
+          <div class="ctrl-block">
+            <span class="ctrl-block-label">// canopy pwm brightness (gpio 5, 6, 13, 19): <strong id="pwmVal">80%</strong></span>
+            <input type="range" id="pwmSlider" min="0" max="100" step="10" value="80" aria-label="Canopy PWM LED duty cycle">
+          </div>
+
+          <button type="button" class="estop-btn" id="btnPhysicalEstop">Press Physical Emergency Stop (Cut 5V Motor Rail)</button>
+
+          <div class="carousel-telemetry" id="carouselReadout"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="cutsheet">
+    <div class="part-header">
+      <span class="part-tag">Trotec Speedy 360 cut sheet</span>
+      <span>760 &times; 480 mm sheet in 3 mm MDF</span>
+    </div>
+    <h2>Bespoke saltwater crocodile carousel vector layout</h2>
+    <p class="summary">Includes the 164 mm plinth base with Raspberry Pi 4 M2.5 holes, eight finger-jointed octagonal plinth walls, eccentric 28BYJ-48 motor mount deck, 140 mm keyed turntable, four engraved saltwater crocodiles, eight alternating palm-harbour and cameo scalloped valances, eight rafters, pennant flag finial, and a 3 mm MDF kerf gauge.</p>
+    <div class="cutsheet-preview">
+      <img src="../assets/Laser%20files/waterfront-carousel-cutsheet.svg" alt="Trotec Speedy 360 3 mm MDF vector cut sheet for the Darwin Waterfront saltwater crocodile carousel" loading="lazy">
+    </div>
+    <div class="cta-row">
+      <a class="btn btn-download" href="../assets/Laser%20files/waterfront-carousel-cutsheet.svg" download>Download waterfront-carousel-cutsheet.svg</a>
+    </div>
+  </section>
+
+  <section class="container-station part" id="hardware">
+    <div class="part-header">
+      <span class="part-tag">GPIO pinout &amp; mechanical spec</span>
+      <span>Raspberry Pi 4 + ULN2003 + 28BYJ-48</span>
+    </div>
+    <h2>Pin mapping and 3 mm MDF mechanical clearances</h2>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>Subsystem</th>
+          <th>GPIO / Power Rail</th>
+          <th>Build &amp; Safety Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>28BYJ-48 5 V Stepper + ULN2003</td>
+          <td><code>IN1-IN4</code> &rarr; <code>GPIO 17, 18, 27, 22</code></td>
+          <td>4096 half-steps per output-shaft turn; feed ULN2003 <code>5V+</code> from an external 5 V supply (common GND with Pi), never from the Pi 3.3 V rail</td>
+        </tr>
+        <tr>
+          <td>4x Canopy Lighting LEDs</td>
+          <td><code>GPIO 5, 6, 13, 19</code> via 220 &Omega; resistors</td>
+          <td>Driven via <code>gpiozero.PWMLED</code> for smooth fairground fade-in and spin ramp</td>
+        </tr>
+        <tr>
+          <td>3x Operator Pushbuttons</td>
+          <td><code>GPIO 23</code> (Start), <code>24</code> (Stop), <code>25</code> (Mode)</td>
+          <td>Internal pull-ups enabled; mounted on the operator kiosk plinth</td>
+        </tr>
+        <tr>
+          <td>Physical Mushroom E-Stop</td>
+          <td>Series NC contact on external <code>+5 V VMOT</code></td>
+          <td>Opens motor power physically so the turntable stops immediately even if Python or Linux freezes (<a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">ASD Essentials for OT</a>)</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container-station part" id="code">
+    <div class="part-header">
+      <span class="part-tag">Lab code snippets</span>
+      <span>Python half-step driver + PWM LEDs</span>
+    </div>
+    <h2>Raspberry Pi 4 stepper loop with enforced 12 RPM ceiling</h2>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// carousel_controller.py (10.30.4.20)</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre>import time
+from gpiozero import OutputDevice, PWMLED, Button
+
+coils = [OutputDevice(p) for p in (17, 18, 27, 22)]
+leds = [PWMLED(p) for p in (5, 6, 13, 19)]
+SEQ = [
+    (1,0,0,0), (1,1,0,0), (0,1,0,0), (0,1,1,0),
+    (0,0,1,0), (0,0,1,1), (0,0,0,1), (1,0,0,1)
+]
+
+def step_carousel(rpm=6, steps=512):
+    safe_rpm = max(1.0, min(12.0, float(rpm)))  # hard 12 RPM ceiling
+    delay = 60.0 / (safe_rpm * 4096.0)
+    for idx in range(steps):
+        state = SEQ[idx % 8]
+        for pin, val in zip(coils, state):
+            pin.value = val
+        time.sleep(delay)</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// segment ride controller onto vlan 304</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># City Firewall: block kiosk office VLAN 302 from reaching Carousel HTTP/SSH
+sudo nft add rule inet cybercity forward iifname "eth1.302" ip daddr 10.30.4.20 drop
+
+# Release motor coil holding current cleanly on stop so 28BYJ-48 stays cool
+for pin in coils:
+    pin.off()</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Station checklist</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>Waterfront Carousel build and safety checklist</h2>
+    <div class="checklist-progress" id="carCheckStatus">// station checklist: 0 of 5 verified</div>
+    <ul class="checklist checklist-interactive" data-storage-key="cc_check_carousel_v1" data-status-id="carCheckStatus">
+      <li data-idx="0">Bench-wire the 28BYJ-48 stepper, ULN2003 board (GPIO 17, 18, 27, 22), four PWM LEDs (GPIO 5, 6, 13, 19), and three operator buttons (GPIO 23, 24, 25).</li>
+      <li data-idx="1">Wire the normally-closed emergency stop switch directly inline on the 5 V motor supply rail and prove it halts rotation while a Python script is still pulsing coils.</li>
+      <li data-idx="2">Enforce the 1 to 12 RPM speed ceiling in software and de-energise all four ULN2003 coils when idle so the motor body does not warm up.</li>
+      <li data-idx="3">Move 10.30.4.20 off the kiosk office network onto dedicated VLAN 304 and block unauthorised HTTP start requests.</li>
+      <li data-idx="4">Cut waterfront-carousel-cutsheet.svg on Trotec Speedy 360 (test the 2.85 to 3.05 mm kerf strip first) and dry-fit the four saltwater crocodiles, eight scalloped valances, and keyed 5 mm &times; 3 mm D-shaft collar.</li>
+    </ul>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../casuarina-and-supermarket/index.html">
+        <span class="session-nav-label">&larr; Previous Community Station</span>
+        <span class="session-nav-title">Casuarina Square and Supermarket</span>
+      </a>
+      <a class="session-nav-item next" href="../network-core/index.html">
+        <span class="session-nav-label">Next Zone (Network Core) &rarr;</span>
+        <span class="session-nav-title">Network Core and OT Isolation Plinth</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../casuarina-and-supermarket/index.html">Casuarina &amp; Supermarket</a></li>
+          <li><a href="../network-core/index.html">Network Core &amp; Plinth</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="../station-common.js" defer></script>
+<script>
+(function () {
+  'use strict';
+
+  var state = {
+    running: true,
+    rpm: 6,
+    pwm: 80,
+    vlanSegmented: false,
+    estopTripped: false,
+    angle: 0,
+    halfSteps: 0,
+    note: 'Normal ride cycle on 10.30.4.20.'
+  };
+
+  var groupEl = document.getElementById('turntableGroup');
+  var rpmSlider = document.getElementById('rpmSlider');
+  var pwmSlider = document.getElementById('pwmSlider');
+  var rpmVal = document.getElementById('rpmVal');
+  var pwmVal = document.getElementById('pwmVal');
+  var readout = document.getElementById('carouselReadout');
+  var btnStart = document.getElementById('btnRideStart');
+  var btnStop = document.getElementById('btnRideStop');
+  var btnVlan = document.getElementById('btnVlan304');
+  var btnRogue = document.getElementById('btnRogueSpin');
+  var btnEstop = document.getElementById('btnPhysicalEstop');
+  var leds = [0, 1, 2, 3].map(function (i) { return document.getElementById('pwmLed' + i); });
+
+  var lastTs = performance.now();
+
+  function renderUI() {
+    rpmVal.textContent = state.rpm;
+    pwmVal.textContent = state.pwm + '%';
+    var alpha = Math.max(0.12, state.pwm / 100);
+    leds.forEach(function (c) { c.setAttribute('opacity', String(alpha)); });
+
+    btnStart.classList.toggle('is-active', state.running && !state.estopTripped);
+    btnStop.classList.toggle('is-active', !state.running && !state.estopTripped);
+    btnVlan.classList.toggle('is-active', state.vlanSegmented);
+    btnEstop.classList.toggle('is-tripped', state.estopTripped);
+    btnEstop.textContent = state.estopTripped
+      ? 'E-Stop Latched (5V Motor Rail Open · Click to Twist-Reset)'
+      : 'Press Physical Emergency Stop (Cut 5V Motor Rail)';
+
+    var motorState = state.estopTripped
+      ? 'HALTED IN HARDWARE (+5V VMOT OPEN)'
+      : (state.running ? ('SPINNING AT ' + state.rpm + ' RPM (' + Math.round(state.rpm * 4096 / 60) + ' half-steps/s)') : 'IDLE (ULN2003 COILS DE-ENERGISED)');
+
+    readout.textContent =
+      'MOTOR: ' + motorState + '\n' +
+      'NETWORK: ' + (state.vlanSegmented ? 'Isolated on VLAN 304 (10.30.4.0/24)' : 'Flat Kiosk Office LAN (Vulnerable)') + '\n' +
+      'EVENT: ' + state.note;
+  }
+
+  function tick(now) {
+    var dt = (now - lastTs) / 1000;
+    lastTs = now;
+    if (state.running && !state.estopTripped) {
+      var degPerSec = state.rpm * 6;
+      state.angle = (state.angle + degPerSec * dt) % 360;
+      state.halfSteps += Math.round((state.rpm * 4096 / 60) * dt);
+      groupEl.setAttribute('transform', 'rotate(' + state.angle.toFixed(2) + ' 160 160)');
+    }
+    requestAnimationFrame(tick);
+  }
+
+  rpmSlider.addEventListener('input', function () {
+    state.rpm = parseInt(rpmSlider.value, 10);
+    state.note = 'Operator adjusted speed to ' + state.rpm + ' RPM.';
+    renderUI();
+  });
+
+  pwmSlider.addEventListener('input', function () {
+    state.pwm = parseInt(pwmSlider.value, 10);
+    renderUI();
+  });
+
+  btnStart.addEventListener('click', function () {
+    if (state.estopTripped) {
+      state.note = 'Cannot start while physical E-stop cuts the 5 V motor supply. Twist-reset E-stop first.';
+    } else {
+      state.running = true;
+      state.note = 'GPIO 23 Start pressed: ramping 28BYJ-48 smoothly.';
+    }
+    renderUI();
+  });
+
+  btnStop.addEventListener('click', function () {
+    state.running = false;
+    state.note = 'GPIO 24 Soft Stop pressed: coils de-energised.';
+    renderUI();
+  });
+
+  btnVlan.addEventListener('click', function () {
+    state.vlanSegmented = !state.vlanSegmented;
+    state.note = state.vlanSegmented
+      ? 'Moved 10.30.4.20 onto dedicated VLAN 304; office VLAN 302 HTTP blocked.'
+      : 'Returned to flat kiosk LAN (office hosts can reach 10.30.4.20).';
+    renderUI();
+  });
+
+  btnRogue.addEventListener('click', function () {
+    if (state.vlanSegmented) {
+      state.note = 'BLOCKED by City Firewall: rogue POST /spin?rpm=25 from office LAN dropped before reaching VLAN 304.';
+    } else if (state.estopTripped) {
+      state.note = 'Pi 4 received rogue POST /spin?rpm=25, yet physical E-stop keeps 5 V motor power disconnected.';
+    } else {
+      state.running = true;
+      state.rpm = 12;
+      rpmSlider.value = '12';
+      state.note = 'UNSEGMENTED EXPOSURE: office laptop started ride remotely (clamped at 12 RPM ceiling in Python; isolate on VLAN 304 or press E-stop).';
+    }
+    renderUI();
+  });
+
+  btnEstop.addEventListener('click', function () {
+    state.estopTripped = !state.estopTripped;
+    state.note = state.estopTripped
+      ? 'PHYSICAL E-STOP LATCHED: +5 V VMOT cut directly at ULN2003 regardless of software.'
+      : 'E-stop reset; press Start Ride (GPIO 23) to resume.';
+    if (state.estopTripped) state.running = false;
+    renderUI();
+  });
+
+  renderUI();
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

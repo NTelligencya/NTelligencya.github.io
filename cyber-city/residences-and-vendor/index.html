@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="icon" href="../../favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+<meta name="robots" content="noindex,nofollow">
+<meta name="theme-color" content="#0a0a0c">
+<title>Residences 1 to 3 and Vendor Remote Access · Cyber City Darwin · NT World Ink</title>
+<meta name="description" content="Outside Zone station page for Cyber City Darwin covering Darwin Residences 1 to 3 (192.168.1.0/24 behind 203.0.113.11-13), Shodan exposed IoT camera exercise, and Vendor WireGuard MFA Jump Host.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../styles.css">
+<link rel="stylesheet" href="../station-common.css">
+</head>
+<body>
+<div class="noise-overlay"></div>
+
+<header class="site">
+  <div class="container site-inner">
+    <a class="brand" href="../../index.html">
+      <div class="brand-mark"></div>
+      <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+    </a>
+    <nav class="site-nav">
+      <a href="../index.html">Cyber City Hub</a>
+      <a href="../connected-ev/index.html">Connected EV Lab</a>
+      <a href="../starlink-satellite/index.html">Starlink LEO</a>
+      <a href="../../simulations/it-cyber/network-architect.html">Network Architect</a>
+      <a href="../../simulations/index.html">Tools</a>
+      <a href="../../index/index.html">Index</a>
+    </nav>
+  </div>
+</header>
+
+<div class="container-station">
+  <nav class="breadcrumb">
+    <a href="../../index.html">Home</a>
+    <span class="sep">/</span>
+    <a href="../index.html">Cyber City Darwin</a>
+    <span class="sep">/</span>
+    <span>Residences and Vendor Access</span>
+  </nav>
+
+  <section class="station-masthead">
+    <div class="station-kicker">
+      <span class="zone-dot" style="background:var(--zone-out)"></span>
+      <span>White Zone · Outside the City Network · 203.0.113.11-13 (Homes) &amp; 203.0.113.50 (Vendor)</span>
+    </div>
+    <div class="hero-model-split">
+      <div>
+        <h1>Residences 1 to 3 and Vendor Remote Access</h1>
+        <p class="station-desc">Three tropical Darwin residences reusing private 192.168.1.0/24 LANs behind separate OpenWrt NAT routers, paired with the "What would Shodan see?" camera scan and the off-by-default Vendor WireGuard MFA Jump Host.</p>
+
+        <div class="station-meta-grid">
+          <div class="station-meta-cell">
+            <span>Home WANs</span>
+            <strong>203.0.113.11, .12, .13</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Home LANs</span>
+            <strong>3x 192.168.1.0/24 (NAT)</strong>
+          </div>
+          <div class="station-meta-cell">
+            <span>Vendor Jump Host</span>
+            <strong>wg0 &rarr; 10.99.0.50 (MFA)</strong>
+          </div>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn btn-download" href="../assets/Laser%20files/home1-verandah-house-cutsheet.svg" download>Download home1-verandah-house-cutsheet.svg</a>
+          <a class="btn btn-download" href="../assets/Laser%20files/home2-stilt-house-cutsheet.svg" download>Download home2-stilt-house-cutsheet.svg</a>
+        </div>
+      </div>
+
+      <figure class="hero-model-card">
+        <img src="../assets/trotec%20city%20models/home1.jpeg" alt="Laser-cut 3 mm MDF Darwin louvred verandah residence on workbench">
+        <figcaption class="hero-model-caption">
+          // TROTEC 3 MM MDF MODEL: home1.jpeg paired with home1-verandah-house-cutsheet.svg (176 x 82 mm louvred house + 16 mm PIR knock-out).
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+</div>
+
+<main class="content-body">
+  <section class="container-station part" id="topology">
+    <div class="part-header">
+      <span class="part-tag">Interactive NAT, Shodan &amp; vendor jump-host topology</span>
+      <span>Click any node or switch topology view</span>
+    </div>
+    <h2>Why three homes share 192.168.1.0/24 safely, and how one port-forward exposes Residence 3</h2>
+    <p class="summary">Consumer NAT drops unsolicited inbound packets as a side effect of address translation, until UPnP or a manual port-forward exposes a factory-password camera directly onto 203.0.113.13.</p>
+
+    <div class="topo-panel">
+      <div class="topo-bar">
+        <span class="topo-bar-label">// outside-zone view</span>
+        <div class="topo-btn-group">
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="What Would Shodan See? (203.0.113.11-13)" data-summary="Scanning 203.0.113.11-13 from the Internet switch shows .11 (Residence 1 PIR) and .12 (Residence 2 Starlink CGNAT) closed, while .13 exposes Residence 3's port-forwarded IoT camera.">Shodan Scan</button>
+          <button type="button" class="topo-btn" data-topomode="logical" data-title="Overlapping RFC 1918 Home LANs" data-summary="Every home router hands out 192.168.1.0/24 internally and translates outbound sessions onto its unique 203.0.113.x WAN address.">Home NAT Reuse</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="Vendor Remote Access (PRO-20 &amp; RES-03)" data-summary="Contractor 203.0.113.50 cannot enter Vital OT directly. WireGuard wg0 stays down until approved, then terminates on MFA Jump Host 10.99.0.50 scoped to one controller.">Vendor Jump MFA</button>
+        </div>
+      </div>
+
+      <div class="topo-svg-wrap">
+        <svg viewBox="0 0 860 280" role="img" aria-label="Residences 1 to 3 NAT and Vendor WireGuard topology">
+          <line x1="235" y1="62" x2="390" y2="140" stroke="#f5f5f7" stroke-width="1.6" data-layer="all"/>
+          <line x1="235" y1="140" x2="390" y2="140" stroke="#1ac9c9" stroke-width="1.6" stroke-dasharray="4,3" data-layer="all"/>
+          <line x1="235" y1="218" x2="390" y2="140" stroke="#f472b6" stroke-width="2" data-layer="all"/>
+          <line x1="565" y1="140" x2="655" y2="95" stroke="#facc15" stroke-width="2" data-layer="all"/>
+          <line x1="565" y1="140" x2="655" y2="195" stroke="#facc15" stroke-width="1.8" stroke-dasharray="5,4" data-layer="fortify"/>
+
+          <g class="topo-node" data-nodetitle="Residence 1 (.11 · Door PIR + Buzzer)" data-nodedesc="192.168.1.0/24 behind OpenWrt WAN 203.0.113.11. Pi Zero 2 WH drives local HC-SR501 front-door PIR and buzzer with zero inbound port forwards.">
+            <rect x="25" y="34" width="210" height="56" rx="6" fill="#141518" stroke="#f5f5f7" stroke-width="1.4"/>
+            <text x="39" y="58" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Residence 1 (203.0.113.11)</text>
+            <text x="39" y="75" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.8">192.168.1.0/24 · No open ports</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Residence 2 (.12 · Jordan's Home + Starlink)" data-nodedesc="Elevated stilt home (home2.jpeg) with ceiling Starlink LEO Dishy and CGNAT blocking unsolicited inbound connections.">
+            <rect x="25" y="112" width="210" height="56" rx="6" fill="#141518" stroke="#1ac9c9" stroke-width="1.5"/>
+            <text x="39" y="136" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Residence 2 (203.0.113.12)</text>
+            <text x="39" y="153" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="8.8">Starlink LEO CGNAT · Closed</text>
+          </g>
+
+          <g class="topo-node is-selected" data-nodetitle="Residence 3 (.13 · Exposed Camera)" data-nodedesc="Forwards WAN port 8080 straight to 192.168.1.50 camera with factory credentials. Discovered immediately in the Nmap 'What would Shodan see?' scan.">
+            <rect x="25" y="190" width="210" height="56" rx="6" fill="#1b1218" stroke="#f472b6" stroke-width="1.8"/>
+            <text x="39" y="214" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Residence 3 (203.0.113.13)</text>
+            <text x="39" y="231" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="8.8">Port 8080 Camera Exposed</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="Public Internet Switch (203.0.113.0/24)" data-nodedesc="RFC 5737 TEST-NET-3 switch representing the public internet outside Cyber City.">
+            <rect x="390" y="102" width="175" height="76" rx="6" fill="#141518" stroke="#f5f5f7" stroke-width="1.5"/>
+            <text x="404" y="128" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Internet Switch</text>
+            <text x="404" y="146" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5">203.0.113.0/24</text>
+            <text x="404" y="162" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Vendor Laptop .50</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="City Firewall WAN (203.0.113.2)" data-nodedesc="Blocks unsolicited public traffic into Cyber City except HTTPS 443 to University DMZ and approved WireGuard tickets.">
+            <rect x="655" y="64" width="180" height="62" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.5"/>
+            <text x="669" y="90" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10">Firewall (203.0.113.2)</text>
+            <text x="669" y="108" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="9">UDP 51820 off by default</text>
+          </g>
+
+          <g class="topo-node" data-nodetitle="MFA Jump Host (10.99.0.50)" data-nodedesc="Single maintenance bastion inside VLAN 999 enforcing SSH Ed25519 key + TOTP MFA and session logging per ISM-1387 and ASD Essentials for OT PRO-20.">
+            <rect x="655" y="162" width="180" height="66" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.6"/>
+            <text x="669" y="188" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="10">Jump Host (10.99.0.50)</text>
+            <text x="669" y="205" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9">SSH Key + MFA + Audit</text>
+            <text x="669" y="219" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="8.5">Emergency: wg-quick down</text>
+          </g>
+        </svg>
+      </div>
+
+      <div class="topo-readout">
+        <div class="topo-node-detail">
+          <span class="detail-eyebrow">// selected node</span>
+          <h3 data-role="node-title">Residence 3 (.13 · Exposed Camera)</h3>
+          <p data-role="node-body">Forwards WAN port 8080 straight to 192.168.1.50 camera with factory credentials. Discovered immediately in the Nmap 'What would Shodan see?' scan.</p>
+        </div>
+        <div class="topo-mode-detail">
+          <span class="detail-eyebrow">// active view explanation</span>
+          <h3 data-role="mode-title">What Would Shodan See? (203.0.113.11-13)</h3>
+          <p data-role="mode-body">Scanning 203.0.113.11-13 from the Internet switch shows .11 (Residence 1 PIR) and .12 (Residence 2 Starlink CGNAT) closed, while .13 exposes Residence 3's port-forwarded IoT camera.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="trotec">
+    <div class="part-header">
+      <span class="part-tag">Trotec Speedy 360 cut sheet</span>
+      <span>422 &times; 437.6 mm sheet · Darwin verandah house</span>
+    </div>
+    <h2>Vector cut sheet: home1-verandah-house-cutsheet.svg</h2>
+    <div class="cutsheet-preview">
+      <img src="../assets/Laser%20files/home1-verandah-house-cutsheet.svg" alt="Residences 1 and 3 Darwin louvred verandah house 3 mm MDF cut sheet">
+    </div>
+  </section>
+
+  <section class="container-station part" id="code">
+    <div class="part-header">
+      <span class="part-tag">Lab code snippets</span>
+      <span>Shodan-style Nmap sweep &amp; time-boxed vendor WireGuard</span>
+    </div>
+    <h2>Scanning residential WANs and gating contractor maintenance</h2>
+    <div class="code-grid">
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// "what would shodan see?" residential scan</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># Scan all three residential WAN routers from 203.0.113.0/24
+nmap -sV -p 22,80,443,554,8080 203.0.113.11-13
+
+# Fix on Residence 3 OpenWrt router: delete port forward &amp; disable UPnP
+uci delete firewall.@redirect[0]
+uci commit firewall &amp;&amp; /etc/init.d/firewall restart</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// time-boxed wireguard + emergency disconnect</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># Enable contractor tunnel for a 60-minute approved ticket (PRO-20)
+sudo wg-quick up wg0
+echo "wg-quick down wg0" | sudo at now + 60 minutes
+
+# Immediate emergency vendor disconnect (ASD Essentials for OT RES-03)
+sudo wg-quick down wg0</pre>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-station part" id="checklist">
+    <div class="part-header">
+      <span class="part-tag">Station checklist</span>
+      <span>Saved locally in your browser</span>
+    </div>
+    <h2>Residences and Vendor Remote Access checklist</h2>
+    <div class="checklist-progress" id="resCheckStatus">// station checklist: 0 of 4 verified</div>
+    <ul class="checklist checklist-interactive" data-storage-key="cc_check_residences_v1" data-status-id="resCheckStatus">
+      <li data-idx="0">Cut home1-verandah-house-cutsheet.svg and home2-stilt-house-cutsheet.svg on 3 mm MDF, knocking out the 16 mm HC-SR501 PIR port on Residence 1.</li>
+      <li data-idx="1">Verify all three homes run 192.168.1.0/24 internally without conflict behind WAN addresses 203.0.113.11, .12, and .13.</li>
+      <li data-idx="2">Run the Shodan-style Nmap sweep, locate Residence 3's exposed camera, remove the port forward, and disable UPnP.</li>
+      <li data-idx="3">Verify WireGuard wg0 is down by default, requires SSH key + MFA on Jump Host 10.99.0.50 when enabled, and disconnects cleanly via wg-quick down wg0 (<a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">ASD Essentials for OT PRO-20 &amp; RES-03</a>).</li>
+    </ul>
+
+    <div class="session-nav" style="max-width:none;">
+      <a class="session-nav-item" href="../network-core/index.html">
+        <span class="session-nav-label">&larr; Previous Station</span>
+        <span class="session-nav-title">Network Core and OT Isolation Plinth</span>
+      </a>
+      <a class="session-nav-item next" href="../connected-ev/index.html">
+        <span class="session-nav-label">Next Outside-Zone Lab &rarr;</span>
+        <span class="session-nav-title">Connected EV Ute Scenario</span>
+      </a>
+    </div>
+
+    <p class="last-updated">Last updated 23 November 2026</p>
+  </section>
+</main>
+
+<footer class="site footer-plate" id="contact">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="../../index.html">
+          <div class="brand-mark"></div>
+          <span class="brand-name">ntworld<span class="dot">.</span>ink</span>
+        </a>
+        <p>Practical learning materials in cybersecurity, AI literacy, Microsoft Office, and workplace digital skills.</p>
+      </div>
+      <div class="footer-col">
+        <h4>// cyber city darwin</h4>
+        <ul>
+          <li><a href="../index.html">The City at a Glance</a></li>
+          <li><a href="../starlink-satellite/index.html">Starlink LEO Satellite Page</a></li>
+          <li><a href="../connected-ev/index.html">Connected EV Ute Lab</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>// elsewhere</h4>
+        <ul>
+          <li><a href="../../simulations/index.html">Simulation Tools Catalogue</a></li>
+          <li><a href="mailto:hello@ntworldink.com">Get in touch</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span style="line-height:1.8">NT World Ink is an online learning resource project: practical learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.<br>
+      Copyright &copy; Charles Darwin University | TAFE ICT, Cyber Security &amp; Digital | RTO Provider No: 0373 | ABN 54 093 513 649 | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/privacy-notice" target="_blank" rel="noopener">Privacy</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/copyright-and-disclaimer" target="_blank" rel="noopener">Copyright and Disclaimer</a> | <a href="https://www.cdu.edu.au/about-cdu/leadership-structure/strategic-services-governance/legal/cookie-notice" target="_blank" rel="noopener">Cookies</a> | <a href="mailto:webservices@cdu.edu.au">Feedback</a></span>
+      <span style="font-family:'JetBrains Mono',monospace;">v1.0 · 2026</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../../search.js" defer></script>
+<script src="../station-common.js" defer></script>
+</body>
+</html>
