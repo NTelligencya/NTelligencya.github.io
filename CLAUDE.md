@@ -628,3 +628,22 @@ the game, then a `.cta-row` with `.btn.btn-primary` "Open the game" in a new win
 scene after the fix, saved beside the page as `exhibit-prompt-critics-study-and-learn.webp`
 and `.jpg` (1280 by 640), following the exhibit-file convention the watermarking course page
 uses. No index or meta rerun needed (no new pages).
+
+## Cyber City: how-it-works figures and high-fidelity cut sheets (28 November 2026)
+
+`/cyber-city/` is the Cyber City Darwin showcase: hub, station pages, `assets/Laser files/`. It is `noindex,nofollow` and skipped by `tools/build-index.js` and `tools/add-meta.js`, so the maintenance scripts do not need running after a change there.
+
+SD's rule, 28 November 2026: this section shows how the project works and how it comes together as something teachable. Her project notes (in the Obsidian vault, `Cyber Trotec City Project/Project notes/`) are her professional development journal. Problems, delays, budgets and grant material go in the notes and never on these pages.
+
+Two interactive figures were added, built with the open-source anatomy kit (github.com/wheresryan22/anatomy, MIT) and restyled to the site's teal and black:
+
+- `/cyber-city/waterfront-carousel/how-it-works/index.html`: the crocodile carousel, 28BYJ-48 motor, ULN2003 driver board and Raspberry Pi. Matches the station page: eight-sided plinth, four crocodiles, 1 to 12 rpm.
+- `/cyber-city/pi5-ai-hat/index.html`: Raspberry Pi 5, Active Cooler and AI HAT+ 2 taken apart, with Parts, Sense, See and Chat views.
+
+Each is one self-contained file (inline CSS and JS, no site nav, a back link, last-updated line and the CDU footer line), a SIXTH deliberate exception to the no-page-CSS-or-JS rule, like the decks. Each has `exhibit-*.webp` and `.jpg` thumbnails beside it. They are linked from a "How it works" section on the hub (`.svg-card` markup with a `.svg-preview-figure` variant in the hub's page style block) and from a new section on the Waterfront Carousel station page (shared `.figure`, `.cta-row`, `.btn`). The pages are generated: the build scripts and a README are in the vault at `Cyber Trotec City Project/Website figures/`. Rebuild from there; do not hand-edit the figure pages. The last-updated date is in `wrap.py`.
+
+Cut sheets: every `-cutsheet.svg` reference on the Cyber City pages and in `cyber-city.js` was pointed at the matching `-high-fidelity.svg` (149 references, 15 files). Each station page shows the wood-toned `preview-*.svg` under its cut sheet. The hub's laser shelf gained cards for the Connected EV ute and the calibration strip, and its `.svg-preview img` rule now fills the preview box so a portrait sheet (the bus) cannot stretch its card. See `cyber-city/assets/README.md` section 3.
+
+Checked 28 November 2026 from staged copies at 1280 px and 390 px: hub figure cards, the carousel section and the shopping centre cut sheet section render; both figure pages pass the kit's line-end check with a clean console. Not checked on the live site. Not committed.
+
+Known mismatches left for SD: the station pages still describe some models with the older sheet's dimensions (for example the bus as 150 mm long); the carousel station page calls its lights canopy LEDs while the figure puts them on the fixed base.

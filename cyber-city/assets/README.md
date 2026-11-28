@@ -38,3 +38,11 @@ Layer rules across every sheet: red hairlines (`#ff0000`, `0.1 mm`) cut right th
 | `home1.jpeg` | `Laser files/home1-verandah-house-cutsheet.svg` | Residences 1 & 3 (`203.0.113.11` & `.13`, `192.168.1.0/24`) |
 | `home2.jpeg` | `Laser files/home2-stilt-house-cutsheet.svg` + `starlink-leo-trotec-batch.svg` | Residence 2 + Starlink Dishy (`203.0.113.12`, `192.168.1.0/24`) |
 | `mock ups catalogue.pdf` | Reference compilation PDF | All Zones |
+
+## 3. High-fidelity sheets and previews (added 28 November 2026)
+
+The Cyber City pages now link the `*-high-fidelity.svg` sheets (24 November 2026 set, plus `connected-ev-ute-high-fidelity.svg` of 27 November) in place of the `*-cutsheet.svg` sheets listed above, which remain in the folder as the earlier versions. `starlink-leo-trotec-batch.svg` has no high-fidelity version.
+
+- Five-colour standard: black fill engrave, blue score, magenta inner cuts, red outer cuts, green labels (off in Ruby). Joints carry a 0.20 mm kerf allowance. `trotec-ruby-profile-guide.md` has the layer order and starting settings.
+- `calibration-strip.svg`: cut first on each new batch of MDF to set thickness and kerf.
+- `preview-*.svg`: wood-toned engraved previews. Each station page shows the matching preview under its cut sheet, because hairline sheets read faintly on screen. Single-model previews exist for the bus, public building, carousel and Connected EV ute; the rest are in three batch previews (signs and vehicles; homes and water tower; civic and commercial).
