@@ -9,7 +9,7 @@
 <meta name="robots" content="noindex,nofollow">
 <meta name="theme-color" content="#0a0a0c">
 <title>Security Operations Centre (SOC) · Cyber City Darwin · NT World Ink</title>
-<meta name="description" content="Cyber City Darwin Security Operations Centre station page covering 10.20.9.10 rsyslog UDP 514, IP-less USB Ethernet mirror capture adapters, Suricata rules, and 4G/Starlink visibility blind spots.">
+<meta name="description" content="Cyber City Darwin Security Operations Centre station page: what a SOC does, how the SOC laptop collects logs and copied switch traffic, the Suricata rules it uses, and what it cannot see.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -50,117 +50,176 @@
       <span class="zone-dot" style="background:var(--zone-gov)"></span>
       <span>Purple Zone · Government and Defence · 10.20.9.0/24 (VLAN 209)</span>
     </div>
-    <div class="hero-model-split">
-      <div>
-        <h1>Security Operations Centre (SOC)</h1>
-        <p class="station-desc">Linux analyst laptop beside the tabletop collecting rsyslog events on 10.20.9.10 and passively inspecting both switch mirror ports via IP-less USB Ethernet adapters, while demonstrating what city switches never see.</p>
+    <h1>Security Operations Centre (SOC)</h1>
+    <p class="station-desc">A Security Operations Centre is the desk where analysts watch a network for signs of trouble. In Cyber City it is one Linux laptop beside the table. It collects log messages from the city's devices and reads a copy of the traffic passing through the two main switches, without sending anything back into the city.</p>
 
-        <div class="station-meta-grid">
-          <div class="station-meta-cell">
-            <span>SOC Host</span>
-            <strong>10.20.9.10 · VLAN 209</strong>
-          </div>
-          <div class="station-meta-cell">
-            <span>Passive Taps</span>
-            <strong>2x IP-less USB NICs</strong>
-          </div>
-          <div class="station-meta-cell">
-            <span>IDS Engine</span>
-            <strong>Suricata + rsyslog 514</strong>
-          </div>
-        </div>
-
-        <div class="cta-row">
-          <a class="btn btn-primary" href="../../simulations/it-cyber/network-architect.html">Test SOC Probes in Network Architect &rarr;</a>
-          <a class="btn btn-ghost" href="/powerbi-siem/index.html">Power BI SIEM Course &rarr;</a>
-        </div>
+    <div class="station-meta-grid">
+      <div class="station-meta-cell">
+        <span>SOC laptop</span>
+        <strong>10.20.9.10 · VLAN 209</strong>
       </div>
+      <div class="station-meta-cell">
+        <span>Capture adapters</span>
+        <strong>2, with no IP address</strong>
+      </div>
+      <div class="station-meta-cell">
+        <span>Software</span>
+        <strong>Suricata and rsyslog</strong>
+      </div>
+    </div>
 
-      <figure class="hero-model-card">
-        <img src="../assets/trotec%20city%20models/data-centre.jpeg" alt="3 mm MDF monitored facility architecture feeding SOC mirror ports">
-        <figcaption class="hero-model-caption">
-          // PASSIVE TELEMETRY ARCHITECTURE: Two IP-less promiscuous USB Ethernet adapters tap Port 8 (OT Switch) and Port 16 (Core Switch).
-        </figcaption>
-      </figure>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="../../simulations/it-cyber/network-architect.html">Place SOC probes in Network Architect &rarr;</a>
     </div>
   </section>
 </div>
 
 <main class="content-body">
+  <section class="container-station part" id="terms">
+    <div class="part-header">
+      <span class="part-tag">Glossary</span>
+      <span>Grouped by topic</span>
+    </div>
+    <h2>Technical terms and acronyms used on this page</h2>
+
+    <table class="ref-table">
+      <thead><tr><th>Watching a network</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>SOC</td><td>Security Operations Centre. The people, tools and desk used to watch a network and respond to alerts.</td></tr>
+        <tr><td>Analyst</td><td>The person in the SOC who reads the alerts and logs and decides what needs action.</td></tr>
+        <tr><td>Log</td><td>A line of text a device writes when something happens, such as "login failed" or "packet blocked".</td></tr>
+        <tr><td>Syslog</td><td>The standard way network devices send their log lines to another computer.</td></tr>
+        <tr><td>rsyslog</td><td>The Linux program that receives syslog messages and saves them to a file.</td></tr>
+        <tr><td>UDP 514</td><td>The network port number that syslog messages are sent to. UDP is a simple way of sending data that does not check for delivery.</td></tr>
+        <tr><td>IDS</td><td>Intrusion detection system. Software that reads network traffic and raises an alert when it matches a known pattern.</td></tr>
+        <tr><td>Suricata</td><td>A free IDS. It is the program on the SOC laptop that reads the copied traffic.</td></tr>
+        <tr><td>Rule</td><td>One line that tells Suricata what pattern to look for and what alert to raise.</td></tr>
+        <tr><td>SIEM</td><td>Security information and event management. Software that gathers logs from many devices and shows them on dashboards.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="ref-table">
+      <thead><tr><th>Copying traffic</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>Switch</td><td>The box that joins devices on a network and passes data between them.</td></tr>
+        <tr><td>Mirror port</td><td>A switch port set to send out a copy of the traffic passing through the other ports. A device plugged into it can watch without taking part.</td></tr>
+        <tr><td>TL-SG108E, TL-SG116E</td><td>The two TP-Link switches in the city. The 8-port TL-SG108E joins the vital sites. The 16-port TL-SG116E is the core switch for the other zones.</td></tr>
+        <tr><td>USB Ethernet adapter</td><td>A plug-in network socket for a laptop. The SOC laptop uses two of them, one for each mirror port.</td></tr>
+        <tr><td>NIC</td><td>Network interface card. Any network socket on a computer, built in or plugged in.</td></tr>
+        <tr><td>IP address</td><td>The number other devices use to send data to a device. An adapter with no IP address cannot be sent anything.</td></tr>
+        <tr><td>Promiscuous mode</td><td>A setting that makes an adapter accept all traffic it receives, not only traffic addressed to it.</td></tr>
+        <tr><td>enx_ot, enx_core</td><td>The names this page gives the two capture adapters. On a real laptop each name is "enx" followed by the adapter's hardware address.</td></tr>
+      </tbody>
+    </table>
+
+    <table class="ref-table">
+      <thead><tr><th>The city network</th><th>Meaning</th></tr></thead>
+      <tbody>
+        <tr><td>VLAN</td><td>Virtual local area network. A way of splitting one switch into separate networks. The SOC is on VLAN 209.</td></tr>
+        <tr><td>OT</td><td>Operational technology. Computers that control physical equipment, such as the port's boom gate or the data centre's cooling.</td></tr>
+        <tr><td>PLC</td><td>Programmable logic controller. A small industrial computer that switches equipment on and off.</td></tr>
+        <tr><td>Modbus</td><td>A simple language PLCs use to talk to each other. It has no password, so any device that can reach a PLC can send it commands. It uses TCP port 502.</td></tr>
+        <tr><td>BMS</td><td>Building management system. The controller for a building's cooling, power and alarms.</td></tr>
+        <tr><td>PIR sensor</td><td>Passive infrared sensor. It detects movement. One sits at the Defence base gate.</td></tr>
+        <tr><td>4G</td><td>The mobile phone network. The connected ute uses it to reach its manufacturer.</td></tr>
+        <tr><td>Starlink</td><td>A satellite internet service. One home in the city uses it.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="container-station part" id="what-it-does">
+    <div class="part-header">
+      <span class="part-tag">Overview</span>
+      <span>Three connections on one laptop</span>
+    </div>
+    <h2>What the SOC laptop does</h2>
+    <p class="summary">The laptop has three network connections, and each has one job.</p>
+    <table class="ref-table">
+      <thead><tr><th>Connection</th><th>Plugged into</th><th>What it does</th></tr></thead>
+      <tbody>
+        <tr><td>eth0</td><td>The core switch, on VLAN 209, with the address 10.20.9.10</td><td>Receives log messages. The city firewall and the Defence gate sensor send their logs here on UDP 514, and rsyslog saves them.</td></tr>
+        <tr><td>enx_ot</td><td>Mirror port 8 on the TL-SG108E</td><td>Receives a copy of all traffic between the vital sites. Suricata reads it and looks for Modbus commands from the wrong device.</td></tr>
+        <tr><td>enx_core</td><td>Mirror port 16 on the TL-SG116E</td><td>Receives a copy of the traffic between the government, community and data zones. Suricata reads this too.</td></tr>
+      </tbody>
+    </table>
+    <p class="summary">The two capture adapters have no IP address. They can listen, but no device in the city can send anything to them, so an attacker on the network has no way to reach the SOC through them.</p>
+    <p class="summary">A real SOC usually feeds its logs into a SIEM. The <a href="/powerbi-siem/index.html">Power BI for Cyber Security course</a> on this site builds a small SIEM dashboard from sample logs of the same kind.</p>
+  </section>
+
   <section class="container-station part" id="topology">
     <div class="part-header">
-      <span class="part-tag">Interactive visibility &amp; blind-spot map</span>
-      <span>Click any node or switch topology view</span>
+      <span class="part-tag">Interactive diagram</span>
+      <span>Select a box or change the view</span>
     </div>
-    <h2>What the SOC sees on switch mirror ports, and what bypasses it completely</h2>
-    <p class="summary">Passive mirror ports capture internal OT Modbus writes and Core Switch VLAN traffic without injecting a single packet into Vital OT, yet traffic over 4G cellular and Starlink LEO never crosses a city switch.</p>
+    <h2>What the SOC can see, and what it cannot</h2>
+    <p class="summary">The SOC sees traffic that passes through a city switch, and logs that devices send to it. It does not see traffic that leaves the city another way. The connected ute uses the 4G mobile network and one home uses Starlink satellite internet, so neither passes through a city switch.</p>
 
     <div class="topo-panel">
       <div class="topo-bar">
-        <span class="topo-bar-label">// visibility view</span>
+        <span class="topo-bar-label">// view</span>
         <div class="topo-btn-group">
-          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Passive Mirror Taps (Zero IP on Capture NICs)" data-summary="eth_tap_ot watches Port 8 of TL-SG108E and eth_tap_core watches Port 16 of TL-SG116E with IPv4 and IPv6 disabled so an attacker on the wire cannot address the SOC via its capture ports.">Mirror Taps</button>
-          <button type="button" class="topo-btn" data-topomode="logical" data-title="Forwarded Syslog (UDP 514 to 10.20.9.10)" data-summary="City Firewall nftables drops, Defence Gate PIR events (10.20.1.30), and Jump Host SSH MFA logs stream over UDP 514 to 10.20.9.10.">Syslog Plane</button>
-          <button type="button" class="topo-btn" data-topomode="fortify" data-title="Out-of-Band Blind Spots (4G EV &amp; Starlink)" data-summary="Jordan's Connected EV (203.0.113.60 over 4G) and Residence 2 (Starlink LEO dish) bypass city switches entirely. The SOC sees the physical Defence gate PIR trigger, yet zero EV MQTT packets.">SOC Blind Spots</button>
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Copied traffic from the two mirror ports" data-summary="enx_ot listens to mirror port 8 on the TL-SG108E and enx_core listens to mirror port 16 on the TL-SG116E. Neither adapter has an IP address, so nothing on the network can send data to the SOC through them.">Copied traffic</button>
+          <button type="button" class="topo-btn" data-topomode="logical" data-title="Log messages sent to 10.20.9.10" data-summary="The city firewall sends a log line for each packet it blocks. The Defence gate sensor (10.20.1.30) sends one each time it detects movement. The jump host sends one for each login. All arrive on UDP 514 and rsyslog saves them.">Log messages</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="Traffic that does not pass through a city switch" data-summary="The connected ute (203.0.113.60) talks to its manufacturer over the 4G mobile network. The Starlink home talks to the internet through a satellite. Neither crosses a city switch, so the mirror ports have nothing to copy. The SOC still gets the gate sensor's log when the ute arrives at the Defence base.">Outside the SOC's view</button>
         </div>
       </div>
 
       <div class="topo-svg-wrap">
-        <svg viewBox="0 0 860 280" role="img" aria-label="SOC mirror taps and out-of-band blind spots">
+        <svg viewBox="0 0 860 280" role="img" aria-label="Diagram of the SOC laptop, the two mirror ports it listens to, and the mobile and satellite traffic it cannot see">
           <line x1="230" y1="68" x2="385" y2="115" stroke="#f472b6" stroke-width="1.8" stroke-dasharray="4,3" data-layer="physical logical"/>
           <line x1="230" y1="145" x2="385" y2="135" stroke="#facc15" stroke-width="1.8" stroke-dasharray="4,3" data-layer="physical logical"/>
           <line x1="230" y1="222" x2="645" y2="222" stroke="#f5f5f7" stroke-width="1.8" stroke-dasharray="5,4" data-layer="fortify"/>
 
           <g data-show-only="fortify" opacity="0">
-            <rect x="365" y="206" width="245" height="28" rx="4" fill="#18151d" stroke="#f5f5f7" stroke-width="1.3"/>
-            <text x="487" y="224" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">4G &amp; STARLINK BYPASS CITY MIRROR PORTS</text>
+            <rect x="335" y="206" width="205" height="28" rx="4" fill="#18151d" stroke="#f5f5f7" stroke-width="1.3"/>
+            <text x="437" y="224" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">DOES NOT CROSS A CITY SWITCH</text>
           </g>
 
-          <g class="topo-node" data-nodetitle="OT Switch Mirror Port 8 (TL-SG108E)" data-nodedesc="Copies all Vital OT frames (VLANs 101 to 106) one-way into eth_tap_ot. Detects rogue Modbus TCP 502 coil/register writes.">
+          <g class="topo-node" data-nodetitle="Mirror port 8 on the vital sites switch (TL-SG108E)" data-nodedesc="Sends a copy of all traffic between the vital sites to the enx_ot adapter. Suricata reads it and raises an alert when a Modbus command comes from a device that should not be sending one.">
             <rect x="25" y="38" width="205" height="60" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.5"/>
-            <text x="39" y="63" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">OT Mirror (Port 8)</text>
-            <text x="39" y="81" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">Modbus &amp; BMS inspection</text>
+            <text x="39" y="63" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Vital sites mirror port 8</text>
+            <text x="39" y="81" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">Modbus and BMS traffic</text>
           </g>
 
-          <g class="topo-node" data-nodetitle="Core Switch Mirror Port 16 + Firewall Logs" data-nodedesc="Copies Gov/Community/Cloud trunk traffic into eth_tap_core while firewall nftables drops and Defence PIR logs stream to 10.20.9.10:514.">
+          <g class="topo-node" data-nodetitle="Mirror port 16 on the core switch (TL-SG116E), and log messages" data-nodedesc="Sends a copy of the traffic between the government, community and data zones to the enx_core adapter. Log messages from the firewall and the Defence gate sensor arrive separately, on eth0, at 10.20.9.10 port 514.">
             <rect x="25" y="114" width="205" height="60" rx="6" fill="#151410" stroke="#facc15" stroke-width="1.5"/>
-            <text x="39" y="139" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Core Mirror + Syslog</text>
-            <text x="39" y="157" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="9.5">Port 16 + UDP 514</text>
+            <text x="39" y="139" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Core mirror port 16</text>
+            <text x="39" y="157" fill="#facc15" font-family="JetBrains Mono, monospace" font-size="9.5">plus logs on UDP 514</text>
           </g>
 
-          <g class="topo-node" data-nodetitle="Connected EV (4G) &amp; Starlink Home" data-nodedesc="Traffic leaves via mobile AP (203.0.113.60) or ceiling LEO dish straight to public/overseas space without traversing city switches.">
+          <g class="topo-node" data-nodetitle="Connected ute (4G) and Starlink home" data-nodedesc="The ute sends its data over the mobile network from 203.0.113.60. The Starlink home sends its data up to a satellite from the dish on its roof. Both go straight to the internet without passing through a city switch.">
             <rect x="25" y="192" width="205" height="60" rx="6" fill="#141518" stroke="#f5f5f7" stroke-width="1.5"/>
-            <text x="39" y="217" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">4G EV &amp; Starlink Dish</text>
-            <text x="39" y="235" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5">0 packets on SOC taps</text>
+            <text x="39" y="217" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Ute on 4G, Starlink home</text>
+            <text x="39" y="235" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5">nothing for the SOC to copy</text>
           </g>
 
-          <g class="topo-node is-selected" data-nodetitle="SOC Analyst Host (10.20.9.10)" data-nodedesc="Management NIC on VLAN 209 (10.20.9.10) receives rsyslog, while two USB Ethernet adapters run IP-less in promiscuous mode under Suricata.">
+          <g class="topo-node is-selected" data-nodetitle="SOC laptop (10.20.9.10)" data-nodedesc="eth0 is on VLAN 209 with the address 10.20.9.10 and receives log messages. The two USB Ethernet adapters have no IP address and only listen. Suricata reads what they receive and checks it against four rules.">
             <rect x="385" y="54" width="235" height="120" rx="6" fill="#13121a" stroke="#a78bfa" stroke-width="1.8"/>
-            <text x="401" y="82" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="11">SOC Laptop (10.20.9.10)</text>
-            <text x="401" y="102" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">eth0: VLAN 209 (rsyslog 514)</text>
-            <text x="401" y="120" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">enx_ot: promisc, no IP</text>
-            <text x="401" y="138" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">enx_core: promisc, no IP</text>
-            <text x="401" y="156" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="9">6 custom Suricata rules</text>
+            <text x="401" y="82" fill="#a78bfa" font-family="JetBrains Mono, monospace" font-size="11">SOC laptop (10.20.9.10)</text>
+            <text x="401" y="102" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">eth0: VLAN 209, receives logs</text>
+            <text x="401" y="120" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">enx_ot: listens only, no IP</text>
+            <text x="401" y="138" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9.5">enx_core: listens only, no IP</text>
+            <text x="401" y="156" fill="#1ac9c9" font-family="JetBrains Mono, monospace" font-size="9">4 Suricata rules</text>
           </g>
 
-          <g class="topo-node" data-nodetitle="Overseas Cloud (198.51.100.20)" data-nodedesc="Receives EV telemetry directly across the Internet/CLS path, completely outside the SOC's internal switch visibility.">
+          <g class="topo-node" data-nodetitle="The internet, outside the city network" data-nodedesc="The ute's data ends up at its manufacturer's server, which the model places overseas at 198.51.100.20. The Starlink home's data reaches the internet through a satellite and a ground station. The SOC has no connection to either path.">
             <rect x="645" y="192" width="190" height="60" rx="6" fill="#141518" stroke="#f5f5f7" stroke-width="1.5"/>
-            <text x="659" y="217" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Overseas (.100.20)</text>
-            <text x="659" y="235" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5">Direct cellular sink</text>
+            <text x="659" y="217" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">The internet</text>
+            <text x="659" y="235" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="9.5">by mobile or satellite</text>
           </g>
         </svg>
       </div>
 
       <div class="topo-readout">
         <div class="topo-node-detail">
-          <span class="detail-eyebrow">// selected node</span>
-          <h3 data-role="node-title">SOC Analyst Host (10.20.9.10)</h3>
-          <p data-role="node-body">Management NIC on VLAN 209 (10.20.9.10) receives rsyslog, while two USB Ethernet adapters run IP-less in promiscuous mode under Suricata.</p>
+          <span class="detail-eyebrow">// selected box</span>
+          <h3 data-role="node-title">SOC laptop (10.20.9.10)</h3>
+          <p data-role="node-body">eth0 is on VLAN 209 with the address 10.20.9.10 and receives log messages. The two USB Ethernet adapters have no IP address and only listen. Suricata reads what they receive and checks it against four rules.</p>
         </div>
         <div class="topo-mode-detail">
-          <span class="detail-eyebrow">// active view explanation</span>
-          <h3 data-role="mode-title">Passive Mirror Taps (Zero IP on Capture NICs)</h3>
-          <p data-role="mode-body">eth_tap_ot watches Port 8 of TL-SG108E and eth_tap_core watches Port 16 of TL-SG116E with IPv4 and IPv6 disabled so an attacker on the wire cannot address the SOC via its capture ports.</p>
+          <span class="detail-eyebrow">// this view</span>
+          <h3 data-role="mode-title">Copied traffic from the two mirror ports</h3>
+          <p data-role="mode-body">enx_ot listens to mirror port 8 on the TL-SG108E and enx_core listens to mirror port 16 on the TL-SG116E. Neither adapter has an IP address, so nothing on the network can send data to the SOC through them.</p>
         </div>
       </div>
     </div>
@@ -168,35 +227,92 @@
 
   <section class="container-station part" id="code">
     <div class="part-header">
-      <span class="part-tag">Lab code snippets</span>
-      <span>IP-less capture NIC setup &amp; Suricata custom rules</span>
+      <span class="part-tag">Lab code</span>
+      <span>Every line is explained in a comment</span>
     </div>
-    <h2>Bringing up silent mirror capture adapters and watching Suricata</h2>
+    <h2>Setting up the capture adapters, the log receiver and the Suricata rules</h2>
+    <p class="summary">Lines that start with # are comments. They explain the line below them and the computer ignores them.</p>
     <div class="code-grid">
       <div class="code-card">
         <div class="code-card-bar">
-          <span class="code-card-title">// ip-less promiscuous capture nic configuration</span>
+          <span class="code-card-title">// capture adapters: listen only</span>
           <button type="button" class="copy-code-btn">Copy</button>
         </div>
-        <pre># Bring up both USB capture NICs with zero IPv4/IPv6 addresses
+        <pre># A "for" loop repeats the same steps for each name in a list.
+# Here the list is the two capture adapters.
+# On your laptop, replace each name with the real one shown by: ip link
 for nic in enx_ot enx_core; do
+
+  # Remove any IP address the adapter was given automatically.
   sudo ip addr flush dev "$nic"
+
+  # Turn off IPv6 on this adapter, so it cannot give itself an address.
   sudo sysctl -w "net.ipv6.conf.$nic.disable_ipv6=1"
+
+  # Switch the adapter on, in promiscuous mode (accept all traffic),
+  # with ARP off (do not answer "who has this address?" questions).
   sudo ip link set "$nic" promisc on arp off up
-done</pre>
+
+# "done" marks the end of the loop.
+done
+
+# Check the result. Neither adapter should list an "inet" or "inet6" line.
+ip addr show enx_ot
+ip addr show enx_core</pre>
       </div>
 
       <div class="code-card">
         <div class="code-card-bar">
-          <span class="code-card-title">// /etc/suricata/rules/cybercity.rules (ot &amp; retail)</span>
+          <span class="code-card-title">// /etc/rsyslog.d/10-remote.conf: receive logs</span>
           <button type="button" class="copy-code-btn">Copy</button>
         </div>
-        <pre># Alert on unauthorised Port PLC or Supermarket freezer Modbus writes
-alert tcp !10.10.1.10 any -&gt; 10.10.1.20 502 (msg:"CYBERCITY Rogue Port Modbus"; sid:100001; rev:1;)
-alert tcp !10.30.3.10 any -&gt; 10.30.3.20 502 (msg:"CYBERCITY Rogue Freezer Defrost Write"; sid:100002; rev:1;)
+        <pre># Load the part of rsyslog that can receive messages over UDP.
+module(load="imudp")
 
-# Watch live alerts alongside UDP 514 rsyslog
-sudo tail -f /var/log/suricata/fast.log /var/log/cybercity-remote.log</pre>
+# Listen on port 514, the standard syslog port.
+input(type="imudp" port="514")
+
+# After saving the file, restart rsyslog so it reads the new settings:
+#   sudo systemctl restart rsyslog
+#
+# Then watch the Defence gate sensor's messages arrive.
+# "tail -f" shows new lines as they are written to the file.
+# "grep" keeps only the lines that contain DEFENCE-GATE.
+#   sudo tail -f /var/log/syslog | grep DEFENCE-GATE</pre>
+      </div>
+
+      <div class="code-card wide">
+        <div class="code-card-bar">
+          <span class="code-card-title">// /etc/suricata/rules/city.rules</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># How to read a rule:
+#   alert            raise an alert when the pattern matches
+#   tcp, ip, http    the kind of traffic to look at
+#   source address and port, then an arrow, then destination address and port
+#   !                means "not"
+#   any              means any address or any port
+#   msg              the text shown in the alert
+#   sid              a unique number for the rule
+
+# Rule 1: a Modbus command (port 502) sent to the port PLC (10.10.1.20)
+# from any device except its own control screen (10.10.1.10).
+alert tcp ![10.10.1.10] any -&gt; 10.10.1.20 502 (msg:"CITY Modbus to port PLC from unexpected host"; flow:to_server,established; sid:9000001; rev:1;)
+
+# Rule 2: any university address (10.30.x.x) trying to reach a vital site (10.10.x.x).
+# This should never happen. The alert is raised even if the firewall blocks the attempt.
+alert ip 10.30.0.0/16 any -&gt; 10.10.0.0/16 any (msg:"CITY university address heading for OT"; sid:9000002; rev:1;)
+
+# Rule 3: someone logging in to the data centre BMS page (10.10.6.20)
+# over plain HTTP, where the password can be read by anyone watching.
+alert http any any -&gt; 10.10.6.20 8080 (msg:"CITY BMS login sent in plain text"; http.header; content:"Authorization|3a 20|Basic"; sid:9000003; rev:1;)
+
+# Rule 4: a Modbus command sent to the supermarket freezer controller (10.30.3.20)
+# from any device except its own control screen (10.30.3.10).
+alert tcp ![10.30.3.10] any -&gt; 10.30.3.20 502 (msg:"CITY Modbus to freezer controller from unexpected host"; flow:to_server,established; sid:9000004; rev:1;)
+
+# Alerts are written to this file. Watch them arrive with:
+#   sudo tail -f /var/log/suricata/fast.log</pre>
       </div>
     </div>
   </section>
@@ -206,13 +322,13 @@ sudo tail -f /var/log/suricata/fast.log /var/log/cybercity-remote.log</pre>
       <span class="part-tag">Station checklist</span>
       <span>Saved locally in your browser</span>
     </div>
-    <h2>SOC telemetry and blind-spot verification checklist</h2>
+    <h2>SOC set-up checklist</h2>
     <div class="checklist-progress" id="socCheckStatus">// station checklist: 0 of 4 verified</div>
     <ul class="checklist checklist-interactive" data-storage-key="cc_check_soc_v1" data-status-id="socCheckStatus">
-      <li data-idx="0">Enable port mirroring on TL-SG108E (Port 8) and TL-SG116E (Port 16) into the two IP-less USB capture adapters on 10.20.9.10 (<a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">ASD Essentials for OT DET-04</a>).</li>
-      <li data-idx="1">Verify with ip addr show that neither capture adapter holds an IPv4 or IPv6 link-local address.</li>
-      <li data-idx="2">Confirm UDP 514 rsyslog events arrive from the City Firewall (10.99.0.1) and Defence Gate PIR (10.20.1.30).</li>
-      <li data-idx="3">Explain why Connected EV cellular traffic (203.0.113.60) and Residence 2 Starlink traffic never appear in Suricata captures.</li>
+      <li data-idx="0">Turn on port mirroring on the TL-SG108E (port 8) and the TL-SG116E (port 16), and plug one capture adapter into each. See the detection controls in <a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">ASD Essentials for OT</a>.</li>
+      <li data-idx="1">Run <code>ip addr show</code> and confirm that neither capture adapter has an IPv4 or IPv6 address.</li>
+      <li data-idx="2">Confirm that log messages arrive on UDP 514 from the city firewall (10.99.0.1) and the Defence gate sensor (10.20.1.30).</li>
+      <li data-idx="3">Explain why traffic from the connected ute (203.0.113.60) and from the Starlink home never appears in a Suricata capture.</li>
     </ul>
 
     <div class="session-nav" style="max-width:none;">
@@ -226,7 +342,7 @@ sudo tail -f /var/log/suricata/fast.log /var/log/cybercity-remote.log</pre>
       </a>
     </div>
 
-    <p class="last-updated">Last updated 23 November 2026</p>
+    <p class="last-updated">Last updated 29 November 2026</p>
   </section>
 </main>
 

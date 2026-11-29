@@ -647,3 +647,13 @@ Cut sheets: every `-cutsheet.svg` reference on the Cyber City pages and in `cybe
 Checked 28 November 2026 from staged copies at 1280 px and 390 px: hub figure cards, the carousel section and the shopping centre cut sheet section render; both figure pages pass the kit's line-end check with a clean console. Not checked on the live site. Not committed.
 
 Known mismatches left for SD: the station pages still describe some models with the older sheet's dimensions (for example the bus as 150 mm long). Resolved 29 November 2026 (SD): the carousel lights are on the fixed base. The station page wording, parts table and simulator now say and draw this (the four light circles sit outside `#turntableGroup`), matching the figure.
+
+### Added 29 November 2026 (Handoff A)
+
+- Two more figures, same kit and wrapper: `/cyber-city/starlink-satellite/how-it-works/` (dish, three satellites, ground station, fibre; direct and laser-relay routes) and `/cyber-city/data-centre/how-it-works/` (cutaway with Parts, Data, Power, Cooling and Cyber City views). Each has `exhibit-*` thumbnails beside it, a section on its station page and a card on the hub (now four figures). Build scripts are in the vault under `Website figures/starlink/` and `Website figures/datacentre/`.
+- SOC page rewritten for plain reading: no top image, a glossary first, a "What the SOC laptop does" table, one name per capture adapter (`enx_ot`, `enx_core`), four Suricata rules (the manual's three plus the freezer rule), commented code. `station-common.css` gained three rules that apply to every station page: no extra top padding on the first section, checklist items laid out as normal text (fixes links being pushed to the right edge), and `.code-card.wide`.
+- Starlink page retoned to a teaching explanation of remote NT connectivity (SD's direction): new subtitle, confidence labels removed, orbital speed corrected to about 7.6 km/s. Two placeholders wait for SD's files: `assets/diagrams/placeholder-starlink-mockup.svg` and `placeholder-starlink-cutsheet.svg`, each marked with an HTML comment on the page saying what to change.
+- Data centre page gained a fibre cabling skills section and a "Questions Territorians ask" section on data sovereignty and environment, with a Sources used list. Every figure there carries its source and date; the 61 GWh figure is arithmetic and is labelled a rough estimate. Re-check the proposals before reuse; they are moving quickly.
+- Known mismatch left for SD: the data centre page's Suricata rule watches the BMS on port 80; the technical manual and the SOC page use port 8080.
+- Checked from staged copies at 1280 px and 390 px with a clean console; figures pass the kit's line-end check in light and dark. Not checked on the live site. Not committed.
+
