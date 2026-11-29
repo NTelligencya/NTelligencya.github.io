@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Build the PD Day procedure page at /cdu-ict-pd-day/: plain HTML, no scroll
-effects, every skill file shown in full. The copy lives here; the skill texts
+"""Build the PD Day page at /cdu-ict-pd-day/: plain HTML, no scroll effects,
+three themes on one page (competency conversations; the Cowork cabling workflow;
+what students should be learning), every skill file and email shown in full. The copy lives here; the skill texts
 live in ./skills/ (verbatim copies from SD's vault and the Codex skill). Run
 from anywhere: python3 tools/pd-day/build-pd-doc.py. It overwrites index.html."""
 import html, os
@@ -131,34 +132,42 @@ MD_ROWS = """| **Mandatory Unit Requirements** | **Student Resource Reference** 
 | Element 1: Prepare for installation of optical fibre cable | Workbook Element 1 | - | AT2 Obs Item 1-8 | - |
 | Performance Criteria **1.1** Access site according to enterprise procedures | Workbook Element 1, section 1.1 | - | AT2 Obs Item 1 | - |"""
 
-page = f'''<!doctype html>
-<html lang="en-AU">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="robots" content="noindex,nofollow">
-<title>ICT, CS and Digital PD Day · NTellWorldInk</title>
-<meta name="description" content="Mapping and assessment design in Claude Cowork, phase by phase: the procedure used to map, tool, pre-validate, populate and illustrate the seven Open Cabler units, with every skill file in full. A one-day PD session for the CDU TAFE ICT, Cyber Security and Digital team.">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="doc.css">
-</head>
-<body>
 
-<header class="bar">
-  <a class="bar__mark" href="/">NTellWorldInk <small>Charles Darwin University · TAFE ICT, Cyber Security and Digital</small></a>
-  <nav class="bar__nav" aria-label="Page">
-    <a href="/client-access/">Course access</a>
-    <a href="#contents">Contents</a>
-  </nav>
-</header>
+# ---------------------------------------------------------------------------
+# Themes one and three (added 30 November 2026). Theme two is the original
+# Cowork procedure further down. These blocks are plain strings, not f-strings,
+# so braces need no doubling. Email texts live in ./emails/ and are shown in full.
+EM = os.path.join(HERE, 'emails')
 
-<div class="layout">
+def email(fname, label, note):
+    # one copyable email: a bar with a Copy button, the text, and a note underneath
+    txt = open(os.path.join(EM, fname)).read().rstrip('\n')
+    return f'''<div class="skillfile emailfile" data-skillfile data-copyable>
+  <div class="skillfile__bar">
+    <span class="skillfile__path">{html.escape(label)}</span>
+    <button type="button" class="skillfile__btn" data-copy>Copy the email</button>
+    <button type="button" class="skillfile__btn" data-expand hidden>Show the whole file</button>
+  </div>
+  <pre class="skillfile__pre emailfile__pre" tabindex="0"><code>{html.escape(txt)}</code></pre>
+  <p class="skillfile__note">{note}</p>
+</div>'''
 
-<nav class="toc" id="contents" aria-label="Contents">
+def video(vid, title):
+    # privacy-enhanced YouTube embed, the same host the other course pages use
+    return f'''<div class="video"><iframe src="https://www.youtube-nocookie.com/embed/{vid}" title="{html.escape(title)}" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>'''
+
+TOC = '''<nav class="toc" id="contents" aria-label="Contents">
   <p class="toc__h">Contents</p>
+  <p class="toc__theme"><a href="#theme-conversations">Students, AI and the competency conversation</a></p>
+  <ol class="toc__list">
+    <li><a href="#cc-video">Video: I'm an AI</a></li>
+    <li><a href="#cc-position">Detection tools are not a teaching approach</a></li>
+    <li><a href="#cc-evidence">What the submissions show</a></li>
+    <li><a href="#cc-steps">The conversation, step by step</a></li>
+    <li><a href="#cc-emails">Three emails to copy</a></li>
+    <li><a href="#cc-more">Further material</a></li>
+  </ol>
+  <p class="toc__theme"><a href="#theme-cabling">The cabling course and agent skills</a></p>
   <ol class="toc__list">
     <li><a href="#before">Before you start</a></li>
     <li><a href="#markdown">Interlude: why Markdown first</a></li>
@@ -172,19 +181,391 @@ page = f'''<!doctype html>
     <li><a href="#handover">What the SME still supplies</a></li>
     <li><a href="#next-unit">The next unit</a></li>
   </ol>
-</nav>
+  <p class="toc__theme"><a href="#theme-learning">What students should be learning</a></p>
+  <ol class="toc__list">
+    <li><a href="#learn-skills">The AI skills that transfer</a></li>
+    <li><a href="#learn-lock">Video: a lock-picking rig</a></li>
+    <li><a href="#learn-3d">Case study: 3D model evaluation</a></li>
+    <li><a href="#learn-bus">Applying it to the bus model</a></li>
+    <li><a href="#learn-students">Where students can start</a></li>
+    <li><a href="#sources">Sources used</a></li>
+  </ol>
+</nav>'''
+
+THEME1 = '''
+<!-- ============================================================ theme: competency conversations -->
+<section class="theme" id="theme-conversations" data-theme="Competency conversations">
+  <p class="theme__k">Theme</p>
+  <h2 class="theme__h">Students' use of AI and the competency conversation</h2>
+  <p class="theme__sub">What students are doing with AI in their submissions, why detection software is not the answer, and how the competency conversation runs from the first reminder email to the record.</p>
+</section>
+
+<section class="sec sec--first" id="cc-video">
+  <h2><span class="sec__n">Video</span>I'm an AI. I Got Your Kid an A. They Learned Nothing.</h2>
+''' + video('TzT9lNPaVXI', "I'm an AI. I Got Your Kid an A. They Learned Nothing.") + '''
+  <p class="cap">AI For Humans, YouTube, published 2 November 2026. 36 minutes 19 seconds. The video was made with AI and is labelled that way by YouTube.</p>
+
+  <h3>What the video covers</h3>
+  <p>An AI presenter follows a 13-year-old through one school year, after writing her essay for her. Both of them "get an A" and neither learns anything. The video then asks whether the technology itself is the problem, and concludes that it is not: where a chatbot handed over answers, students did worse once it was taken away; where it made students think, with a teacher running every session, they learned more.</p>
+
+  <h3>Parts that apply to our students</h3>
+  <div class="tblwrap"><table class="tbl">
+    <thead><tr><th>Time</th><th>In the video</th><th>In our courses</th></tr></thead>
+    <tbody>
+      <tr><td>2:48</td><td>The chatbot does the homework and the student gets the mark, skipping the part where the learning happens.</td><td>A satisfactory written submission no longer shows that the student holds the knowledge.</td></tr>
+      <tr><td>5:53</td><td>Detection software gives inconsistent results, flags honest second-language writers and is defeated by "humaniser" apps.</td><td>Many of our students write in a second or third language. A detector score is not evidence we can act on.</td></tr>
+      <tr><td>7:42</td><td>A falsely flagged student clears her name with three weeks of version history.</td><td>Drafts, notes and version history are a student's own evidence of authorship.</td></tr>
+      <tr><td>8:20</td><td>The teacher asks the student what her essay was about, in her own words, without notes. She cannot say.</td><td>This is a competency conversation.</td></tr>
+      <tr><td>11:28</td><td>Chatbots are trained to be agreeable and will agree with whatever the student proposes.</td><td>"I checked it with ChatGPT" is not verification.</td></tr>
+      <tr><td>17:26</td><td>The same technology helped when it gave hints, not answers, and a teacher ran every session.</td><td>The aim is declared, supervised use that makes the student think.</td></tr>
+      <tr><td>32:39</td><td>"The dinner table test": explain it out loud with the laptop shut.</td><td>The same test in plain language, for students and for employers.</td></tr>
+    </tbody>
+  </table></div>
+  <p>The figures quoted in the video are the video's own and have not been checked against the original studies for this page. The setting is a United States school; our students are adults in vocational training.</p>
+</section>
+
+<section class="sec" id="cc-position">
+  <h2><span class="sec__n">Position</span>Detection tools are not a teaching approach</h2>
+  <p>Committing to detection software as the way we respond to AI in assessment is not wise. A student who learns to use AI covertly, to avoid detection and to shortcut the learning, is building a skill that does not transfer to any workplace, in any industry.</p>
+  <p>At the moment that is the only AI skill our Certificate IV ICT and cyber security cohorts are building. They are not good at hiding it.</p>
+
+  <h3>What a detector score is</h3>
+  <ul>
+    <li>A detector score is a statistical judgement about writing style. It is not a record of how a piece of work was produced.</li>
+    <li>It cannot be put to a student as evidence in the way a file's properties, a broken link or a conversation can.</li>
+    <li>Under CDU policy the judgement stays with us: "VET competency judgements must be made by a qualified assessor" (Generative Artificial Intelligence Policy, clause 30a).</li>
+  </ul>
+  <p>How detectors and watermarks work, and where they fail, is covered in <a href="/cdu-teaching-staff/how-ai-detection-works.html">How Detection Technology Works</a>, <a href="/cdu-teaching-staff/detection-as-evidence.html">Detection as Evidence, Not Verdict</a> and the walkthrough <a href="/presentations/ai-watermarking-explained/">Can you tell if it's AI? Watermarking explained</a>.</p>
+
+  <h3>What CDU's policy asks of us</h3>
+  <dl class="inputs">
+    <div><dt>Clause 5</dt><dd>Students, employees and graduates are to understand and be competent in the ethical and effective use of gen AI.</dd></div>
+    <div><dt>Clause 17</dt><dd>Teachers guide student use: which activities and assessments, to what extent, how, when and how it must be referenced, and the risks and limitations.</dd></div>
+    <div><dt>Clause 18</dt><dd>Students and employees must be transparent about gen AI use and disclose it.</dd></div>
+    <div><dt>Clause 29</dt><dd>Learning is assured through robust assessment design and review, under the VET Assessment System Policy and Procedure.</dd></div>
+  </dl>
+  <p>Source: CDU Generative Artificial Intelligence Policy, the copy dated 20 March 2026, at <a href="https://policies.cdu.edu.au/view-current.php?id=243" target="_blank" rel="noopener">policies.cdu.edu.au</a>. The policy on this site: <a href="/cdu-teaching-staff/cdu-generative-ai-policy.html">The CDU Generative AI Policy</a>.</p>
+</section>
+
+<section class="sec" id="cc-evidence">
+  <h2><span class="sec__n">Evidence</span>What the submissions show</h2>
+  <p>Each of these has appeared in recent Certificate IV submissions. They are described in general terms; no student or submission is identifiable.</p>
+  <div class="tblwrap"><table class="tbl tbl--prose">
+    <thead><tr><th>What we see</th><th>What it shows</th><th>What the student has not understood</th></tr></thead>
+    <tbody>
+      <tr><td>Reference links ending in <code>?utm_source=chatgpt.com</code></td><td>The link was copied from a ChatGPT answer, which adds that tag to the links it gives.</td><td>That a URL carries information about where it came from. For a cyber security student this is tracking parameters, a topic in the course.</td></tr>
+      <tr><td>Wrong references to the Federal Register of Legislation: section numbers or links that do not exist, or that lead to a different Act</td><td>The chatbot could not open the page and wrote a plausible reference in its place. The same invented legislation links come up in our NTG AI training.</td><td>That a chatbot cannot fetch every page, and that a reference has to be opened and read before it is cited.</td></tr>
+      <tr><td>Posters made with an image generator, with misspelt or garbled wording</td><td>The image was generated and submitted without being read.</td><td>That an image model produces a picture of the words and can get them wrong, so every word has to be checked.</td></tr>
+      <tr><td>Generic answers that ignore the scenario, the unit materials and the NT setting</td><td>The task was pasted in with nothing else.</td><td>Context engineering: the model was never given the scenario, the unit content or the audience.</td></tr>
+      <tr><td>"I only used ChatGPT for grammar", beside text whose content and structure have changed</td><td>A language model changes and adds to what it is given. That is how it works.</td><td>That the result is no longer only the student's own work, and that the statement is therefore inaccurate.</td></tr>
+      <tr><td>Word files whose author is <code>python-docx</code>, with a few minutes of editing time</td><td>The file was written by a program, not typed in Word. ChatGPT's file tool commonly uses that library. The author field alone does not name the tool.</td><td>That documents carry metadata, and that it can be read by whoever receives the file.</td></tr>
+    </tbody>
+  </table></div>
+  <p>Every row is something we teach: URLs and tracking, checking sources, metadata, and how the tools work. The students are using AI without the AI literacy the qualification is meant to give them.</p>
+</section>
+
+<section class="sec" id="cc-steps">
+  <h2><span class="sec__n">Procedure</span>The competency conversation, step by step</h2>
+  <div class="rule">
+    <p class="rule__k">What a competency conversation is</p>
+    <p>In vocational training we need to be confident that the evidence a student submits is their own and that it shows the required knowledge and skills. When a submission does not make that clear, a conversation in which the student talks through their answers is a normal way to confirm it. It is part of assessment. It is not a penalty.</p>
+  </div>
+  <ol class="steps">
+    <li><b>Before the due date, send the class the reminder.</b> It explains the AI use statement, what a competency conversation is and what responsible use looks like. The first email below.</li>
+    <li><b>When a submission arrives, read the AI use statement against the work.</b> A statement has to be about this submission: which tasks AI was used for, what was asked, and what the student changed, kept or rejected.</li>
+    <li><b>Where the statement mentions AI rewording or restructuring, send the short reply.</b> The second email below.</li>
+    <li><b>Where the work and the statement do not match, write down the evidence.</b> Use the kinds of evidence in the table above: things that can be shown to the student.</li>
+    <li><b>Notify the student that a competency conversation is needed.</b> Give the topics and the types of question, not the questions. Ask for the AI conversation history, the student's original wording before the AI revised it, and any missing AI use statements. The third email below.</li>
+    <li><b>Hold the conversation.</b> On Teams, camera on, about an hour. Ask the student to explain the unit content, and how they reached their answers, in their own words. The questions are untethered from the wording of the submission, and each one is mapped to the unit's Performance Criteria, Performance Evidence and Knowledge Evidence.</li>
+    <li><b>Record it.</b> The questions asked, the feedback given, Satisfactory or Unsatisfactory for each, the student's name, the date, the medium, whether the meeting was recorded and where the recording is stored, and overall notes. Amend the original results if needed.</li>
+    <li><b>Continue marking, or refer.</b> If the conversation and the material resolve the concern, marking continues. If they do not, the matter goes to the TAFE Team Leader as a potential breach of academic integrity.</li>
+  </ol>
+
+  <h3>Who decides what</h3>
+  <ul>
+    <li>The lecturer assesses competency. The lecturer does not decide whether a breach of academic integrity occurred: staff with a direct interest are kept out of that determination (Student Academic Misconduct Procedure, clause 11c), and minor breaches go to the Team Leader (clause 14).</li>
+    <li>The Team Leader reviews the evidence, advises the student in writing, gives them a copy of the evidence and invites a response (clause 17). The student has five working days (clause 18).</li>
+    <li>Every outcome includes an educative step (clause 13).</li>
+  </ul>
+  <p>Source: CDU Student Academic Misconduct Procedure, effective 20 March 2026.</p>
+
+  <h3>Building the questions</h3>
+  <p>The Cowork skill <code>competency-conversation-guide</code> builds a fillable Word guide for a unit from its assessment tasks and its training.gov.au unit document, with untethered questions mapped to PC, PE and KE. It is made the same way as the mapping skills in the next theme.</p>
+</section>
+
+<section class="sec" id="cc-emails">
+  <h2><span class="sec__n">Emails</span>Three emails to copy and adapt</h2>
+  <p>Replace the text in square brackets.</p>
+
+  <h3>Before a due date: reminder about the AI use statement</h3>
+  <p>Send to the class a week or so before an assessment is due.</p>
+''' + email('reminder-before-due-date.txt', 'Reminder: assessments due, and your AI use statement', 'It explains the AI use statement requirement, what a competency conversation is, and what responsible AI use looks like.') + '''
+
+  <h3>After a submission: reply when the AI use statement mentions AI rewording</h3>
+  <p>Send to a student whose statement says they asked an AI tool to reword or restructure their work. Add the optional paragraph when the statement is generic and does not describe this submission.</p>
+''' + email('reply-ai-rewording.txt', 'Reply: AI rewording or restructuring', "Rough wording that is clearly the student's own is more useful to an assessor than polished wording from a chatbot.") + '''
+
+  <h3>Invitation to a competency conversation</h3>
+  <p>Send when the work and the AI use statement do not match. The evidence and the questions about the statement are written for each case; the examples in square brackets show the kind of wording.</p>
+''' + email('invitation-to-conversation.txt', 'Competency conversation: invitation', 'A template made from an invitation sent this year, with everything that could identify the student, the organisation or the task removed. No decision has been made at the point this email is sent, and the email says so.') + '''
+</section>
+
+<section class="sec" id="cc-more">
+  <h2><span class="sec__n">Further material</span>From the AI Workshop for Teaching and Student-facing Support Staff</h2>
+  <ul class="handover">
+    <li><a href="/cdu-teaching-staff/what-students-are-actually-doing.html"><b>What Students Are Actually Doing</b></a></li>
+    <li><a href="/cdu-teaching-staff/declarations-that-do-something.html"><b>Declarations That Do Something</b></a></li>
+    <li><a href="/cdu-teaching-staff/cognitive-outsourcing.html"><b>Cognitive Outsourcing</b></a></li>
+    <li><a href="/cdu-teaching-staff/assessment-redesign.html"><b>Assessment Redesign</b></a></li>
+  </ul>
+</section>
+'''
+
+THEME2_HEAD = '''
+<!-- ============================================================ theme: cabling course and agent skills -->
+<section class="theme" id="theme-cabling" data-theme="Cabling course and agent skills">
+  <p class="theme__k">Theme</p>
+  <h2 class="theme__h">Using AI for the cabling course: an introduction to agent skills</h2>
+  <p class="theme__sub">Mapping and assessment design in Claude Cowork. The Open Cabler workflow, phase by phase: how the seven units of the Advanced Cabler Registration Skill Set, ICTSS00086, were mapped, tooled, pre-validated, populated into CDU's Word templates and illustrated, and how to run the next unit the same way.</p>
+  <p class="theme__sub theme__sub--soft">Each phase lists what goes in, what you do, the full skill file, what comes out and what you check. The skill files are shown exactly as saved; scroll inside each block, or open it in full.</p>
+</section>
+'''
+
+THEME3 = '''
+<!-- ============================================================ theme: what students should be learning -->
+<section class="theme" id="theme-learning" data-theme="What students should be learning">
+  <p class="theme__k">Theme</p>
+  <h2 class="theme__h">What we are not getting the chance to teach: using AI in an advanced and responsible way</h2>
+  <p class="theme__sub">What it looks like when someone makes skills, engineers context and learns the vocabulary of a field before asking a frontier model for help.</p>
+</section>
+
+<section class="sec sec--first" id="learn-skills">
+  <h2><span class="sec__n">Argument</span>The AI skills that transfer to the workplace</h2>
+  <p>The first theme showed students learning one thing with AI: how to use it without being noticed. In the same hours they could be learning to get remarkable results from a frontier model, openly.</p>
+  <ul>
+    <li><b>Making skills.</b> A written procedure the model follows the same way every time, as in the cabling workflow above.</li>
+    <li><b>Engineering context.</b> Giving the model the role, the source material and the constraints, in place of a bare question.</li>
+    <li><b>Learning the vocabulary of the field.</b> You cannot ask for a fault to be fixed until you can name it.</li>
+    <li><b>Evaluating the output.</b> Checking what comes back against a standard before trusting it.</li>
+    <li><b>Declaring the use.</b> Saying what the tool did and what the person did.</li>
+  </ul>
+  <p>This is AI literacy. It transfers to cyber security because the habits are the ones the work already asks for: name the fault precisely, check it against a standard, and keep a record of what was done and by whom.</p>
+
+  <h3>Five techniques, from the Advanced Prompts and Project Gallery</h3>
+  <dl class="inputs">
+    <div><dt>Give the model a role</dt><dd>It sets the standard, the vocabulary and the register. "An assessor working to the regulator's structure."</dd></div>
+    <div><dt>Give the model reference material</dt><dd>Your document, your data, an image, a named authoritative source. When the model works from your material it stops guessing.</dd></div>
+    <div><dt>Plan, then build in stages</dt><dd>Agree the shape, check a small sample, then build, so mistakes surface while they are cheap.</dd></div>
+    <div><dt>Insist on honesty</dt><dd>Confidence labels, dated sources, "say so rather than guessing", and limitations shown in the product itself.</dd></div>
+    <div><dt>Build something durable or portable</dt><dd>A saved project with standing instructions, or a specification another tool can build from.</dd></div>
+  </dl>
+  <p>The foundations are in the <a href="/resources/basic-prompts-gallery.html">Basic Prompts Gallery</a> and <a href="/ai-literacy/just-ask-it.html">Just Ask It</a>.</p>
+</section>
+
+<section class="sec" id="learn-lock">
+  <h2><span class="sec__n">Video</span>A lock-picking rig that asks a model what to do next</h2>
+''' + video('o4AUKGdScNI', 'DIY AI Lockpicking Robot: ESP32 + Claude AI Opens Any Lock!') + '''
+  <p class="cap">Dr.Kun Dániel, "DIY AI Lockpicking Robot: ESP32 + Claude AI Opens Any Lock!", YouTube, published 24 October 2026. 3 minutes 28 seconds.</p>
+
+  <figure class="fig fig--wide">
+    <img src="assets/lockpicking-robot-microcontroller.jpg" width="1280" height="719" loading="lazy" alt="A red and white 3D-printed rig clamped to a door lock cylinder. A stepper motor with a green gear drives a toothed rack; two blue servo motors sit beside it. On the panel below, a small microcontroller board with lit LEDs sits next to a colour screen reading '2nd PIN found', with five bars, one of them green.">
+    <figcaption>55 seconds in. The microcontroller is the small board at the left of the panel, with its LEDs lit. The screen beside it reads "2nd PIN found": one bar per pin, turning green as each pin sets. Frame from the video above.</figcaption>
+  </figure>
+
+  <h3>What is in the video</h3>
+  <ul>
+    <li>A 3D-printed rig clamps onto the cylinder of a door lock. A stepper motor moves the pick in and out; two servo motors work the pick and the tension.</li>
+    <li>The screen reports each stage: searching for a pin, a pin found, a pin height error, then "NYITVA!", Hungarian for "open", at 1 minute 39.5 seconds on the rig's own timer.</li>
+    <li>The rig is taken off and the cylinder is turned with a screwdriver.</li>
+  </ul>
+
+  <h3>What the maker says about it</h3>
+  <ul>
+    <li>One stepper motor, two servo motors and two load cells for force feedback.</li>
+    <li>An ESP32-C3 Mini handles local control and communicates with Claude over Wi-Fi. The model analyses the feel of the pins from the force readings and guides the picking.</li>
+    <li>The frame and mechanics are 3D printed. More than 200 hours of work so far. The source code, print files and documentation are not yet published.</li>
+  </ul>
+
+  <h3>What the maker had to know</h3>
+  <p>How a pin tumbler lock works. How to program a microcontroller, drive motors and read sensors. How to send those readings to a model and act on the reply. How to design and print the parts. The model is one component in a system the maker understood and built.</p>
+
+  <h3>What the video does not show</h3>
+  <ul>
+    <li>"Opens any lock" is the title's claim. The video shows one lock opened once.</li>
+    <li>How much of the decision-making is the model's and how much is the maker's code cannot be seen until the code is published.</li>
+  </ul>
+</section>
+
+<section class="sec" id="learn-3d">
+  <h2><span class="sec__n">Case study</span>Learning the vocabulary of 3D model evaluation</h2>
+  <p>The task was a 3D model of a Darwin bus with a Raspberry Pi inside, built in Blender by an AI model working through the Blender MCP add-on. The first results looked wrong. "Make it look better" did not help, because the request did not name anything.</p>
+  <p>The approach: before asking again, learn how researchers and the 3D industry judge an AI-generated model, and take their words for what is wrong.</p>
+
+  <h3>Collect the sources</h3>
+  <p>Six sources went into a Gemini notebook. The notebook produced an audio overview, a two-voice podcast of the material, to listen to before reading.</p>
+  <dl class="inputs">
+    <div><dt>T3Bench</dt><dd>A benchmark for text-to-3D generation with two automatic measures: quality, and alignment with the prompt.</dd></div>
+    <div><dt>3D Arena</dt><dd>An open platform where people vote between pairs of generated models: 123,243 votes from 8,096 users across 19 models.</dd></div>
+    <div><dt>MVGBench</dt><dd>A benchmark for multi-view generation, with ten measures covering 3D consistency in geometry and texture, image quality and semantics.</dd></div>
+    <div><dt>Human-in-the-Loop</dt><dd>A study of 3D models generated by large language models, scored with geometric similarity measures and human review.</dd></div>
+    <div><dt>Sloyd, seven metrics</dt><dd>An industry guide: Hausdorff distance, RMSE, MAE, surface coverage, reconstruction accuracy, mesh quality and topology, and texture resolution and mapping.</dd></div>
+    <div><dt>Animal3D</dt><dd>A dataset of 3,379 images across 40 mammal species, showing how hard animal shape and pose remain for methods that work on humans.</dd></div>
+  </dl>
+  <p>Full references are under <a href="#sources">Sources used</a>.</p>
+
+  <h3>The vocabulary</h3>
+  <div class="tblwrap"><table class="tbl tbl--prose">
+    <thead><tr><th>Term</th><th>Plain meaning</th><th>Why it helps when asking for a model</th></tr></thead>
+    <tbody>
+      <tr><td>Mesh</td><td>An object made of points (vertices), the edges between them and the faces they enclose.</td><td>A mesh has a definite surface, so it can be edited, lit, printed and laser cut.</td></tr>
+      <tr><td>Topology</td><td>How the faces of a mesh are arranged and connected.</td><td>Two models can look the same and differ completely in whether they can be used.</td></tr>
+      <tr><td>Non-manifold edge</td><td>An edge shared by more than two faces, which cannot exist in a real solid.</td><td>It breaks 3D printing and physics. "Check for non-manifold edges" is a request a model can act on.</td></tr>
+      <tr><td>Gaussian splat</td><td>A cloud of soft coloured blobs that looks like the object from the camera, with no surface underneath.</td><td>It can look better than a mesh and be unusable for anything that needs a surface.</td></tr>
+      <tr><td>Quality and alignment</td><td>How good the result looks, and how closely it matches what was asked for. T3Bench measures them separately.</td><td>A result can score well on one and fail the other. Say which one is wrong.</td></tr>
+      <tr><td>View inconsistency (the "Janus problem")</td><td>An object that is right from one side and wrong from another, such as a face on both sides of a head.</td><td>Ask for a check from several camera angles, not one.</td></tr>
+      <tr><td>Multi-view consistency</td><td>Whether views of the object from different angles agree with one 3D shape.</td><td>The measure behind the check above.</td></tr>
+      <tr><td>Hausdorff distance, RMSE, MAE</td><td>Three ways of measuring how far a model's surface is from a reference: the worst point, and two kinds of average.</td><td>Where a reference exists, such as a cut sheet in millimetres, accuracy can be measured and not judged by eye.</td></tr>
+      <tr><td>Surface coverage</td><td>How much of the object's surface is present.</td><td>Names the missing underside or the open back.</td></tr>
+      <tr><td>Texture resolution and mapping</td><td>How detailed the surface image is, and how it is laid onto the mesh.</td><td>Separates "the shape is wrong" from "the surface is wrong".</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The finding that changes how you judge a result</h3>
+  <p>On 3D Arena, models with textures held a 144.1 Elo advantage over models without them. People vote for the surface. A model that looks finished can be hollow, and a plain one can be sound. The vocabulary is what lets a person look past the surface and ask about the structure.</p>
+</section>
+
+<section class="sec" id="learn-bus">
+  <h2><span class="sec__n">Case study</span>Applying the vocabulary to the Darwin bus model</h2>
+  <p>The starting file is a Blender scene built by Gemini on 27 November 2026: the bus from the laser-cut parts, with a Raspberry Pi Zero, an Arduino Nano, resistors and a power bank inside. It has 158 meshes and 48 materials. The work below was done by Claude through the Blender MCP add-on on 30 November 2026, in Blender 5.3.</p>
+
+  <figure class="fig fig--wide">
+    <img src="assets/bus-render-before.jpg" width="1280" height="720" loading="lazy" alt="Render of the model bus with its side panel lifted away, showing circuit boards inside. Every surface is a flat colour, the brake lights are pale pink, the sky is one flat blue and the shadow under the bus is speckled.">
+    <figcaption>Before. The cutaway camera, frame 252, as the file was saved.</figcaption>
+  </figure>
+
+  <h3>Name what is wrong</h3>
+  <div class="tblwrap"><table class="tbl tbl--prose">
+    <thead><tr><th>What you see</th><th>The name for it</th><th>The cause in this file</th><th>The fix</th></tr></thead>
+    <tbody>
+      <tr><td>Everything looks like flat coloured paper; the MDF has no grain</td><td>Untextured materials</td><td>All 48 materials are one flat base colour</td><td>A procedural noise texture, with a bump, on the MDF and the ground</td></tr>
+      <tr><td>The brake lights are pale pink, not red</td><td>Clipped emission</td><td>The view transform is Standard and emission strengths run up to 12</td><td>Set the view transform to AgX; lower the emission strengths</td></tr>
+      <tr><td>Speckled shadow under the bus</td><td>Shadow noise from undersampling</td><td>8 render samples and 1 shadow ray</td><td>Raise both</td></tr>
+      <tr><td>Thin engraved lines look broken</td><td>Aliasing</td><td>The same 8 samples</td><td>More samples</td></tr>
+      <tr><td>The sky is one flat blue and the light is even</td><td>Flat world lighting</td><td>The world is a single background colour</td><td>A sky texture as the world</td></tr>
+      <tr><td>Every edge is razor sharp; round parts are faceted</td><td>No bevels; flat shading</td><td>No bevel modifier on any mesh</td><td>A small bevel on the panels; smooth shading on round parts</td></tr>
+      <tr><td>Nothing tells you it is a small model</td><td>No depth of field</td><td>Depth of field is off on all five cameras</td><td>Turn it on, focused on the Pi</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>The prompt, without and with the vocabulary</h3>
+  <div class="two">
+    <div class="panel">
+      <p class="panel__h">Without</p>
+      <p>Make the bus look more realistic.</p>
+    </div>
+    <div class="panel panel--files">
+      <p class="panel__h">With</p>
+      <p>Open darwin-bus-microcontroller-sim.blend. Set the view transform to AgX. Raise the EEVEE render samples to 96 and the shadow rays to 4, and turn on ray tracing. Cap every emission strength at 3. Replace the flat world colour with a sky texture. Add a procedural noise texture with a bump to the MDF, asphalt, earth and grass materials. Shade the round parts smooth and put a 0.25 mm bevel on the panels. Turn on depth of field on the cutaway camera, focused on the Pi. Save as a new file and render the cutaway camera at frame 252.</p>
+    </div>
+  </div>
+
+  <h3>What came back</h3>
+  <div class="two two--figs">
+    <figure class="fig">
+      <img src="assets/bus-render-pass-1.jpg" width="1280" height="720" loading="lazy" alt="The same view after the first set of changes. The brake lights are now red and the shadow speckle is gone, but the whole scene has a blue cast, the MDF has turned pale grey and the shadow under the bus has almost disappeared.">
+      <figcaption>First pass. Every change was made, and the picture has new faults.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="assets/bus-render-pass-3.jpg" width="1280" height="720" loading="lazy" alt="The same view after two follow-up prompts. The MDF is warm brown with a visible fibre texture, the brake lights are red, the shadow under the bus is clean, the road and ground have a rough surface and the sky is a graded blue.">
+      <figcaption>After two follow-up prompts.</figcaption>
+    </figure>
+  </div>
+  <p>The first pass did what was asked and went wrong in a new way: the sky texture was far brighter than the flat colour it replaced, so it flooded the scene with blue light, washed the MDF out to grey and filled in the shadow under the bus. Those faults have names too, which made the next prompt short:</p>
+  <div class="prompt">
+    <p class="prompt__k">Follow-up prompt</p>
+    <p>The world light is too strong and is giving the scene a blue cast. Lower the world strength for lighting, and use a Light Path node so the camera still sees a brighter sky. Make the MDF grain larger so it reads at this distance. Raise the exposure by half a stop.</p>
+  </div>
+
+  <h3>What is still wrong</h3>
+  <ul>
+    <li>The depth of field has no visible effect at this camera distance.</li>
+    <li>The wheels still pass through the side panel and the floor: interpenetrating meshes.</li>
+    <li>The paint and engraving layers still sit exactly on the panel faces. In the animation that may flicker: Z-fighting.</li>
+    <li>Only one still was rendered. The animation and the other four cameras have not been checked.</li>
+  </ul>
+  <p>The model made every change. The person chose what to ask for, and judged each result.</p>
+</section>
+
+<section class="sec" id="learn-students">
+  <h2><span class="sec__n">Students</span>Where students can start</h2>
+  <ul>
+    <li><b>Declare, every time.</b> An AI use statement about this submission: which tasks, what was asked, what was changed, kept or rejected.</li>
+    <li><b>Keep the evidence of the work.</b> Drafts, notes, version history and the AI conversation.</li>
+    <li><b>Read what comes back.</b> Open every link. Read every word on a generated image. Check a file's properties before sending it.</li>
+    <li><b>Give the model the context.</b> The scenario, the unit material, the audience and the standard the answer has to meet.</li>
+    <li><b>Learn the words first.</b> Before asking a model to fix something, find out what the field calls the fault.</li>
+  </ul>
+</section>
+
+<section class="sec" id="sources">
+  <h2><span class="sec__n">Sources</span>Sources used</h2>
+  <ul class="sources">
+    <li>AI For Humans. "I'm an AI. I Got Your Kid an A. They Learned Nothing." YouTube, 2 November 2026. <a href="https://youtu.be/TzT9lNPaVXI" target="_blank" rel="noopener">youtu.be/TzT9lNPaVXI</a></li>
+    <li>Kun, Dániel. "DIY AI Lockpicking Robot: ESP32 + Claude AI Opens Any Lock!" YouTube, 24 October 2026. <a href="https://youtu.be/o4AUKGdScNI" target="_blank" rel="noopener">youtu.be/o4AUKGdScNI</a></li>
+    <li>Charles Darwin University. Generative Artificial Intelligence Policy. Copy dated 20 March 2026. <a href="https://policies.cdu.edu.au/view-current.php?id=243" target="_blank" rel="noopener">policies.cdu.edu.au/view-current.php?id=243</a></li>
+    <li>Charles Darwin University. Student Academic Misconduct Procedure. Effective 20 March 2026.</li>
+    <li>He, Yuze, Yushi Bai, Matthieu Lin, Wang Zhao, Yubin Hu, Jenny Sheng, Ran Yi, Juanzi Li and Yong-Jin Liu. "T3Bench: Benchmarking Current Progress in Text-to-3D Generation." arXiv:2310.02977, submitted 4 October 2023, revised 17 April 2024. <a href="https://arxiv.org/abs/2310.02977" target="_blank" rel="noopener">arxiv.org/abs/2310.02977</a></li>
+    <li>Ebert, Dylan. "3D Arena: An Open Platform for Generative 3D Evaluation." arXiv:2506.18787, 23 June 2025. <a href="https://arxiv.org/abs/2506.18787" target="_blank" rel="noopener">arxiv.org/abs/2506.18787</a></li>
+    <li>Xie, Xianghui, Jan Eric Lenssen and Gerard Pons-Moll. "MVGBench: a Comprehensive Benchmark for Multi-view Generation Models." IEEE/CVF International Conference on Computer Vision (ICCV), 2025. Project page: <a href="https://virtualhumans.mpi-inf.mpg.de/MVGBench/" target="_blank" rel="noopener">virtualhumans.mpi-inf.mpg.de/MVGBench</a></li>
+    <li>Sadik, Ahmed R. and Mariusz Bujny. "Human-in-the-Loop: Quantitative Evaluation of 3D Models Generation by Large Language Models." Proceedings of the 18th International Conference on Agents and Artificial Intelligence (ICAART 2026), Volume 5, pages 3966-3973. SciTePress, 2026. DOI: <a href="https://doi.org/10.5220/0014227000004052" target="_blank" rel="noopener">10.5220/0014227000004052</a></li>
+    <li>Xu, Jiacong, Yi Zhang, Jiawei Peng, Wufei Ma, Artur Jesslen, Pengliang Ji, Qixin Hu, Jiehua Zhang, Qihao Liu, Jiahao Wang, Wei Ji, Chen Wang, Xiaoding Yuan, Prakhar Kaushik, Guofeng Zhang, Jie Liu, Yushan Xie, Yawen Cui, Alan Yuille and Adam Kortylewski. "Animal3D: A Comprehensive Dataset of 3D Animal Pose and Shape." IEEE/CVF International Conference on Computer Vision (ICCV), 2023. arXiv:2308.11737. <a href="https://arxiv.org/abs/2308.11737" target="_blank" rel="noopener">arxiv.org/abs/2308.11737</a></li>
+    <li>Edesberg, Andreas. "How to Evaluate 3D Model Quality: 7 Key Metrics for Better Results." Sloyd, 4 March 2025. <a href="https://www.sloyd.ai/blog/top-7-metrics-for-evaluating-3d-model-quality" target="_blank" rel="noopener">sloyd.ai/blog/top-7-metrics-for-evaluating-3d-model-quality</a></li>
+  </ul>
+</section>
+'''
+
+page = f'''<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>ICT, CS and Digital PD Day · NTellWorldInk</title>
+<meta name="description" content="A one-day PD session for the CDU TAFE ICT, Cyber Security and Digital team, in three themes: students' use of AI and the competency conversation; mapping and assessment design in Claude Cowork for the Open Cabler units; and using AI in an advanced and responsible way.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="doc.css">
+</head>
+<body>
+
+<header class="bar">
+  <a class="bar__mark" href="/">NTellWorldInk <small>Charles Darwin University · TAFE ICT, Cyber Security and Digital</small></a>
+  <p class="bar__where" id="where" aria-live="off"><span class="bar__theme" id="where-theme"></span><span class="bar__sec" id="where-sec"></span><span class="bar__count" id="where-count"></span></p>
+  <nav class="bar__nav" aria-label="Page">
+    <a href="/client-access/">Course access</a>
+    <a href="#contents">Contents</a>
+  </nav>
+  <div class="progress" id="progress" role="progressbar" aria-label="Progress through the page" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><span class="progress__fill" id="progress-fill"></span></div>
+</header>
+
+<div class="layout">
+
+{TOC}
 
 <main class="doc" id="top">
 
 <header class="title">
   <p class="eyebrow">ICT, Cyber Security and Digital PD Day</p>
-  <h1>Mapping and assessment design in Claude Cowork</h1>
-  <p class="title__sub">The Open Cabler workflow, phase by phase. How the seven units of the Advanced Cabler Registration Skill Set, ICTSS00086, were mapped, tooled, pre-validated, populated into CDU's Word templates and illustrated, and how to run the next unit the same way.</p>
-  <p class="title__how">Work down the page in order. Each phase lists what goes in, what you do, the full skill file, what comes out and what you check. The skill files are shown exactly as saved; scroll inside each block, or open it in full.</p>
+  <h1>AI in our assessments, our course design and our teaching</h1>
+  <p class="title__sub">Three themes: students' use of AI and the competency conversation; using AI for the cabling course, as an introduction to agent skills; and what we are not getting the chance to teach, using AI in an advanced and responsible way.</p>
 </header>
+{THEME1}
+{THEME2_HEAD}
 
 <!-- ============================================================ before you start -->
-<section class="sec" id="before">
+<section class="sec sec--first" id="before">
   <h2><span class="sec__n">0</span>Before you start</h2>
 
   <h3>Chat or Cowork: what changes</h3>
@@ -678,7 +1059,7 @@ page = f'''<!doctype html>
     <p>Last updated 6 September 2026.<br><a href="/client-access/">Course access</a> · <a href="#top">Back to the top</a></p>
   </footer>
 </section>
-
+{THEME3}
 </main>
 </div>
 

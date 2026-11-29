@@ -299,3 +299,75 @@ pre code { font-size: inherit; }
 }
 .deckbtn:hover { border-color: var(--accent); transform: translateY(-2px); }
 .deckbtn:hover .deckbtn__cap { background: var(--accent); color: var(--accent-ink); }
+
+
+/* ============================================================ three themes (30 November 2026) */
+/* ---- theme band: opens each of the three themes */
+.theme {
+  margin-top: 6rem; padding: 2.2rem 2rem 2rem; max-width: none !important;
+  background: var(--surface-2); border: 1px solid var(--hairline-teal); border-left: 3px solid var(--accent); border-radius: var(--r);
+}
+.title + .theme { margin-top: 3.5rem; }
+.theme > * { max-width: var(--measure); }
+.theme__k { margin: 0 0 0.8rem; font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--accent); }
+.theme__h { margin: 0; display: block; font-size: clamp(2.1rem, 1.5rem + 2.2vw, 3.3rem); }
+.theme__sub { margin: 1.1rem 0 0; font-size: 1.08rem; line-height: 1.55; color: var(--ink); }
+.theme__sub--soft { font-size: 1rem; color: var(--ink-soft); }
+.sec--first { margin-top: 2.5rem; border-top: 0; padding-top: 0.5rem; }
+
+/* ---- video embed and its caption */
+.video { position: relative; aspect-ratio: 16 / 9; max-width: 60rem !important; margin: 0 0 0.7rem; background: #000; border: 1px solid var(--hairline); border-radius: var(--r); overflow: hidden; }
+.video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.sec > .video { max-width: 60rem; }
+.cap { font-family: var(--font-mono); font-size: 0.72rem; line-height: 1.5; color: var(--ink-mute) !important; margin-bottom: 1.8rem; }
+
+/* ---- emails: text wraps; a Copy button in the bar */
+.emailfile__pre { white-space: pre-wrap; overflow-wrap: anywhere; font-family: var(--font-text); font-size: 0.9rem; line-height: 1.55; }
+.emailfile__pre code { font-family: inherit; font-size: inherit; }
+.skillfile__btn[data-copy] { margin-left: auto; }
+.skillfile__btn[data-copy] + .skillfile__btn { margin-left: 0; }
+.skillfile__btn.is-copied { color: var(--accent-ink); background: var(--accent); }
+
+/* ---- sources and plain link lists */
+.sources { list-style: none; padding: 0; }
+.sources li { padding-left: 1.2rem; text-indent: -1.2rem; font-size: 0.92rem; }
+.sources li + li { margin-top: 0.8rem; }
+.handover a { text-decoration: none; }
+.handover a:hover b { color: var(--accent); }
+.sec > .fig--wide img, .two--figs img { border: 1px solid var(--hairline); border-radius: var(--r); }
+
+/* ---- contents: grouped by theme; sections already passed are ticked */
+.toc { max-height: calc(100vh - var(--bar-h) - 3rem); overflow-y: auto; padding-right: 0.4rem; scrollbar-width: thin; }
+.toc__theme { margin: 1.3rem 0 0.5rem; }
+.toc__h + .toc__theme { margin-top: 0; }
+.toc__theme a { color: var(--ink); text-decoration: none; font-weight: 600; font-size: 0.82rem; line-height: 1.35; display: block; }
+.toc__theme a:hover, .toc__theme a.is-current { color: var(--accent); }
+.toc__list a.is-done { color: var(--ink-mute); }
+.toc__list a.is-done::after { content: " \2713"; color: var(--accent); }
+
+/* ---- progress: a bar along the bottom of the header, plus where you are */
+.progress { position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--hairline); }
+.progress__fill { position: absolute; left: 0; top: 0; bottom: 0; width: 0; background: var(--accent); }
+.progress__tick { position: absolute; top: -3px; width: 2px; height: 9px; background: var(--ink-soft); }
+.bar__where { flex: 1 1 auto; min-width: 0; margin: 0; display: flex; align-items: baseline; justify-content: center; gap: 0.7rem; white-space: nowrap; overflow: hidden; }
+.bar__theme { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.bar__sec { font-size: 0.86rem; color: var(--ink); overflow: hidden; text-overflow: ellipsis; }
+.bar__count { font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.08em; color: var(--ink-mute); }
+
+@media (max-width: 960px) {
+  .toc { max-height: none; overflow: visible; }
+  .toc__theme { grid-column: 1 / -1; }
+  .bar__theme { display: none; }
+  .theme { padding: 1.6rem 1.2rem; margin-top: 4rem; }
+}
+@media (max-width: 600px) {
+  .bar__mark { overflow: hidden; text-overflow: ellipsis; max-width: 7.5rem; }
+  .bar__sec { display: none; }
+  .bar__nav a[href="/client-access/"] { display: none; }
+}
+@media print { .progress, .bar__where, .video { display: none; } }
+
+/* ---- tables whose first column is a sentence, not a code or a time */
+.tbl--prose td:first-child { font-family: var(--font-text); font-size: inherit; white-space: normal; width: 30%; }
+.tbl--prose td { width: 35%; }
+.tbl--prose td code { white-space: nowrap; }

@@ -565,6 +565,16 @@ heading where an Obsidian screenshot embed sat; the screenshot is shown beside
 the "What a skill is" text instead. The ISO 24495-1 plain-language skill idea
 and the Hugging Face transcript from the PD notes folder are not on the page.
 
+### Three themes on one page (30 November 2026)
+
+SD's decisions, 29 and 30 November 2026: the PD day has three themes, all on this one page as a continuous scroll, in this order: students' use of AI and the competency conversation; the existing Cowork cabling workflow (unchanged, now under a theme band); what students should be learning. A progress indicator with no timings: a bar along the bottom of the header that fills on scroll, a mark where each theme starts, the current theme, section and "n / 23" in the header, and ticks in the contents list for sections already passed. The "I'm an AI" video (youtu.be/TzT9lNPaVXI) opens the first theme and is watched in full at 1.25 speed.
+
+Files added: `tools/pd-day/emails/` (three email texts read by the generator; the invitation is a template with every identifying detail removed), and four images in `assets/` (one frame from the lock-picking video, three renders of the bus model). The new copy is in the `THEME1`, `THEME2_HEAD`, `THEME3` and `TOC` strings near the top of `build-pd-doc.py`. `doc.js` gained the Copy button for emails and the progress code.
+
+Rules for the first theme: nothing that identifies a student, an organisation or a task, even though the page is noindex. Figures quoted in the first video are not stated as fact on the page. The social block that `add-meta.js` wrote was put back by hand after regenerating, with the new description; a regenerate drops it again.
+
+Not checked: the live site, a real phone, and the two YouTube embeds (blocked in the test browser). Not committed.
+
 ## Prompt Critics: Copilot Study and Learn at CDU (17 September 2026)
 
 `/training-games/prompt-critics-study-and-learn/index.html`, a fifteen-round Prompt Critics
