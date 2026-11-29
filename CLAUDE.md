@@ -646,4 +646,4 @@ Cut sheets: every `-cutsheet.svg` reference on the Cyber City pages and in `cybe
 
 Checked 28 November 2026 from staged copies at 1280 px and 390 px: hub figure cards, the carousel section and the shopping centre cut sheet section render; both figure pages pass the kit's line-end check with a clean console. Not checked on the live site. Not committed.
 
-Known mismatches left for SD: the station pages still describe some models with the older sheet's dimensions (for example the bus as 150 mm long); the carousel station page calls its lights canopy LEDs while the figure puts them on the fixed base.
+Known mismatches left for SD: the station pages still describe some models with the older sheet's dimensions (for example the bus as 150 mm long). Resolved 29 November 2026 (SD): the carousel lights are on the fixed base. The station page wording, parts table and simulator now say and draw this (the four light circles sit outside `#turntableGroup`), matching the figure.

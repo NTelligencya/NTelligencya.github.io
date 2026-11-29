@@ -138,7 +138,7 @@
     <div class="hero-model-split">
       <div>
         <h1>Waterfront Motorised Carousel</h1>
-        <p class="station-desc">140 mm laser-cut 3 mm MDF Darwin Waterfront crocodile carousel featuring four saddled saltwater crocodiles, scalloped palm-harbour and cameo valances, an octagonal finger-jointed plinth, 28BYJ-48 stepper drive, four PWM canopy LEDs, and a hardwired emergency stop.</p>
+        <p class="station-desc">140 mm laser-cut 3 mm MDF Darwin Waterfront crocodile carousel featuring four saddled saltwater crocodiles, scalloped palm-harbour and cameo valances, an octagonal finger-jointed plinth, 28BYJ-48 stepper drive, four PWM lights on the fixed base, and a hardwired emergency stop.</p>
 
         <div class="station-meta-grid">
           <div class="station-meta-cell">
@@ -207,12 +207,12 @@
               <rect x="252" y="148" width="14" height="24" rx="3" fill="#2a211b" stroke="#f5f5f7" stroke-width="1.3"/>
               <rect x="148" y="252" width="24" height="14" rx="3" fill="#2a211b" stroke="#f5f5f7" stroke-width="1.3"/>
               <rect x="54" y="148" width="14" height="24" rx="3" fill="#2a211b" stroke="#f5f5f7" stroke-width="1.3"/>
-              <!-- 4 Canopy PWM LEDs (GPIO 5, 6, 13, 19) -->
-              <circle id="pwmLed0" cx="198" cy="72" r="7" fill="#60a5fa"/>
-              <circle id="pwmLed1" cx="248" cy="198" r="7" fill="#60a5fa"/>
-              <circle id="pwmLed2" cx="122" cy="248" r="7" fill="#60a5fa"/>
-              <circle id="pwmLed3" cx="72" cy="122" r="7" fill="#60a5fa"/>
             </g>
+            <!-- 4 PWM base lights (GPIO 5, 6, 13, 19): outside the turning group, because they sit on the fixed plinth -->
+            <circle id="pwmLed0" cx="254" cy="66" r="6" fill="#60a5fa"/>
+            <circle id="pwmLed1" cx="254" cy="254" r="6" fill="#60a5fa"/>
+            <circle id="pwmLed2" cx="66" cy="254" r="6" fill="#60a5fa"/>
+            <circle id="pwmLed3" cx="66" cy="66" r="6" fill="#60a5fa"/>
             <!-- Centre D-shaft hub -->
             <circle cx="160" cy="160" r="20" fill="#111419" stroke="#1ac9c9" stroke-width="2"/>
             <text x="160" y="164" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="9" text-anchor="middle">5 MM</text>
@@ -226,8 +226,8 @@
           </div>
 
           <div class="ctrl-block">
-            <span class="ctrl-block-label">// canopy pwm brightness (gpio 5, 6, 13, 19): <strong id="pwmVal">80%</strong></span>
-            <input type="range" id="pwmSlider" min="0" max="100" step="10" value="80" aria-label="Canopy PWM LED duty cycle">
+            <span class="ctrl-block-label">// base light pwm brightness (gpio 5, 6, 13, 19): <strong id="pwmVal">80%</strong></span>
+            <input type="range" id="pwmSlider" min="0" max="100" step="10" value="80" aria-label="Base light PWM duty cycle">
           </div>
 
           <button type="button" class="estop-btn" id="btnPhysicalEstop">Press Physical Emergency Stop (Cut 5V Motor Rail)</button>
@@ -300,9 +300,9 @@
           <td>4096 half-steps per output-shaft turn; feed ULN2003 <code>5V+</code> from an external 5 V supply (common GND with Pi), never from the Pi 3.3 V rail</td>
         </tr>
         <tr>
-          <td>4x Canopy Lighting LEDs</td>
+          <td>4x Base Lighting LEDs (on the fixed plinth)</td>
           <td><code>GPIO 5, 6, 13, 19</code> via 220 &Omega; resistors</td>
-          <td>Driven via <code>gpiozero.PWMLED</code> for smooth fairground fade-in and spin ramp</td>
+          <td>Mounted on the fixed plinth, not the turning canopy, because wires cannot cross to a turning part without a slip ring. Driven via <code>gpiozero.PWMLED</code> for smooth fairground fade-in and spin ramp</td>
         </tr>
         <tr>
           <td>3x Operator Pushbuttons</td>
@@ -391,7 +391,7 @@ for pin in coils:
       </a>
     </div>
 
-    <p class="last-updated">Last updated 28 November 2026</p>
+    <p class="last-updated">Last updated 29 November 2026</p>
   </section>
 </main>
 
