@@ -71,6 +71,7 @@ const PLATES = {
   'powerpoint':       { type: 'band', plate: 'banner-laptop-spreadsheet', band: 'topic-hero', foot: 'footer-data-table-monogram' },
   'visio':            { type: 'band', plate: 'banner-laptop-spreadsheet', band: 'topic-hero', foot: 'footer-keyboard-data-monogram' },
   'agentic-web-dev':  { type: 'band', plate: 'hero-keyboard-closeup', band: 'topic-hero', foot: 'footer-data-table-monogram' },
+  'raspberry-pi':     { type: 'band', plate: 'hero-motherboard-chip', band: 'topic-hero', foot: 'footer-monogram-chip' },
   'cdu-ai-staff':     { type: 'band', plate: 'hero-motherboard-chip1', band: 'topic-hero', foot: 'footer-wordmark-url' },
 
   // The manual runs its own .manual-masthead, so it takes the footer plate only.

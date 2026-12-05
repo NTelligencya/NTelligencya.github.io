@@ -667,3 +667,33 @@ Known mismatches left for SD: the station pages still describe some models with 
 - Known mismatch left for SD: the data centre page's Suricata rule watches the BMS on port 80; the technical manual and the SOC page use port 8080.
 - Checked from staged copies at 1280 px and 390 px with a clean console; figures pass the kit's line-end check in light and dark. Not checked on the live site. Not committed.
 
+
+## Raspberry Pi course (5 December 2026)
+
+`/raspberry-pi/` is SD's own how-to for the Raspberry Pi 4, built from her first weekend with the kit (kit notes in `Raspberry Pi/Raspberry Pi kit parts labelled.docx`, which is the source of truth for the part descriptions). Brief: vault `Cyber City Trotec Project/Handoffs/Handoff - Raspberry Pi course on ntworldink.md`.
+
+Decisions SD made on 5 December 2026:
+
+- A course home page plus one page per module, under `/raspberry-pi/`, with card 12 on `/courses/`. INDEXABLE (no noindex). Modules link back to the course home only, so they can be reordered; module headings are unnumbered.
+- No CDU copyright line in the footer and no "Course materials © CDU" credit: this is her own material. The rest of the site footer stays.
+- Three of the kit photos (IMG_5922 to IMG_5924) are left out at SD's request and their subject is not mentioned.
+- IP addresses on the pages are examples only (192.168.1.50 for the Pi, 192.168.1.1 for the hotspot or router). Never put a real address, username, password or network name on a page.
+- Every learning page opens with the glossary "Technical terms and acronyms used in this file".
+- More modules will follow (third and fourth lights, button, stepper motor, fixed IP and SSH, possibly a Pi 5 and AI HAT+ 2 module). Add each as a page, a card in the home page's Modules grid, and remove it from "Coming next". Only modules SD has done on the real kit go up.
+
+Files:
+
+- Ten pages: `index.html`, `meet-the-kit.html`, `first-boot.html`, `give-the-pi-a-network.html`, `web-server.html`, `run-code-with-php.html`, `pins-breadboard-and-resistor.html`, `serve-your-own-page.html`, `first-led-circuit.html`, `control-the-lights-with-python.html`. They were generated once by a script and are now ordinary hand-maintained HTML; edit them directly.
+- `assets/photos/`: 21 kit photos with plain names, JPEG plus WebP, location data already removed in the vault copies.
+- `assets/diagrams/`: the three top-down SVGs from the wiring session (extension board on breadboard, first LED circuit, ribbon plug and socket), restyled to teal and black with the red board kept red. Masters are in the vault at `Raspberry Pi/Diagrams/`.
+- `pins-breadboard-resistor/index.html`: the anatomy-kit figure, a SEVENTH deliberate self-contained exception like the Cyber City figures, with `exhibit-*` thumbnails. It is GENERATED: rebuild from the vault at `Cyber City Trotec Project/Website figures/pins-breadboard/` (`build.mjs`, then `wrap_course.py`, which is `wrap.py` minus noindex and the CDU line). Changed from the first version to match SD's board: pins in columns d and h, pin 1 in row 1, LED circuit on GPIO5 with her real rows.
+- `styles.css` gained section 27 (`.kit-part` rules for the part cards on meet-the-kit; photos are a fixed 240 px tall, SD 5 December 2026). The course pages load it as `styles.css?v=20261205b-raspberry-pi`.
+- `/simulations/syntax-crammers/raspberry-pi.html`: a 35-card crammer (forgiving match) of the course's commands and gpiozero lines, linked from the crammer hub, the Tools page and two course pages. Built with the syntax-crammer skill: deck `decks/raspberry-pi.json` and theme `raspberrypi` in `~/.claude/skills/syntax-crammer/`. The skill's template still has five em dashes in its interface text; they were replaced by hand in this page (as in the Visio crammer), so a rebuild brings them back. The bash, PowerShell, Excel and MCP JSON crammers still show them.
+- Tools: a RULES entry and title suffix in `tools/build-index.js`, a PLATES entry in `tools/add-artwork.js` (`hero-motherboard-chip` band, `footer-monogram-chip` footer), published dates hand-set to 2026-12-05 in `tools/index-meta.json`.
+
+TRAPS found while building:
+
+- On this Mac, Node runs under Rosetta and `/usr/bin/git` fails inside it (xcrun architecture error), so `build-index.js` silently drops every git-derived published date and lastmod. Check the "backfilled from git" count; if it is 0, rerun with a wrapper on the PATH that calls `arch -arm64 /usr/bin/git "$@"`.
+- `tools/add-search.js` treats the Cyber City pages as missing search because they load `../../search.js` relatively, and adds a second Index link and a second script tag to all 16 of them. Those edits were reverted. Fix the script's detection before relying on it there.
+
+Checked 5 December 2026 on a local server: every page at 1280 px and 390 px with no page-level horizontal overflow, no broken images or internal links, clean console; the figure in light and dark with the kit's line-end check at zero. Not checked on the live site. Not committed.

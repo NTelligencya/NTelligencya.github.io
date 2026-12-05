@@ -173,6 +173,9 @@ const RULES = [
   { prefix: '/agentic-web-dev/', section: 'Agentic AI Web Dev',      type: 'Lesson', topic: 'Diagrams & websites',
     hub: { section: 'Course library', type: 'Course' } },
 
+  { prefix: '/raspberry-pi/',    section: 'Raspberry Pi',           type: 'Lesson', topic: 'Networking & IT',
+    hub: { section: 'Course library', type: 'Course' } },
+
   { prefix: '/shadow-ai-manual/', section: 'Shadow AI Manual',   type: 'Lesson', topic: 'Cyber security',
     hub: { section: 'Course library', type: 'Course' } },
 
@@ -207,7 +210,7 @@ const TITLE_SUFFIXES = [
   'Shadow AI Blue Team Manual',
   'CDU AI Staff Training', 'CDU AI Staff', 'Roper Gulf', 'Roper Gulf Regional Council',
   'Alice Springs ARN', 'Power BI SIEM', 'Visio', 'Power Query',
-  'Agentic AI Web Dev',
+  'Agentic AI Web Dev', 'Raspberry Pi course',
 ];
 
 /* ===========================================================================
