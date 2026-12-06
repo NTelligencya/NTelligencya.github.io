@@ -25,7 +25,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0c">
 <!-- /social -->
-<title>Files &amp; Sharing Sandbox — Free-Play</title>
+<meta name="description" content="Interactive Microsoft Teams, OneDrive and SharePoint file-sharing sandbox: compare chat links, channel files, live co-editing and the email attachment trap.">
+<title>Files &amp; Sharing Sandbox: Free-Play</title>
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root {
@@ -60,7 +61,14 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
 .activity-header h1 { font-size: 21px; }
 .activity-header p { font-size: 14px; opacity: .95; line-height: 1.45; flex-basis: 100%; }
 .badge { background: rgba(255,255,255,.2); padding: 4px 12px; border-radius: 20px; font-size: 13px; font-weight: 600; }
-.header-btns { margin-left: auto; display: flex; gap: 10px; }
+.back-link {
+    color: #fff; text-decoration: none; font-size: 13px; font-weight: 600;
+    background: rgba(255,255,255,.16); border: 1px solid rgba(255,255,255,.32);
+    padding: 6px 12px; border-radius: 8px; white-space: nowrap; transition: background .15s;
+}
+.back-link:hover { background: rgba(255,255,255,.28); }
+.back-link:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+.header-btns { margin-left: auto; display: flex; gap: 10px; flex-wrap: wrap; }
 .hbtn { border: none; border-radius: 8px; padding: 9px 16px; cursor: pointer; font: 600 14px 'Segoe UI', sans-serif; background: rgba(255,255,255,.92); color: var(--tp-deep); }
 .hbtn:hover { background: #fff; }
 
@@ -76,8 +84,20 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
     gap: 14px; padding: 0 16px; border-bottom: 1px solid var(--line); flex: 0 0 48px;
 }
 .titlebar .search { flex: 0 1 420px; margin: 0 auto; background: #fff; border: 1px solid var(--line); border-radius: 6px; padding: 6px 12px; font-size: 13px; color: var(--dim); text-align: center; }
-.titlebar .me { width: 32px; height: 32px; border-radius: 50%; background: var(--tp); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; }
-.appbody { flex: 1; display: flex; min-height: 0; }
+.titlebar .me { width: 32px; height: 32px; border-radius: 50%; background: var(--tp); color: #fff; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; flex-shrink: 0; }
+.cloud-toggle-btn {
+    display: none; align-items: center; gap: 6px; border: 1.5px solid var(--tp);
+    background: var(--cloud); color: var(--tp-deep); border-radius: 7px; padding: 6px 12px;
+    font: 600 12.5px 'Segoe UI', sans-serif; cursor: pointer; white-space: nowrap; position: relative;
+}
+.cloud-toggle-btn:hover { background: var(--tp-wash); }
+.cloud-toggle-btn.active { background: var(--tp); color: #fff; }
+.cloud-toggle-btn .ping-dot {
+    display: none; width: 8px; height: 8px; border-radius: 50%; background: var(--good);
+}
+.cloud-toggle-btn.has-update .ping-dot { display: inline-block; }
+.appbody { flex: 1; display: flex; min-height: 0; position: relative; }
+.cloud-backdrop { display: none; position: absolute; inset: 0; background: rgba(0,0,0,.28); z-index: 35; }
 
 /* App rail */
 .rail { width: 76px; background: #EBEBEB; border-right: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; padding-top: 10px; gap: 2px; flex: 0 0 76px; }
@@ -127,7 +147,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
 .post .when { font-size: 11.5px; color: var(--dim); margin-left: 7px; }
 .post .msg { padding: 5px 12px 11px 53px; font-size: 13.5px; line-height: 1.5; }
 
-/* File chip (clickable — opens co-edit) */
+/* File chip (clickable: opens co-edit) */
 .fchip {
     display: inline-flex; align-items: center; gap: 9px; margin-top: 7px;
     border: 1px solid var(--line); border-radius: 7px; padding: 8px 12px; font-size: 12.5px;
@@ -163,7 +183,13 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
     width: 330px; flex: 0 0 330px; background: var(--cloud); border-left: 1px solid var(--cloud-edge);
     overflow-y: auto; padding: 14px;
 }
-.cloudmap h3 { font-size: 14.5px; display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.cloudmap-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 4px; }
+.cloudmap h3 { font-size: 14.5px; display: flex; align-items: center; gap: 8px; margin: 0; }
+.cloudmap-close {
+    display: none; background: #fff; border: 1px solid var(--cloud-edge); border-radius: 6px;
+    padding: 3px 9px; font-size: 13px; cursor: pointer; color: var(--dim); font-weight: 600;
+}
+.cloudmap-close:hover { color: var(--ink); border-color: var(--tp); }
 .cloudmap .sub { font-size: 11.5px; color: var(--dim); margin-bottom: 12px; line-height: 1.45; }
 .drive { background: #fff; border: 1.5px solid var(--cloud-edge); border-radius: 10px; padding: 12px 14px; margin-bottom: 12px; }
 .drive h4 { font-size: 13px; display: flex; align-items: center; gap: 8px; margin-bottom: 3px; }
@@ -244,13 +270,35 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
 }
 .toast.show { transform: translateX(-50%) translateY(0); }
 
-@media (max-width: 1100px) { .cloudmap { display: none; } }
-@media (max-width: 900px) { .listpane { width: 200px; flex-basis: 200px; } .window { height: 660px; } }
+@media (max-width: 1100px) {
+    .cloud-toggle-btn { display: inline-flex; }
+    .cloudmap {
+        display: none; position: absolute; top: 0; right: 0; bottom: 0;
+        width: min(340px, 90vw); flex: none; z-index: 40;
+        box-shadow: -8px 0 28px rgba(0,0,0,.25);
+    }
+    .cloudmap.open { display: block; }
+    .cloudmap-close { display: inline-block; }
+    .cloud-backdrop.open { display: block; }
+}
+@media (max-width: 900px) {
+    .listpane { width: 190px; flex-basis: 190px; }
+    .window { height: 660px; }
+    .trapgrid { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+    body { padding: 10px; }
+    .rail { width: 58px; flex-basis: 58px; }
+    .rail button { width: 50px; }
+    .listpane { width: 145px; flex-basis: 145px; }
+    .titlebar .search { display: none; }
+}
 </style>
 </head>
 <body>
 
 <div class="activity-header">
+    <a class="back-link" href="/simulations/#digital-workplace">&larr; Back to catalogue</a>
     <h1>☁️ Files &amp; Sharing Sandbox</h1>
     <span class="badge">FREE PLAY</span>
     <div class="header-btns">
@@ -264,6 +312,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
     <div class="titlebar">
         <span style="font-weight:700;color:var(--tp-deep)">Teams</span>
         <div class="search">🔍 Search (practice copy)</div>
+        <button class="cloud-toggle-btn" id="cloudToggleBtn" type="button" aria-expanded="false" aria-controls="cloudmap">☁️ Cloud Map <span class="ping-dot" aria-hidden="true"></span></button>
         <div class="me" title="You">YOU</div>
     </div>
     <div class="appbody">
@@ -275,6 +324,7 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
         <aside class="listpane" id="listpane"></aside>
         <section class="main" id="main"></section>
 
+        <div class="cloud-backdrop" id="cloudBackdrop"></div>
         <aside class="cloudmap" id="cloudmap"></aside>
     </div>
 
@@ -305,9 +355,9 @@ body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background:
                         Grace Nguyen is editing…
                     </span>
                 </div>
-                <textarea id="docText">Type here — your changes save automatically.</textarea>
+                <textarea id="docText">Type here; your changes save automatically.</textarea>
                 <div class="gline" id="graceLine"></div>
-                <div class="autosave">✓ Saved to the cloud just now — no Save button, no attachments, no versions to email around.</div>
+                <div class="autosave">✓ Saved to the cloud just now: no Save button, no attachments, no versions to email around.</div>
             </div>
             <div class="mbtns"><button class="mbtn primary" id="editClose">Close</button></div>
         </div>
@@ -365,7 +415,7 @@ const SHAREABLE = [
 /* Cloud state */
 const cloud = {
     onedrive: {
-        'Recordings': [ { name: 'Works Coordination — Weekly.mp4', icon: '🎥', who: 'Meeting invitees' } ],
+        'Recordings': [ { name: 'Works Coordination - Weekly.mp4', icon: '🎥', who: 'Meeting invitees' } ],
         'Microsoft Teams Chat Files': []
     },
     sharepoint: {
@@ -383,7 +433,7 @@ const CHATS = [
 ];
 const CHANNELS = {
     'General': { posts: [
-        { who: 'grace', when: 'Yesterday', text: 'Contact list is up to date — grab it from the Files tab any time.' } ] },
+        { who: 'grace', when: 'Yesterday', text: 'Contact list is up to date; grab it from the Files tab any time.' } ] },
     'Road Maintenance': { posts: [
         { who: 'sam', when: 'Monday', text: 'Culvert photos are in Files. Post this week\'s timesheets here so the whole crew can see them.' } ] }
 };
@@ -407,19 +457,37 @@ function markTry(key, msg) {
     document.querySelector(`.try[data-try="${key}"]`).classList.add('done');
     const done = Object.values(tries).filter(Boolean).length;
     $('#tryScore').textContent = `${done} / 5`;
-    toast(msg + (done === 5 ? ' — all five done! You share files like a pro. 🎉' : ''));
+    toast(msg + (done === 5 ? ' All five done! You share files like a pro. 🎉' : ''));
 }
 
 /* ================= CLOUD MAP ================= */
 let lastLanded = null;
+let cloudOpen = false;
+function toggleCloudDrawer(force) {
+    cloudOpen = typeof force === 'boolean' ? force : !cloudOpen;
+    $('#cloudmap').classList.toggle('open', cloudOpen);
+    $('#cloudBackdrop').classList.toggle('open', cloudOpen);
+    const btn = $('#cloudToggleBtn');
+    if (btn) {
+        btn.classList.toggle('active', cloudOpen);
+        btn.setAttribute('aria-expanded', cloudOpen ? 'true' : 'false');
+        if (cloudOpen) btn.classList.remove('has-update');
+    }
+}
+$('#cloudToggleBtn').addEventListener('click', () => toggleCloudDrawer());
+$('#cloudBackdrop').addEventListener('click', () => toggleCloudDrawer(false));
+
 function renderCloud() {
     const drives = [
-        { title: '👤 Your OneDrive', who: 'Private to you — until you share a file, then just those people can open it.', data: cloud.onedrive },
-        { title: '👥 Works Depot — SharePoint', who: 'The team\'s shared drive. Everyone in the team can open everything here.', data: cloud.sharepoint }
+        { title: '👤 Your OneDrive', who: 'Private to you, until you share a file; then just those people can open it.', data: cloud.onedrive },
+        { title: '👥 Works Depot · SharePoint', who: 'The team\'s shared drive. Everyone in the team can open everything here.', data: cloud.sharepoint }
     ];
     $('#cloudmap').innerHTML = `
-        <h3>☁️ Cloud map</h3>
-        <div class="sub">Where files <b>actually</b> live. Nothing is "in" a chat or a channel — messages carry links to files stored here.</div>
+        <div class="cloudmap-head">
+            <h3>☁️ Cloud map</h3>
+            <button class="cloudmap-close" id="cloudCloseBtn" type="button" title="Close cloud map">✕</button>
+        </div>
+        <div class="sub">Where files <b>actually</b> live. Nothing is "in" a chat or a channel; messages carry links to files stored here.</div>
         ${drives.map(d => `
         <div class="drive">
             <h4>${d.title}</h4>
@@ -432,6 +500,7 @@ function renderCloud() {
             `).join('')}
         </div>`).join('')}
         <div class="keybox">🔑 <b>The rule of thumb:</b> shared in a <b>chat</b> → your OneDrive, shared with those people only. Shared in a <b>channel</b> → the team's SharePoint, open to the whole team. Either way there is <b>one copy</b>, and everyone opens the same one.</div>`;
+    $('#cloudCloseBtn')?.addEventListener('click', () => toggleCloudDrawer(false));
     lastLanded = null;
 }
 
@@ -457,8 +526,17 @@ function renderListPane() {
 }
 
 /* ================= MAIN PANE ================= */
+function resolveFileObj(f) {
+    if (f && typeof f === 'object' && f.name) return f;
+    const name = String(f || 'Document');
+    const match = SHAREABLE.find(x => x.name === name)
+        || Object.values(cloud.sharepoint).flat().find(x => x.name === name)
+        || Object.values(cloud.onedrive).flat().find(x => x.name === name);
+    return match ? { name: match.name, icon: match.icon || '📄', kind: match.kind || 'file' } : { name, icon: '📄', kind: 'file' };
+}
 function fileChip(f, locNote) {
-    return `<span class="fchip" data-file="${f.name}">${f.icon} ${f.name}<span class="loc">☁️ ${locNote}</span></span>`;
+    const fileObj = resolveFileObj(f);
+    return `<span class="fchip" data-file="${fileObj.name}">${fileObj.icon} ${fileObj.name}<span class="loc">☁️ ${locNote}</span></span>`;
 }
 function composerHTML(kind) {
     return `<div class="composer">
@@ -467,7 +545,7 @@ function composerHTML(kind) {
             <input type="text" id="draft" placeholder="Type a message${kind === 'channel' ? ' to the channel' : ''}…">
             <button class="send" id="sendBtn">Send ➤</button>
         </div>
-        <div class="hint">Click the <b>📎 paperclip</b> to share a file — then watch the cloud map.</div>
+        <div class="hint">Click the <b>📎 paperclip</b> to share a file, then watch the cloud map.</div>
     </div>`;
 }
 function renderMain() {
@@ -488,7 +566,7 @@ function renderMain() {
                 </div>`).join('')}
         </div>` + composerHTML('chat');
         m.querySelector('[data-tab="chatfiles"]')?.addEventListener('click', () => {
-            toast('This chat\'s Files tab lists everything shared here: ' + (c.files.length ? c.files.join(', ') : 'nothing yet — share something!'));
+            toast('This chat\'s Files tab lists everything shared here: ' + (c.files.length ? c.files.join(', ') : 'nothing yet; share something!'));
         });
     } else {
         const ch = CHANNELS[curChannel];
@@ -512,9 +590,9 @@ function renderMain() {
             inner += `<div class="feed">
                 <table class="filetable">
                     <tr><th>Name</th><th>Shared by</th><th>Who can open it</th></tr>
-                    ${files.length ? files.map(f => `<tr class="clickable" data-file="${f.name}"><td>${f.icon} ${f.name}</td><td>${f.sharedBy || '—'}</td><td>${f.who}</td></tr>`).join('') : '<tr><td colspan="3" style="color:var(--dim)">Nothing here yet.</td></tr>'}
+                    ${files.length ? files.map(f => `<tr class="clickable" data-file="${f.name}"><td>${f.icon} ${f.name}</td><td>${f.sharedBy || 'Team'}</td><td>${f.who}</td></tr>`).join('') : '<tr><td colspan="3" style="color:var(--dim)">Nothing here yet.</td></tr>'}
                 </table>
-                <p class="filenote">📌 This tab is a window into <b>Works Depot's SharePoint › ${curChannel}</b> folder — the same place shown on the cloud map. Post a file in the channel and it appears here automatically. Click a file to open it.</p>
+                <p class="filenote">📌 This tab is a window into <b>Works Depot's SharePoint › ${curChannel}</b> folder, the same place shown on the cloud map. Post a file in the channel and it appears here automatically. Click a file to open it.</p>
             </div>`;
         }
         m.innerHTML = inner;
@@ -522,7 +600,7 @@ function renderMain() {
             curTab = tb.dataset.tab;
             if (curTab === 'files') {
                 const mine = cloud.sharepoint[curChannel].some(f => f.sharedBy === 'You');
-                if (mine) markTry('filesTab', 'There it is — your file, in the channel\'s Files tab, without you putting it there.');
+                if (mine) markTry('filesTab', 'There it is: your file, in the channel\'s Files tab, without you putting it there.');
             }
             renderMain();
         }));
@@ -548,7 +626,7 @@ function openPicker() {
     pendingTarget = view === 'chat' ? { kind: 'chat', id: curChat } : { kind: 'channel', id: curChannel };
     const dest = pendingTarget.kind === 'chat'
         ? `Because this is a <b>chat</b>, the file will upload to <b>your OneDrive › Microsoft Teams Chat Files</b>, and <b>${CHATS.find(x => x.id === curChat).label}</b> automatically gets permission to open it. Nobody else can.`
-        : `Because this is a <b>channel</b>, the file will upload to <b>Works Depot's SharePoint › ${curChannel}</b>, where <b>everyone in the team</b> can open it — including people who join the team next year.`;
+        : `Because this is a <b>channel</b>, the file will upload to <b>Works Depot's SharePoint › ${curChannel}</b>, where <b>everyone in the team</b> can open it, including people who join the team next year.`;
     $('#destPreview').innerHTML = '☁️ ' + dest;
     $('#pickList').innerHTML = SHAREABLE.map((f, i) => `
         <div class="pickrow" data-i="${i}"><span class="fic">${f.icon}</span><span><b>${f.name}</b><small>Practice ${f.kind}</small></span></div>`).join('');
@@ -559,18 +637,22 @@ $('#pickCancel').addEventListener('click', () => $('#pickOverlay').classList.rem
 
 function shareFile(f) {
     $('#pickOverlay').classList.remove('show');
+    const fileObj = resolveFileObj(f);
     if (pendingTarget.kind === 'chat') {
         const c = CHATS.find(x => x.id === pendingTarget.id);
-        c.msgs.push({ who: 'you', text: 'Here you go 👍', file: f.name });
-        c.files.push(f.name);
-        cloud.onedrive['Microsoft Teams Chat Files'].push({ name: f.name, icon: f.icon, who: 'You + ' + c.label });
-        lastLanded = f.name + 'Microsoft Teams Chat Files';
+        c.msgs.push({ who: 'you', text: 'Here you go 👍', file: fileObj });
+        if (!c.files.includes(fileObj.name)) c.files.push(fileObj.name);
+        cloud.onedrive['Microsoft Teams Chat Files'].push({ name: fileObj.name, icon: fileObj.icon, who: 'You + ' + c.label });
+        lastLanded = fileObj.name + 'Microsoft Teams Chat Files';
         markTry('chatShare', `Shared in chat → landed in <b>your OneDrive</b>, shared with ${c.label} only. See the cloud map.`);
     } else {
-        CHANNELS[pendingTarget.id].posts.push({ who: 'you', when: 'Just now', text: 'Sharing this with the whole crew:', file: f.name });
-        cloud.sharepoint[pendingTarget.id].push({ name: f.name, icon: f.icon, who: 'Whole team', sharedBy: 'You' });
-        lastLanded = f.name + pendingTarget.id;
+        CHANNELS[pendingTarget.id].posts.push({ who: 'you', when: 'Just now', text: 'Sharing this with the whole crew:', file: fileObj });
+        cloud.sharepoint[pendingTarget.id].push({ name: fileObj.name, icon: fileObj.icon, who: 'Whole team', sharedBy: 'You' });
+        lastLanded = fileObj.name + pendingTarget.id;
         markTry('channelShare', `Shared in a channel → landed in <b>the team's SharePoint</b>. The whole team can open it. Now check the Files tab.`);
+    }
+    if (window.matchMedia('(max-width: 1100px)').matches && !cloudOpen) {
+        $('#cloudToggleBtn')?.classList.add('has-update');
     }
     renderMain(); renderCloud();
 }
@@ -578,13 +660,14 @@ function shareFile(f) {
 /* ================= CO-EDIT ================= */
 const GRACE_LINES = [
     'Adding the Tuesday grader hours now…',
-    'Fixed the fuel column — it was out by a day.',
+    'Fixed the fuel column; it was out by a day.',
     'Done my bit! Your turn 😊'
 ];
 let graceTimer = null;
-function openCoEdit(name) {
-    $('#editTitle').textContent = '📄 ' + name;
-    $('#editName').textContent = name;
+function openCoEdit(fileOrName) {
+    const fileObj = resolveFileObj(fileOrName);
+    $('#editTitle').textContent = fileObj.icon + ' ' + fileObj.name;
+    $('#editName').textContent = fileObj.name;
     $('#editOverlay').classList.add('show');
     $('#graceLine').innerHTML = '';
     let i = 0;
@@ -595,7 +678,7 @@ function openCoEdit(name) {
             i++;
         } else clearInterval(graceTimer);
     }, 2200);
-    markTry('coedit', 'You and Grace are in the same file at once — one copy, no emailing versions.');
+    markTry('coedit', 'You and Grace are in the same file at once: one copy, no emailing versions.');
 }
 $('#editClose').addEventListener('click', () => { $('#editOverlay').classList.remove('show'); clearInterval(graceTimer); });
 
@@ -605,9 +688,9 @@ $('#trapClose').addEventListener('click', () => $('#trapOverlay').classList.remo
 $('#goBad').addEventListener('click', () => {
     const out = $('#badOut'); out.innerHTML = '';
     const seq = [
-        '<div class="vfile bad">📊 Timesheet.xlsx <small>— Ben\'s copy, edited offline</small></div>',
-        '<div class="vfile bad">📊 Timesheet(1).xlsx <small>— Sam saved a duplicate</small></div>',
-        '<div class="vfile bad">📊 Timesheet_FINAL_v2.xlsx <small>— Grace\'s "final"… which isn\'t</small></div>',
+        '<div class="vfile bad">📊 Timesheet.xlsx <small>: Ben\'s copy, edited offline</small></div>',
+        '<div class="vfile bad">📊 Timesheet(1).xlsx <small>: Sam saved a duplicate</small></div>',
+        '<div class="vfile bad">📊 Timesheet_FINAL_v2.xlsx <small>: Grace\'s "final"… which isn\'t</small></div>',
         '<div class="verdict bad">Three copies, three different truths. Someone now has to merge them by hand.</div>'
     ];
     seq.forEach((h, i) => setTimeout(() => { out.innerHTML += h; }, i * 700));
@@ -617,7 +700,7 @@ $('#goBad').addEventListener('click', () => {
 $('#goGood').addEventListener('click', () => {
     const out = $('#goodOut'); out.innerHTML = '';
     const seq = [
-        '<div class="vfile good">📊 Grader_Timesheet.xlsx <small>— one copy, in the cloud</small></div>',
+        '<div class="vfile good">📊 Grader_Timesheet.xlsx <small>: one copy, in the cloud</small></div>',
         '<div class="vfile good">👥 Ben, Sam and Grace all open <b>the same link</b></div>',
         '<div class="vfile good">✏️ Their edits appear in the one file as they type</div>',
         '<div class="verdict good">One copy, one truth, always current. This is why we share links, not attachments.</div>'
@@ -639,7 +722,7 @@ $('#resetBtn').addEventListener('click', () => location.reload());
 
 /* ================= INIT ================= */
 renderListPane(); renderMain(); renderCloud();
-setTimeout(() => toast('💡 Grace has asked you for the timesheet — try sharing it in your chat with her, then share one in a channel and compare.'), 4000);
+setTimeout(() => toast('💡 Grace has asked you for the timesheet: try sharing it in your chat with her, then share one in a channel and compare.'), 4000);
 </script>
 </body>
 </html>

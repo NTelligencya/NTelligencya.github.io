@@ -25,6 +25,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0c">
 <!-- /social -->
+<meta name="description" content="Interactive network firewall simulator across three modes: inspect live packets by port and origin, write server firewall rules from a business brief, and troubleshoot broken rules.">
 <title>Firewall Gatekeeper - IT Vocational Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +62,26 @@
   }
 
   .container { max-width: 860px; margin: 0 auto; }
+
+  .top-nav {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .back-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-elev);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .back-link:hover { border-color: var(--accent); background: var(--bg-card); }
+  .back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   header { text-align: center; margin-bottom: 2rem; }
 
@@ -518,12 +539,18 @@
     .panel { padding: 1.25rem; }
     .rule-verdict { padding-left: 0; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
 <canvas id="confetti-canvas"></canvas>
 
 <div class="container">
+  <nav class="top-nav" aria-label="Catalogue navigation">
+    <a class="back-link" href="/simulations/#it-cyber">&larr; Simulation Catalogue</a>
+  </nav>
   <header>
     <div class="eyebrow">// IT Vocational Training • Module 02</div>
     <h1>Firewall <span>Gatekeeper</span></h1>
@@ -677,6 +704,7 @@ window.addEventListener('resize', sizeCanvas);
 const confettiColors = ['#64d2ff', '#c084fc', '#4ade80', '#fbbf24', '#f87171', '#60a5fa', '#ffffff'];
 
 function launchConfetti() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const origins = [
     { x: 0, y: window.innerHeight, angleBase: -60 },
     { x: window.innerWidth, y: window.innerHeight, angleBase: -120 }

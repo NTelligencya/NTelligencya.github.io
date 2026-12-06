@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en-AU">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -25,7 +25,8 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0c">
 <!-- /social -->
-<title>Email Header Forensics Lab — Phishing Analysis</title>
+<meta name="description" content="Interactive email header forensics lab: inspect Received hops, SPF, DKIM and DMARC authentication failures, and build an analyst report on a simulated phishing specimen.">
+<title>Email Header Forensics Lab: Phishing Analysis</title>
 <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <style>
   :root {
@@ -97,10 +98,43 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
     padding: 12px 24px;
     background: linear-gradient(90deg, #040810, #0a1628, #040810);
     border-bottom: 1px solid var(--accent-cyan);
     box-shadow: 0 0 30px rgba(0, 212, 255, 0.15);
+  }
+
+  .topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+
+  .back-link {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 1px;
+    color: var(--accent-cyan);
+    text-decoration: none;
+    padding: 5px 10px;
+    border: 1px solid rgba(0, 212, 255, 0.45);
+    border-radius: 4px;
+    background: rgba(0, 212, 255, 0.08);
+    white-space: nowrap;
+    transition: background 0.2s, box-shadow 0.2s;
+  }
+
+  .back-link:hover {
+    background: rgba(0, 212, 255, 0.18);
+    box-shadow: 0 0 12px rgba(0, 212, 255, 0.25);
+  }
+
+  .back-link:focus-visible {
+    outline: 2px solid var(--accent-cyan);
+    outline-offset: 2px;
   }
 
   .topbar-title {
@@ -562,7 +596,7 @@
     box-shadow: 0 0 12px rgba(0, 212, 255, 0.2);
   }
 
-  /* ─── RIGHT PANEL — NOTEPAD ─── */
+  /* ─── RIGHT PANEL: NOTEPAD ─── */
   .right-panel {
     display: flex;
     flex-direction: column;
@@ -1055,10 +1089,38 @@
     animation: flagPulse 0.8s ease;
   }
 
-  /* Responsive */
+  /* Responsive: stack right-panel cleanly below the email pane on <= 900px */
   @media (max-width: 900px) {
-    .main-layout { grid-template-columns: 1fr; }
-    .right-panel { display: none; }
+    .topbar { padding: 10px 16px; }
+    .status-indicators { gap: 12px; flex-wrap: wrap; }
+    .legend-bar { padding: 8px 16px; gap: 12px; }
+    .progress-section { margin-left: 0; width: 100%; justify-content: space-between; }
+    .main-layout {
+      grid-template-columns: 1fr;
+      height: auto;
+      overflow: visible;
+    }
+    .left-panel {
+      border-right: none;
+      border-bottom: 1px solid var(--accent-cyan);
+      overflow: visible;
+    }
+    .email-viewer {
+      overflow-y: visible;
+      padding: 14px;
+    }
+    .right-panel {
+      display: flex;
+      overflow: visible;
+    }
+    .notepad-area {
+      min-height: 180px;
+      max-height: 360px;
+    }
+    .info-panel {
+      width: calc(100vw - 24px);
+      left: 12px !important;
+    }
   }
 </style>
 </head>
@@ -1066,9 +1128,12 @@
 
 <!-- TOP BAR -->
 <div class="topbar">
-  <div>
-    <div class="topbar-title">▶ EMAIL HEADER FORENSICS LAB</div>
-    <div class="topbar-sub">CYBERSECURITY TRAINING ENVIRONMENT — SIMULATED PHISHING SPECIMEN</div>
+  <div class="topbar-left">
+    <a class="back-link" href="/simulations/#it-cyber">&larr; Simulation Catalogue</a>
+    <div>
+      <div class="topbar-title">▶ EMAIL HEADER FORENSICS LAB</div>
+      <div class="topbar-sub">CYBERSECURITY TRAINING ENVIRONMENT: SIMULATED PHISHING SPECIMEN</div>
+    </div>
   </div>
   <div class="status-indicators">
     <div class="status-dot"><span class="dot green"></span>SANDBOX ACTIVE</div>
@@ -1080,9 +1145,9 @@
 <!-- LEGEND BAR -->
 <div class="legend-bar">
   <span class="legend-label">KEY:</span>
-  <div class="legend-item"><span class="legend-badge badge-red">● CRITICAL</span> Definite phishing indicator — click to investigate</div>
-  <div class="legend-item"><span class="legend-badge badge-orange">● WARNING</span> Suspicious — requires further analysis</div>
-  <div class="legend-item"><span class="legend-badge badge-green">● INFO</span> Notable — context-dependent</div>
+  <div class="legend-item"><span class="legend-badge badge-red">● CRITICAL</span> Definite phishing indicator: click to investigate</div>
+  <div class="legend-item"><span class="legend-badge badge-orange">● WARNING</span> Suspicious: requires further analysis</div>
+  <div class="legend-item"><span class="legend-badge badge-green">● INFO</span> Notable: context-dependent</div>
   <div class="progress-section">
     <span>FLAGS FOUND: <span id="flagCount">0</span>/<span id="flagTotal">0</span></span>
     <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
@@ -1096,7 +1161,7 @@
   <div class="left-panel">
     <div class="panel-header">
       <div class="panel-header-icon"></div>
-      <div class="panel-header-title">SPECIMEN: PHISHING EMAIL HEADER — CASE #2024-PH-0042</div>
+      <div class="panel-header-title">SPECIMEN: PHISHING EMAIL HEADER · CASE #2024-PH-0042</div>
     </div>
     <div class="tabs">
       <div class="tab active" onclick="switchTab('raw')">RAW HEADER</div>
@@ -1124,7 +1189,7 @@
         </div>
         <div class="meta-row">
           <span class="meta-key">SUBJECT:</span>
-          <span class="meta-val" style="color:var(--accent-orange)">⚠ URGENT: Your account has been suspended — Verify NOW</span>
+          <span class="meta-val" style="color:var(--accent-orange)">⚠ URGENT: Your account has been suspended - Verify NOW</span>
         </div>
         <div class="meta-row">
           <span class="meta-key">DATE:</span>
@@ -1135,7 +1200,7 @@
       <!-- Raw header block -->
       <div class="header-block">
         <div class="header-block-title">
-          <span>▸ FULL EMAIL HEADER — CLICK HIGHLIGHTED FIELDS TO INVESTIGATE</span>
+          <span>▸ FULL EMAIL HEADER: CLICK HIGHLIGHTED FIELDS TO INVESTIGATE</span>
           <span class="header-instructions">⚡ Interactive elements highlighted</span>
         </div>
         <div class="header-content" id="headerContent">
@@ -1172,7 +1237,7 @@
           </span>
 
           <span class="header-line flag-orange" onclick="showInfo('subject')" data-flag="subject">
-            <span class="flag-icon">🟠</span><span class="key-name">Subject:</span> <span class="value-warning">=?UTF-8?Q?=E2=9A=A0_URGENT:_Your_account_has_been_suspended_=E2=80=94_Verify_NOW?=</span>
+            <span class="flag-icon">🟠</span><span class="key-name">Subject:</span> <span class="value-warning">=?UTF-8?Q?=E2=9A=A0_URGENT:_Your_account_has_been_suspended_-_Verify_NOW?=</span>
           </span>
 
           <span class="header-line value-dim header-line" style="cursor:default; padding-left:9px;">
@@ -1222,7 +1287,7 @@
           </span>
 
           <span class="header-line value-dim" style="cursor:default; padding-left:9px;">
-            <span class="key-name">X-Google-DKIM-Signature:</span> <span class="value-dim">absent — not routed through Google</span>
+            <span class="key-name">X-Google-DKIM-Signature:</span> <span class="value-dim">absent: not routed through Google</span>
           </span>
 
         </div>
@@ -1232,7 +1297,7 @@
     <!-- ROUTING CHAIN TAB -->
     <div class="email-viewer routing-view" id="tab-routing">
       <div style="margin-bottom:16px; font-size:0.68rem; color:var(--text-dim); line-height:1.8; padding:10px; background:rgba(0,0,0,0.2); border-radius:4px; border-left:1px solid var(--accent-cyan);">
-        The <span style="color:var(--accent-cyan)">Received:</span> headers tell us each server that handled this email. Read from <strong style="color:var(--text-bright)">bottom to top</strong> — the bottom entry is where the email originated. Each hop should be a known, legitimate mail server. Unexpected servers are a major red flag.
+        The <span style="color:var(--accent-cyan)">Received:</span> headers tell us each server that handled this email. Read from <strong style="color:var(--text-bright)">bottom to top</strong>: the bottom entry is where the email originated. Each hop should be a known, legitimate mail server. Unexpected servers are a major red flag.
       </div>
       <div class="routing-chain">
 
@@ -1242,7 +1307,7 @@
             <div class="hop-line suspicious"></div>
           </div>
           <div class="hop-info">
-            <div class="hop-server" style="color:var(--accent-red)">185.220.101.55 — Unknown Origin</div>
+            <div class="hop-server" style="color:var(--accent-red)">185.220.101.55: Unknown Origin</div>
             <div class="hop-detail">
               IP belongs to a Tor exit node network (AS205100). No PTR record. No legitimate business association.<br>
               <span class="hop-flag badge-red">🔴 TOR EXIT NODE</span>
@@ -1257,7 +1322,7 @@
             <div class="hop-line normal"></div>
           </div>
           <div class="hop-info">
-            <div class="hop-server" style="color:var(--accent-orange)">smtp.anon-relay.biz — Anonymous Relay Service</div>
+            <div class="hop-server" style="color:var(--accent-orange)">smtp.anon-relay.biz: Anonymous Relay Service</div>
             <div class="hop-detail">
               Known bulletproof hosting provider. Frequently used by malicious actors to obscure origin. Registered 3 weeks ago.<br>
               <span class="hop-flag badge-red">🔴 BULLETPROOF HOST</span>
@@ -1272,9 +1337,9 @@
             <div class="hop-line normal"></div>
           </div>
           <div class="hop-info">
-            <div class="hop-server" style="color:var(--accent-orange)">mail.farmersmarket-widgets.com — Unrelated Third Party</div>
+            <div class="hop-server" style="color:var(--accent-orange)">mail.farmersmarket-widgets.com: Unrelated Third Party</div>
             <div class="hop-detail">
-              A legitimate-looking domain for a widget company — completely unrelated to banking. Likely a compromised server used as an open relay.<br>
+              A legitimate-looking domain for a widget company, completely unrelated to banking. Likely a compromised server used as an open relay.<br>
               <span class="hop-flag badge-red">🔴 DOMAIN MISMATCH</span>
               <span class="hop-flag badge-orange" style="margin-left:4px;">🟠 LIKELY COMPROMISED</span>
             </div>
@@ -1286,7 +1351,7 @@
             <div class="hop-node destination">✓</div>
           </div>
           <div class="hop-info">
-            <div class="hop-server" style="color:var(--accent-cyan)">mx.example.com.au — Recipient Mail Server</div>
+            <div class="hop-server" style="color:var(--accent-cyan)">mx.example.com.au: Recipient Mail Server</div>
             <div class="hop-detail">
               The recipient's mail server. This is where the email finally arrived. Note that the server did detect issues (see Auth Results tab), but still delivered the message because the DMARC policy was set to <em>none</em>.<br>
               <span class="hop-flag badge-green">🟢 LEGITIMATE MX RECORD</span>
@@ -1306,7 +1371,7 @@
     <!-- AUTH RESULTS TAB -->
     <div class="email-viewer auth-view" id="tab-auth">
       <div style="margin-bottom:16px; font-size:0.68rem; color:var(--text-dim); line-height:1.8; padding:10px; background:rgba(0,0,0,0.2); border-radius:4px; border-left:1px solid var(--accent-cyan);">
-        Email authentication protocols — <span style="color:var(--accent-cyan)">SPF</span>, <span style="color:var(--accent-cyan)">DKIM</span>, and <span style="color:var(--accent-cyan)">DMARC</span> — form a layered defence against spoofing. In this specimen, all three have failed, providing strong evidence of a forged sender.
+        Email authentication protocols (<span style="color:var(--accent-cyan)">SPF</span>, <span style="color:var(--accent-cyan)">DKIM</span>, and <span style="color:var(--accent-cyan)">DMARC</span>) form a layered defence against spoofing. In this specimen, all three have failed, providing strong evidence of a forged sender.
       </div>
 
       <div class="auth-result-card" onclick="toggleAuth(this)">
@@ -1318,7 +1383,7 @@
         <div class="auth-card-body">
           <div class="auth-raw">Received-SPF: fail (commbank-secure.net: domain does not designate 185.220.101.55 as permitted sender) client-ip=185.220.101.55; envelope-from=bounces@commbank-secure.net</div>
           <div class="auth-explanation">
-            SPF checks whether the sending server's IP address is listed as an authorised sender for the domain. The domain <strong style="color:var(--text-bright)">commbank-secure.net</strong> has an SPF record, but the IP address <strong style="color:var(--accent-red)">185.220.101.55</strong> is not listed in it — meaning this email was sent from an unauthorised server.
+            SPF checks whether the sending server's IP address is listed as an authorised sender for the domain. The domain <strong style="color:var(--text-bright)">commbank-secure.net</strong> has an SPF record, but the IP address <strong style="color:var(--accent-red)">185.220.101.55</strong> is not listed in it, meaning this email was sent from an unauthorised server.
           </div>
           <div class="auth-implication impl-danger">
             ⚠ The domain owner (if this were a real bank) never authorised this server to send email on their behalf. This is consistent with a spoofed sender address.
@@ -1335,10 +1400,10 @@
         <div class="auth-card-body">
           <div class="auth-raw">DKIM-Signature: v=1; a=rsa-sha256; d=commbank-secure.net; s=default; c=relaxed/relaxed; h=from:to:subject:date; bh=Xk3pzQ8...; b=FORGED_SIGNATURE_INVALID...</div>
           <div class="auth-explanation">
-            DKIM adds a cryptographic signature to emails. The receiving server verifies this signature against a public key published in DNS. Here, a DKIM signature header is present — but it cannot be verified. This means the signature is either forged, or the email was tampered with in transit.
+            DKIM adds a cryptographic signature to emails. The receiving server verifies this signature against a public key published in DNS. Here, a DKIM signature header is present, but it cannot be verified. This means the signature is either forged, or the email was tampered with in transit.
           </div>
           <div class="auth-implication impl-danger">
-            ⚠ A DKIM signature that fails verification is often worse than no signature at all — it suggests the attacker attempted to forge the header but lacks the private key to produce a valid signature.
+            ⚠ A DKIM signature that fails verification is often worse than no signature at all; it suggests the attacker attempted to forge the header but lacks the private key to produce a valid signature.
           </div>
         </div>
       </div>
@@ -1352,7 +1417,7 @@
         <div class="auth-card-body">
           <div class="auth-raw">Authentication-Results: mx.example.com.au; dmarc=fail (p=none sp=none dis=none) header.from=commbank-secure.net</div>
           <div class="auth-explanation">
-            DMARC ties SPF and DKIM together and tells receiving servers what to do when they fail. The <strong style="color:var(--accent-yellow)">p=none</strong> policy means the domain owner said: "do nothing if authentication fails — just monitor". This is a critical misconfiguration in real banking domains, but here the spoofed domain intentionally uses <em>none</em> to ensure delivery.
+            DMARC ties SPF and DKIM together and tells receiving servers what to do when they fail. The <strong style="color:var(--accent-yellow)">p=none</strong> policy means the domain owner said: "do nothing if authentication fails; just monitor". This is a critical misconfiguration in real banking domains, but here the spoofed domain intentionally uses <em>none</em> to ensure delivery.
           </div>
           <div class="auth-implication impl-warn">
             🟡 Despite all authentication failing, the email was still delivered because the DMARC policy is set to <em>none</em>. Real financial institutions should use <em>p=reject</em> to prevent exactly this attack.
@@ -1372,7 +1437,7 @@
             ARC preserves authentication results as email passes through intermediary servers (e.g. mailing lists or forwarding). Its absence here is not itself suspicious, but combined with the other failures, it confirms no trusted intermediary has vouched for this message.
           </div>
           <div class="auth-implication impl-ok">
-            🟢 Absence of ARC alone is not a red flag — most direct emails lack ARC headers.
+            🟢 Absence of ARC alone is not a red flag; most direct emails lack ARC headers.
           </div>
         </div>
       </div>
@@ -1380,7 +1445,7 @@
     </div><!-- end tab-auth -->
   </div><!-- end left-panel -->
 
-  <!-- RIGHT PANEL — NOTEPAD -->
+  <!-- RIGHT PANEL: NOTEPAD -->
   <div class="right-panel">
     <div class="notepad-header">
       <div class="notepad-title">▸ ANALYST NOTEPAD</div>
@@ -1453,13 +1518,13 @@
   </div>
   <div class="info-body">
     <div class="info-field">HEADER FIELD</div>
-    <div class="info-value" id="infoField">—</div>
+    <div class="info-value" id="infoField">-</div>
 
     <div class="info-field">WHAT THIS FIELD DOES</div>
-    <div class="info-explanation" id="infoExplain">—</div>
+    <div class="info-explanation" id="infoExplain">-</div>
 
     <div class="info-field">WHY THIS IS SUSPICIOUS</div>
-    <div class="info-what-look" id="infoWhy">—</div>
+    <div class="info-what-look" id="infoWhy">-</div>
 
     <button class="info-add-note" onclick="addNoteFromPanel()">+ ADD TO ANALYST NOTES</button>
   </div>
@@ -1476,7 +1541,7 @@ const flagData = {
     severity: 'WARNING',
     title: 'Unexpected Receiving Server',
     field: 'Received: from mail.farmersmarket-widgets.com (195.178.110.92)',
-    explain: 'The <strong>Received:</strong> header is added by each mail server that handles an email. This entry shows the email passed through a server belonging to a widget company — completely unrelated to banking. Legitimate bank emails would only pass through the bank\'s own mail infrastructure.',
+    explain: 'The <strong>Received:</strong> header is added by each mail server that handles an email. This entry shows the email passed through a server belonging to a widget company, completely unrelated to banking. Legitimate bank emails would only pass through the bank\'s own mail infrastructure.',
     why: '⚡ A bank email should never be routed through a third-party commercial website\'s mail server. This strongly suggests a compromised server being used as an open relay to disguise the email\'s true origin.',
     chipId: 'chip-received1',
     noteText: 'SUSPICIOUS RELAY: Email routed through unrelated server mail.farmersmarket-widgets.com (195.178.110.92). Suggests compromised server used as open relay.'
@@ -1485,16 +1550,16 @@ const flagData = {
     severity: 'CRITICAL',
     title: 'Anonymous Mail Relay Service',
     field: 'Received: from smtp.anon-relay.biz (unknown [45.142.212.77])',
-    explain: 'This hop shows the email passed through a known anonymous relay service. The term "unknown" in brackets means the server\'s hostname couldn\'t be verified via reverse DNS — a common indicator of deliberately obscured infrastructure.',
+    explain: 'This hop shows the email passed through a known anonymous relay service. The term "unknown" in brackets means the server\'s hostname couldn\'t be verified via reverse DNS, a common indicator of deliberately obscured infrastructure.',
     why: '⚡ Bulletproof hosting providers and anonymous relay services are routinely used by phishing actors to hide the true origin of emails and evade takedowns. The domain <strong>anon-relay.biz</strong> was registered only 3 weeks before this email was sent.',
     chipId: 'chip-received2',
-    noteText: 'ANON RELAY: smtp.anon-relay.biz (45.142.212.77) — bulletproof hosting, domain registered 3 weeks prior. No legitimate business uses such infrastructure.'
+    noteText: 'ANON RELAY: smtp.anon-relay.biz (45.142.212.77); bulletproof hosting, domain registered 3 weeks prior. No legitimate business uses such infrastructure.'
   },
   received3: {
     severity: 'CRITICAL',
     title: 'Tor Exit Node Origin IP',
     field: 'Received: from [185.220.101.55] (185.220.101.55)',
-    explain: 'This is the first hop — the origin point of the email. The IP address <strong>185.220.101.55</strong> is a known Tor exit node (belonging to AS205100, a Tor relay network). The attacker routed their email through the Tor anonymity network before sending.',
+    explain: 'This is the first hop: the origin point of the email. The IP address <strong>185.220.101.55</strong> is a known Tor exit node (belonging to AS205100, a Tor relay network). The attacker routed their email through the Tor anonymity network before sending.',
     why: '⚡ Tor exit nodes are used to anonymise internet traffic. Sending email via Tor is almost exclusively associated with malicious activity as it prevents attribution. This IP also has no reverse DNS (PTR) record, meaning it\'s not associated with any mail server hostname.',
     chipId: 'chip-received3',
     noteText: 'TOR EXIT NODE: Origin IP 185.220.101.55 is a known Tor exit node (AS205100). No PTR record. Attacker using Tor to anonymise origin.'
@@ -1503,10 +1568,10 @@ const flagData = {
     severity: 'CRITICAL',
     title: 'Spoofed Sender Domain',
     field: 'From: "Commonwealth Bank" <security-alert@commbank-secure.net>',
-    explain: 'The <strong>From:</strong> header is what your email client displays to the user. Here, the display name is set to "Commonwealth Bank" to appear legitimate, but the actual email address uses the domain <strong>commbank-secure.net</strong> — not <strong>commbank.com.au</strong>, which is the real domain.',
+    explain: 'The <strong>From:</strong> header is what your email client displays to the user. Here, the display name is set to "Commonwealth Bank" to appear legitimate, but the actual email address uses the domain <strong>commbank-secure.net</strong>, not <strong>commbank.com.au</strong>, which is the real domain.',
     why: '⚡ This is domain spoofing. The domain commbank-secure.net is designed to look official but is completely separate from the real bank. Key pattern: adding words like "secure", "alert", "verify" to a legitimate-sounding name. Always check the actual domain after the @ symbol, not just the display name.',
     chipId: 'chip-from',
-    noteText: 'SPOOFED DOMAIN: Display name "Commonwealth Bank" but actual domain is commbank-secure.net — not commbank.com.au. Classic lookalike domain attack.'
+    noteText: 'SPOOFED DOMAIN: Display name "Commonwealth Bank" but actual domain is commbank-secure.net, not commbank.com.au. Classic lookalike domain attack.'
   },
   replyto: {
     severity: 'CRITICAL',
@@ -1515,12 +1580,12 @@ const flagData = {
     explain: 'The <strong>Reply-To:</strong> header redirects any reply to a different address than the From address. Here, replies would go to a <strong>.ru</strong> (Russian) domain address, not to the spoofed bank domain. This allows the attacker to receive responses even if the sending domain is eventually blocked.',
     why: '⚡ A Reply-To address on a different domain to the From address is a major red flag. A real bank would never send from commbank-secure.net and have you reply to gmail-accts.ru. The .ru TLD also points to infrastructure outside Australian jurisdiction.',
     chipId: 'chip-replyto',
-    noteText: 'REPLY-TO MISMATCH: Replies redirected to support.help@gmail-accts.ru — .ru TLD, different domain to From address. Attacker harvesting replies via separate infrastructure.'
+    noteText: 'REPLY-TO MISMATCH: Replies redirected to support.help@gmail-accts.ru (.ru TLD, different domain to From address). Attacker harvesting replies via separate infrastructure.'
   },
   subject: {
     severity: 'WARNING',
     title: 'Urgency & Fear Language in Subject',
-    field: 'Subject: ⚠ URGENT: Your account has been suspended — Verify NOW',
+    field: 'Subject: ⚠ URGENT: Your account has been suspended - Verify NOW',
     explain: 'The <strong>Subject:</strong> header here uses multiple social engineering techniques: an emoji to grab attention, the word "URGENT" in caps, mention of account suspension (fear trigger), and "NOW" creating time pressure. The subject is also encoded in UTF-8 Quoted-Printable format, which can sometimes be used to obscure the content from spam filters.',
     why: '⚡ Urgency and fear are the primary emotional levers used in phishing. Legitimate banks rarely use ALL CAPS or emoji in subject lines, and would never threaten immediate suspension without prior communication. The goal is to make you act before you think.',
     chipId: 'chip-subject',
@@ -1530,7 +1595,7 @@ const flagData = {
     severity: 'WARNING',
     title: 'Suspicious Message-ID Origin',
     field: 'Message-ID: <20240415031742.abc123@smtp.anon-relay.biz>',
-    explain: 'The <strong>Message-ID:</strong> header is a unique identifier assigned by the sending mail server. It should contain the domain of the server that generated it. Here, the Message-ID shows the domain <strong>smtp.anon-relay.biz</strong> — the anonymous relay service — not the claimed sender domain.',
+    explain: 'The <strong>Message-ID:</strong> header is a unique identifier assigned by the sending mail server. It should contain the domain of the server that generated it. Here, the Message-ID shows the domain <strong>smtp.anon-relay.biz</strong> (the anonymous relay service), not the claimed sender domain.',
     why: '⚡ If this were a legitimate CommBank email, the Message-ID would contain commbank.com.au or a related domain. The anon-relay.biz domain in the Message-ID confirms the email was generated on the relay infrastructure, not by the purported sender.',
     chipId: 'chip-msgid',
     noteText: 'MSG-ID MISMATCH: Message-ID domain (smtp.anon-relay.biz) does not match From domain (commbank-secure.net). Confirms email generated on relay infrastructure.'
@@ -1540,7 +1605,7 @@ const flagData = {
     title: 'SPF Authentication Failure',
     field: 'Received-SPF: fail (commbank-secure.net: domain does not designate 185.220.101.55 as permitted sender)',
     explain: '<strong>SPF (Sender Policy Framework)</strong> allows domain owners to publish a list of IP addresses authorised to send email for their domain. The receiving server checks whether the sending IP is on that list. Here, the IP <strong>185.220.101.55</strong> is not in the SPF record for commbank-secure.net.',
-    why: '⚡ SPF failure means the email was sent from an unauthorised server. Even though the spoofed domain commbank-secure.net exists, its owner did not authorise this IP to send on their behalf — pointing to the attacker using their own infrastructure to impersonate the domain.',
+    why: '⚡ SPF failure means the email was sent from an unauthorised server. Even though the spoofed domain commbank-secure.net exists, its owner did not authorise this IP to send on their behalf, pointing to the attacker using their own infrastructure to impersonate the domain.',
     chipId: 'chip-spf',
     noteText: 'SPF FAIL: Sending IP 185.220.101.55 not authorised in commbank-secure.net SPF record. Email dispatched from unauthorised infrastructure.'
   },
@@ -1555,43 +1620,43 @@ const flagData = {
   },
   dmarc: {
     severity: 'CRITICAL',
-    title: 'DMARC Failure — All Auth Checks Failed',
+    title: 'DMARC Failure: All Auth Checks Failed',
     field: 'Authentication-Results: dmarc=fail (policy=none) spf=fail dkim=fail',
-    explain: '<strong>DMARC (Domain-based Message Authentication, Reporting and Conformance)</strong> ties SPF and DKIM together. It requires at least one to pass and for the From domain to align. Here, both SPF and DKIM have failed, so DMARC fails too. The critical detail is <strong>policy=none</strong> — this means the receiving server was instructed to take no action on failure, just report.',
-    why: '⚡ Three authentication systems all failed simultaneously — this is overwhelming evidence of a spoofed email. The p=none DMARC policy is the only reason this email reached the inbox at all. Real banking institutions use p=reject to ensure spoofed emails are blocked outright. This domain was likely set up by the attacker specifically for this campaign.',
+    explain: '<strong>DMARC (Domain-based Message Authentication, Reporting and Conformance)</strong> ties SPF and DKIM together. It requires at least one to pass and for the From domain to align. Here, both SPF and DKIM have failed, so DMARC fails too. The critical detail is <strong>policy=none</strong>: this means the receiving server was instructed to take no action on failure, just report.',
+    why: '⚡ Three authentication systems all failed simultaneously; this is overwhelming evidence of a spoofed email. The p=none DMARC policy is the only reason this email reached the inbox at all. Real banking institutions use p=reject to ensure spoofed emails are blocked outright. This domain was likely set up by the attacker specifically for this campaign.',
     chipId: 'chip-dmarc',
     noteText: 'DMARC FAIL: SPF+DKIM+DMARC all failed. p=none policy allowed delivery despite total auth failure. Domain appears attacker-controlled.'
   },
   xmailer: {
     severity: 'WARNING',
-    title: 'PHPMailer — Automated Sending Script',
+    title: 'PHPMailer: Automated Sending Script',
     field: 'X-Mailer: PHPMailer 6.1.4',
     explain: 'The <strong>X-Mailer:</strong> header identifies the software used to compose and send the email. <strong>PHPMailer</strong> is a popular open-source PHP library used to send email programmatically from web servers and scripts. While it has legitimate uses, it is also frequently used in mass phishing campaigns.',
-    why: '⚡ A large bank would use enterprise email infrastructure (Microsoft Exchange, Salesforce Marketing Cloud, etc.) — not a PHP script. PHPMailer appearing in a bank notification email suggests automated bulk sending via a compromised web server or attacker-controlled hosting.',
+    why: '⚡ A large bank would use enterprise email infrastructure (Microsoft Exchange, Salesforce Marketing Cloud, etc.), not a PHP script. PHPMailer appearing in a bank notification email suggests automated bulk sending via a compromised web server or attacker-controlled hosting.',
     chipId: 'chip-xmailer',
-    noteText: 'PHPMAILEER: X-Mailer shows PHPMailer 6.1.4 — scripted bulk email sender. Inconsistent with enterprise banking email infrastructure.'
+    noteText: 'PHPMAILER: X-Mailer shows PHPMailer 6.1.4, a scripted bulk email sender. Inconsistent with enterprise banking email infrastructure.'
   },
   xorigip: {
     severity: 'WARNING',
-    title: 'Originating IP — Tor Exit Node Confirmed',
+    title: 'Originating IP: Tor Exit Node Confirmed',
     field: 'X-Originating-IP: 185.220.101.55',
-    explain: 'The <strong>X-Originating-IP:</strong> header is sometimes added by mail servers to record the IP of the machine that submitted the email. This confirms the origin IP as <strong>185.220.101.55</strong> — the same Tor exit node identified in the Received headers.',
+    explain: 'The <strong>X-Originating-IP:</strong> header is sometimes added by mail servers to record the IP of the machine that submitted the email. This confirms the origin IP as <strong>185.220.101.55</strong>, the same Tor exit node identified in the Received headers.',
     why: '⚡ Corroboration of the Tor exit node origin across multiple header fields strengthens confidence in the attribution. Cross-reference with threat intelligence databases to confirm this IP\'s status and any associated campaigns.',
     chipId: 'chip-xorigip',
-    noteText: 'ORIGIN IP: X-Originating-IP confirms 185.220.101.55 — Tor exit node. Corroborates Received header analysis. Check threat intel databases for campaign association.'
+    noteText: 'ORIGIN IP: X-Originating-IP confirms 185.220.101.55 (Tor exit node). Corroborates Received header analysis. Check threat intel databases for campaign association.'
   },
   xspam: {
     severity: 'WARNING',
-    title: 'High Spam Score — Multiple Triggers',
+    title: 'High Spam Score: Multiple Triggers',
     field: 'X-Spam-Status: Yes, score=7.8; tests=BAYES_99,SPOOFED_DOMAIN,MISSING_MID,URIBL_BLOCKED',
     explain: 'The <strong>X-Spam-Status:</strong> header shows the result of SpamAssassin (or similar) analysis. A score of <strong>7.8</strong> well exceeds the 5.0 threshold. The triggered tests are particularly revealing: BAYES_99 (Bayesian filter 99% confident it\'s spam), SPOOFED_DOMAIN (domain mismatch detected), and URIBL_BLOCKED (links in the body are on URL blocklists).',
-    why: '⚡ This header tells us the receiving server\'s own automated systems flagged this as spam. However, it was still delivered — possibly to a junk folder, or if spam filtering was set to tag-only mode. The URIBL_BLOCKED trigger is particularly important: it indicates the links inside the email body are known phishing URLs.',
+    why: '⚡ This header tells us the receiving server\'s own automated systems flagged this as spam. However, it was still delivered, possibly to a junk folder, or if spam filtering was set to tag-only mode. The URIBL_BLOCKED trigger is particularly important: it indicates the links inside the email body are known phishing URLs.',
     chipId: 'chip-xspam',
-    noteText: 'SPAM SCORE 7.8: BAYES_99 + SPOOFED_DOMAIN + URIBL_BLOCKED triggered. Links in body on URL blocklists — check body for phishing URLs.'
+    noteText: 'SPAM SCORE 7.8: BAYES_99 + SPOOFED_DOMAIN + URIBL_BLOCKED triggered. Links in body on URL blocklists; check body for phishing URLs.'
   },
   mimeversion: {
     severity: 'INFO',
-    title: 'MIME Version — Standard',
+    title: 'MIME Version: Standard',
     field: 'MIME-Version: 1.0',
     explain: '<strong>MIME (Multipurpose Internet Mail Extensions)</strong> version 1.0 is the standard that allows email to carry non-text content: HTML formatting, images, and attachments. MIME-Version: 1.0 is normal and present in virtually all modern email.',
     why: '✅ This field alone is not suspicious. However, it tells us the email uses MIME encoding, which means it likely contains an HTML body (for visual formatting) and possibly attachments. The Content-Type field will tell us more about the structure.',
@@ -1600,9 +1665,9 @@ const flagData = {
   },
   contenttype: {
     severity: 'INFO',
-    title: 'Content-Type — Multipart/Mixed',
+    title: 'Content-Type: Multipart/Mixed',
     field: 'Content-Type: multipart/mixed; boundary="000000000000abc123def456"',
-    explain: '<strong>multipart/mixed</strong> means the email contains multiple parts — typically a plain text version, an HTML version, and potentially attachments. The boundary string is used to separate these parts in the raw email data. This structure allows the email to include both a readable HTML body and file attachments.',
+    explain: '<strong>multipart/mixed</strong> means the email contains multiple parts: typically a plain text version, an HTML version, and potentially attachments. The boundary string is used to separate these parts in the raw email data. This structure allows the email to include both a readable HTML body and file attachments.',
     why: '⚡ multipart/mixed is common in phishing emails because it allows attackers to include: (1) a convincing HTML page impersonating a bank, (2) a malicious attachment (PDF, Office document, or ZIP), and (3) a plain text fallback. The boundary value itself looks auto-generated, consistent with PHPMailer output.',
     chipId: 'chip-contenttype',
     noteText: 'MULTIPART/MIXED: Email structure suggests HTML body + possible attachments. Investigate email body for spoofed bank page and attachments for malware payload.'
@@ -1748,19 +1813,19 @@ function renderNotes() {
   area.innerHTML = '';
   notes.forEach(note => {
     const now = new Date().toLocaleTimeString('en-AU', {hour:'2-digit', minute:'2-digit'});
-    const colors = {
+    const colours = {
       CRITICAL: 'var(--accent-red)',
       WARNING: 'var(--accent-orange)',
       INFO: 'var(--accent-green)',
       MANUAL: 'var(--accent-cyan)'
     };
-    const color = colors[note.severity] || 'var(--text-dim)';
+    const colour = colours[note.severity] || 'var(--text-dim)';
     const div = document.createElement('div');
     div.className = 'note-entry';
-    div.style.borderLeft = '2px solid ' + color;
+    div.style.borderLeft = '2px solid ' + colour;
     div.innerHTML = `
       <div class="note-timestamp">⏱ ${now}</div>
-      <div class="note-flag-label" style="color:${color}">[${note.severity}] ${note.title}</div>
+      <div class="note-flag-label" style="color:${colour}">[${note.severity}] ${note.title}</div>
       <div class="note-content">${note.content}</div>
       <span class="note-delete" onclick="deleteNote(${note.id})">✕</span>
     `;
@@ -1826,7 +1891,7 @@ function updateScore() {
     verdict.style.background = 'rgba(255,140,66,0.1)';
     verdict.style.border = '1px solid rgba(255,140,66,0.3)';
   } else if (threatPct >= 25) {
-    verdict.textContent = '🟡 SUSPICIOUS — CONTINUE ANALYSIS';
+    verdict.textContent = '🟡 SUSPICIOUS: CONTINUE ANALYSIS';
     verdict.style.color = 'var(--accent-yellow)';
     verdict.style.background = 'rgba(255,209,102,0.08)';
     verdict.style.border = '1px solid rgba(255,209,102,0.3)';

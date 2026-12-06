@@ -25,6 +25,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0c">
 <!-- /social -->
+<meta name="description" content="Interactive IT help desk ticket simulator: ask diagnostic questions against a 60-minute SLA clock, identify HTTP and DNS faults, choose the right fix and write professional ticket notes.">
 <title>Help Desk Ticket Simulator - IT Vocational Training</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -61,6 +62,26 @@
   }
 
   .container { max-width: 820px; margin: 0 auto; }
+
+  .top-nav {
+    display: flex;
+    align-items: center;
+    margin-bottom: 1.25rem;
+  }
+  .back-link {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.76rem;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+    text-decoration: none;
+    padding: 0.45rem 0.85rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--bg-elev);
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .back-link:hover { border-color: var(--accent); background: var(--bg-card); }
+  .back-link:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
   header { text-align: center; margin-bottom: 2rem; }
 
@@ -449,6 +470,9 @@
     .panel { padding: 1.25rem; }
     .kb-drawer { width: 280px; }
   }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
 </style>
 </head>
 <body>
@@ -457,7 +481,7 @@
 <button class="kb-toggle hidden" id="kb-toggle">Knowledge Base</button>
 <aside class="kb-drawer" id="kb-drawer">
   <h3>Knowledge Base</h3>
-  <div class="kb-cost-note">// Opening this costs 3 min of ticket time. Real techs look things up; it just takes time.</div>
+  <div class="kb-cost-note" id="kb-cost-note">// Opening this costs 3 min once per ticket. Real techs look things up; it just takes time.</div>
   <div class="kb-entry"><span class="kb-code">400</span> Bad Request; malformed request, often corrupt cookies. Incognito test isolates it.</div>
   <div class="kb-entry"><span class="kb-code">401</span> Unauthorised; no valid credentials. "Who are you?" Expired sessions, expired passwords.</div>
   <div class="kb-entry"><span class="kb-code">403</span> Forbidden; authenticated but not permitted. "I know you, still no." Group and role problem.</div>
@@ -473,6 +497,9 @@
 </aside>
 
 <div class="container">
+  <nav class="top-nav" aria-label="Catalogue navigation">
+    <a class="back-link" href="/simulations/#it-cyber">&larr; Simulation Catalogue</a>
+  </nav>
   <header>
     <div class="eyebrow">// IT Vocational Training • Module 01</div>
     <h1>Help Desk <span>Ticket Simulator</span></h1>
@@ -488,7 +515,7 @@
         <div class="rule-row"><span class="rule-num">02</span><p><strong>Ask diagnostic questions</strong> (5 min each). Some are useful, some are dead ends. Efficient techs ask fewer, better questions.</p></div>
         <div class="rule-row"><span class="rule-num">03</span><p><strong>Diagnose the error</strong>, then <strong>choose the right action</strong>. Wrong calls cost time and points.</p></div>
         <div class="rule-row"><span class="rule-num">04</span><p><strong>Write the ticket note.</strong> The next tech has to pick up where you left off. Good notes are scored.</p></div>
-        <div class="rule-row"><span class="rule-num">05</span><p><strong>The Knowledge Base</strong> (side tab) is always available; peeking costs 3 minutes, just like real life.</p></div>
+        <div class="rule-row"><span class="rule-num">05</span><p><strong>The Knowledge Base</strong> (side tab) is always available; opening it costs 3 minutes once per ticket.</p></div>
         <div class="rule-row"><span class="rule-num">06</span><p>Leftover SLA time converts to an <strong>efficiency bonus</strong>. Breach the SLA and you lose points.</p></div>
       </div>
       <button class="btn btn-primary" id="btn-start" style="max-width:280px;margin:0 auto;">Start Shift →</button>
@@ -595,6 +622,7 @@ window.addEventListener('resize', sizeCanvas);
 const confettiColors = ['#64d2ff', '#c084fc', '#4ade80', '#fbbf24', '#f87171', '#60a5fa', '#ffffff'];
 
 function launchConfetti() {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   const origins = [
     { x: 0, y: window.innerHeight, angleBase: -60 },
     { x: window.innerWidth, y: window.innerHeight, angleBase: -120 }
@@ -642,7 +670,7 @@ function animateConfetti() {
 const tickets = [
   {
     id: 'INC-2041', priority: 'P3', channel: 'via phone',
-    from: '— Priya, People & Culture',
+    from: 'Priya, People & Culture',
     message: "I'm trying to open the People & Culture intranet page and it just says I don't have permission to view it. My email and everything else works fine.",
     questions: [
       { q: "Can a teammate open the same link?", a: "Yes, my colleague opened it straight away on her machine.", relevant: true },
@@ -672,7 +700,7 @@ const tickets = [
   },
   {
     id: 'INC-2044', priority: 'P3', channel: 'via chat',
-    from: '— Marcus, Finance',
+    from: 'Marcus, Finance',
     message: "I've just come back from four weeks of leave and the finance portal keeps bouncing me back to the sign-in page. I'm sure I'm typing my password right.",
     questions: [
       { q: "Do you see any message when the sign-in fails?", a: "It says my credentials are invalid or expired.", relevant: true },
@@ -702,7 +730,7 @@ const tickets = [
   },
   {
     id: 'INC-2049', priority: 'P3', channel: 'via phone',
-    from: '— Jade, Rostering',
+    from: 'Jade, Rostering',
     message: "One website I use for rostering shows 'Bad Request' every single time I open it. Every other site works fine. It started yesterday afternoon.",
     questions: [
       { q: "Does it work in a private or incognito window?", a: "Hang on... yes! It works in a private window.", relevant: true },
@@ -732,7 +760,7 @@ const tickets = [
   },
   {
     id: 'INC-2052', priority: 'P3', channel: 'via email',
-    from: '— Tom, Field Services',
+    from: 'Tom, Field Services',
     message: "The leave application form link on our team page says 'page not found'. It definitely worked last month, the whole team uses it.",
     questions: [
       { q: "Is the whole team getting the same error, or just you?", a: "Everyone. Three of us tried this morning.", relevant: true },
@@ -762,7 +790,7 @@ const tickets = [
   },
   {
     id: 'INC-2056', priority: 'P2', channel: 'via phone',
-    from: '— Leanne, Payroll',
+    from: 'Leanne, Payroll',
     message: "The HR portal is showing 'Service Unavailable, please try again later'. I need to submit the timesheet batch today or people don't get paid.",
     questions: [
       { q: "Check the IT change calendar for scheduled work", a: "There's a scheduled maintenance window for the HR portal, running until 2:00 pm today.", relevant: true },
@@ -792,7 +820,7 @@ const tickets = [
   },
   {
     id: 'INC-2060', priority: 'P1', channel: 'multiple tickets',
-    from: '— Claims team, all offices',
+    from: 'Claims team, all offices',
     message: "Everyone in the claims department is getting 'Bad Gateway' on the claims system since 8 am. All three offices. Nobody can process anything.",
     questions: [
       { q: "Was anything deployed or changed overnight?", a: "Release 4.2 of the claims system deployed at 11 pm last night.", relevant: true },
@@ -822,7 +850,7 @@ const tickets = [
   },
   {
     id: 'INC-2063', priority: 'P3', channel: 'via chat',
-    from: '— Dana, Procurement',
+    from: 'Dana, Procurement',
     message: "I can't open the new supplier portal we signed up to last week. The browser just says the site can't be reached. Google and everything else works fine.",
     questions: [
       { q: "What's the exact message in the browser?", a: "'Server IP address could not be found', and something like DNS_PROBE_FINISHED_NXDOMAIN.", relevant: true },
@@ -852,7 +880,7 @@ const tickets = [
   },
   {
     id: 'INC-2067', priority: 'P3', channel: 'via chat',
-    from: '— Ravi, Integrations Developer',
+    from: 'Ravi, Integrations Developer',
     message: "My integration script has run happily for months, but since this morning every call to the vendor API starts failing after about a minute of running. The vendor says nothing is wrong on their end.",
     questions: [
       { q: "What exact response is the API returning when it fails?", a: "HTTP 429, with a Retry-After: 60 header.", relevant: true },
@@ -898,6 +926,7 @@ let actionAttempts = 0;
 let ticketPoints = { diagnosis: 0, action: 0, note: 0, bonus: 0, penalty: 0 };
 let ticketResults = [];
 let slaBreached = false;
+let kbOpenedForTicket = false;
 
 // ================= ELEMENTS =================
 const el = id => document.getElementById(id);
@@ -918,6 +947,11 @@ function loadTicket() {
   diagnosisAttempts = 0;
   actionAttempts = 0;
   slaBreached = false;
+  kbOpenedForTicket = false;
+  el('kb-drawer').classList.remove('open');
+  if (el('kb-cost-note')) {
+    el('kb-cost-note').textContent = '// Opening this costs 3 min once per ticket. Real techs look things up; it just takes time.';
+  }
   ticketPoints = { diagnosis: 0, action: 0, note: 0, bonus: 0, penalty: 0 };
 
   el('stat-ticket').textContent = (ticketIndex + 1) + ' / ' + tickets.length;
@@ -1169,10 +1203,17 @@ function updateSLA() {
 }
 
 // ================= KNOWLEDGE BASE =================
-el('kb-toggle').addEventListener('click', () => {
+function openKB() {
   el('kb-drawer').classList.add('open');
-  spendTime(KB_COST);
-});
+  if (!kbOpenedForTicket) {
+    kbOpenedForTicket = true;
+    spendTime(KB_COST);
+  }
+  if (el('kb-cost-note')) {
+    el('kb-cost-note').textContent = '// 3 min deducted for this ticket; re-opening on the same ticket is free.';
+  }
+}
+el('kb-toggle').addEventListener('click', openKB);
 el('kb-close').addEventListener('click', () => el('kb-drawer').classList.remove('open'));
 
 // ================= RESULTS =================

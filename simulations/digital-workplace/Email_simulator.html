@@ -25,6 +25,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta name="theme-color" content="#0a0a0c">
 <!-- /social -->
+<meta name="description" content="Interactive workplace Outlook email simulator: practise professional replies, signatures, attachments, folders, and spotting phishing versus genuine internal mail.">
 <title>Email Simulator</title>
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -75,8 +76,15 @@ body.high-contrast {
 
 .a11y-bar {
   background: var(--surface); border-bottom: 1px solid var(--border);
-  padding: 6px 16px; display: flex; align-items: center; gap: 14px; flex-shrink: 0;
+  padding: 6px 16px; display: flex; align-items: center; gap: 14px; flex-shrink: 0; flex-wrap: wrap;
 }
+.back-link {
+  font-size: var(--fs-xs); font-weight: 600; color: var(--blue); text-decoration: none;
+  padding: 3px 10px; border: 1px solid var(--border); border-radius: 4px; background: var(--ribbon-bg);
+  white-space: nowrap;
+}
+.back-link:hover { background: var(--blue-light); border-color: var(--blue); }
+.back-link:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
 .a11y-bar label { font-size: var(--fs-xs); color: var(--text-muted); display: flex; align-items: center; gap: 4px; cursor: pointer; }
 .a11y-bar input[type="checkbox"] { width: 16px; height: 16px; }
 .a11y-title { font-weight: 600; font-size: var(--fs-xs); margin-right: 6px; }
@@ -199,15 +207,34 @@ body.high-contrast .msg-item:hover { background: #222; }
 .msg-importance { color: var(--red); font-size: 14px; margin-right: 4px; }
 .msg-empty { padding: 30px; text-align: center; color: var(--text-muted); font-size: var(--fs-sm); }
 
-/* External tag */
+/* External & Reported tags / Diagnostic banners */
 .external-tag {
   display: inline-block; font-size: 10px; font-weight: 700;
   background: var(--ext-bg); color: var(--ext-text); border: 1px solid var(--ext-border);
   border-radius: 3px; padding: 0 5px; line-height: 16px; white-space: nowrap;
 }
+.reported-tag {
+  display: inline-block; font-size: 10px; font-weight: 700;
+  background: var(--green-light); color: var(--green); border: 1px solid var(--green);
+  border-radius: 3px; padding: 0 5px; line-height: 16px; white-space: nowrap;
+}
 .external-banner {
   background: var(--ext-bg); border-bottom: 1px solid var(--ext-border); color: var(--ext-text);
   padding: 8px 20px; font-size: var(--fs-xs); display: flex; align-items: center; gap: 8px;
+}
+.diag-banner {
+  padding: 10px 20px; font-size: var(--fs-xs); line-height: 1.5;
+  display: flex; align-items: flex-start; gap: 10px; border-bottom: 1px solid var(--border);
+}
+.diag-banner.legit {
+  background: var(--blue-light); border-bottom-color: var(--blue); color: var(--text);
+}
+.diag-banner.phish {
+  background: var(--green-light); border-bottom-color: var(--green); color: var(--text);
+}
+.diag-banner .diag-close {
+  margin-left: auto; background: none; border: none; color: var(--text-muted);
+  cursor: pointer; font-size: 14px; padding: 0 4px; line-height: 1;
 }
 
 /* Reading pane */
@@ -393,7 +420,7 @@ body.high-contrast .compose-attachment-bar { background: #222; }
 }
 .sig-saved-msg.show { display: block; }
 
-/* New folder dialog */
+/* New folder dialogue */
 .folder-dialog-box {
   background: var(--surface); border-radius: 8px; padding: 24px;
   box-shadow: 0 8px 32px rgba(0,0,0,0.3); width: 360px; max-width: 90vw;
@@ -519,6 +546,7 @@ body.high-contrast .sim-reply-btn { color: #FFD54F; border-color: #FFD54F; }
 
 <!-- A11y bar -->
 <div class="a11y-bar">
+  <a class="back-link" href="/simulations/#digital-workplace">&larr; Back to catalogue</a>
   <span class="a11y-title">Accessibility:</span>
   <label><input type="checkbox" id="toggleLargeText"> Larger Text</label>
   <label><input type="checkbox" id="toggleHighContrast"> High Contrast</label>
@@ -528,7 +556,7 @@ body.high-contrast .sim-reply-btn { color: #FFD54F; border-color: #FFD54F; }
 <!-- Title bar -->
 <div class="title-bar">
   <div class="title-dots"><div class="title-dot"></div><div class="title-dot"></div><div class="title-dot"></div></div>
-  <div class="title-bar-text">📧 Outlook — NT Community Services — Training Simulation</div>
+  <div class="title-bar-text">📧 Outlook: NT Community Services (Training Simulation)</div>
   <div style="width:60px;"></div>
 </div>
 
@@ -553,7 +581,7 @@ body.high-contrast .sim-reply-btn { color: #FFD54F; border-color: #FFD54F; }
     </button>
   </div>
   <div class="ribbon-group">
-    <button class="r-btn" onclick="toggleCopilot()" title="Copilot (AI Assist — simulated)">
+    <button class="r-btn" onclick="toggleCopilot()" title="Copilot (AI Assist, simulated)">
       <div class="r-icon"><svg width="20" height="20" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#0078D4" d="M12 1.5l2.1 6.6a2 2 0 001.3 1.3l6.6 2.1-6.6 2.1a2 2 0 00-1.3 1.3L12 21.5l-2.1-6.6a2 2 0 00-1.3-1.3L2 11.5l6.6-2.1a2 2 0 001.3-1.3L12 1.5z"/><path fill="#4FC3F7" d="M19.5 15.5l.9 2.6 2.6.9-2.6.9-.9 2.6-.9-2.6-2.6-.9 2.6-.9.9-2.6z"/></svg></div>
       <div class="r-label">Copilot</div>
     </button>
@@ -588,7 +616,7 @@ body.high-contrast .sim-reply-btn { color: #FFD54F; border-color: #FFD54F; }
   <!-- Copilot Panel -->
   <div class="copilot-panel" id="copilotPanel">
     <h3><svg width="16" height="16" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#0078D4" d="M12 1.5l2.1 6.6a2 2 0 001.3 1.3l6.6 2.1-6.6 2.1a2 2 0 00-1.3 1.3L12 21.5l-2.1-6.6a2 2 0 00-1.3-1.3L2 11.5l6.6-2.1a2 2 0 001.3-1.3L12 1.5z"/></svg> Draft with Copilot</h3>
-    <div class="cp-note">Tell Copilot what your email is about and it will start a professional draft for you. <strong>This is a training simulation</strong> — it uses ready-made templates, not real AI. Always read the draft and change it so it sounds like you.</div>
+    <div class="cp-note">Tell Copilot what your email is about and it will start a professional draft for you. <strong>This is a training simulation</strong>: it uses ready-made templates, not real AI. Always read the draft and change it so it sounds like you.</div>
     <textarea class="copilot-input" id="copilotInput" placeholder="e.g. reply to my supervisor about a meeting time"></textarea>
     <button class="copilot-draft-btn" onclick="copilotDraft()">✨ Draft it for me</button>
     <div class="copilot-examples">
@@ -618,12 +646,12 @@ body.high-contrast .sim-reply-btn { color: #FFD54F; border-color: #FFD54F; }
       <button class="r-btn" onclick="toggleCopilot()" title="Copilot (simulated)"><div class="r-icon"><svg width="18" height="18" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><path fill="#0078D4" d="M12 1.5l2.1 6.6a2 2 0 001.3 1.3l6.6 2.1-6.6 2.1a2 2 0 00-1.3 1.3L12 21.5l-2.1-6.6a2 2 0 00-1.3-1.3L2 11.5l6.6-2.1a2 2 0 001.3-1.3L12 1.5z"/></svg></div><div class="r-label">Copilot</div></button>
     </div>
     <div class="compose-fields">
-      <div class="compose-field"><label>To:</label><input type="text" id="compTo" placeholder="Type an email address — e.g. colleague@ntcommunityservices.com.au" oninput="checkExternalRecipient()"></div>
-      <div class="compose-field"><label>Cc:</label><input type="text" id="compCc" placeholder="Copy — everyone can see who received a copy" oninput="checkExternalRecipient()"></div>
-      <div class="compose-field"><label>Bcc:</label><input type="text" id="compBcc" placeholder="Blind copy — other people can't see these addresses" oninput="checkExternalRecipient()"><span class="field-info" title="Bcc = blind carbon copy. People in Bcc receive the email, but nobody else can see their address.">?</span></div>
+      <div class="compose-field"><label>To:</label><input type="text" id="compTo" placeholder="Type an email address, e.g. colleague@ntcommunityservices.com.au" oninput="checkExternalRecipient()"></div>
+      <div class="compose-field"><label>Cc:</label><input type="text" id="compCc" placeholder="Copy: everyone can see who received a copy" oninput="checkExternalRecipient()"></div>
+      <div class="compose-field"><label>Bcc:</label><input type="text" id="compBcc" placeholder="Blind copy: other people can't see these addresses" oninput="checkExternalRecipient()"><span class="field-info" title="Bcc = blind carbon copy. People in Bcc receive the email, but nobody else can see their address.">?</span></div>
       <div class="compose-field"><label>Subject:</label><input type="text" id="compSubject" placeholder="Add a subject" oninput="checkSubject()"></div>
     </div>
-    <div class="external-compose-hint" id="externalComposeHint">⚠️ One of your recipients is outside NT Community Services — double-check the address before sending.</div>
+    <div class="external-compose-hint" id="externalComposeHint">⚠️ One of your recipients is outside NT Community Services; double-check the address before sending.</div>
     <div class="subject-hint" id="subjectHint">💡 Tip: A good subject clearly describes what the email is about. Example: "Document Review Request"</div>
     <div class="compose-body" contenteditable="true" id="compBody" data-placeholder="Type your message here…"></div>
     <div class="compose-attachment-bar" id="compAttachBar">
@@ -643,15 +671,15 @@ body.high-contrast .sim-reply-btn { color: #FFD54F; border-color: #FFD54F; }
     <h3>📁 Choose a file to attach</h3>
     <div class="file-option" onclick="attachFile('procedure.docx')">
       <div class="file-icon">📄</div>
-      <div><div class="file-name">procedure.docx</div><div class="file-size">24 KB — Documents</div></div>
+      <div><div class="file-name">procedure.docx</div><div class="file-size">24 KB · Documents</div></div>
     </div>
     <div class="file-option" onclick="attachFile('Safety_Report_2025.pdf')">
       <div class="file-icon">📕</div>
-      <div><div class="file-name">Safety_Report_2025.pdf</div><div class="file-size">156 KB — Documents</div></div>
+      <div><div class="file-name">Safety_Report_2025.pdf</div><div class="file-size">156 KB · Documents</div></div>
     </div>
     <div class="file-option" onclick="attachFile('Team_Photo.jpg')">
       <div class="file-icon">🖼️</div>
-      <div><div class="file-name">Team_Photo.jpg</div><div class="file-size">1.2 MB — Pictures</div></div>
+      <div><div class="file-name">Team_Photo.jpg</div><div class="file-size">1.2 MB · Pictures</div></div>
     </div>
     <button class="file-picker-cancel" onclick="closeFilePicker()">Cancel</button>
   </div>
@@ -667,11 +695,11 @@ body.high-contrast .sim-reply-btn { color: #FFD54F; border-color: #FFD54F; }
     <div class="settings-body">
       <div class="settings-section-title">✍️ Signature</div>
       <div class="settings-note">
-        Type your email signature below — your <strong>name</strong>, your <strong>job title</strong> and your
+        Type your email signature below: your <strong>name</strong>, your <strong>job title</strong> and your
         <strong>organisation</strong>, each on its own line. Once you click <strong>Save signature</strong>, it will be
         added automatically to the bottom of every email you write.
       </div>
-      <textarea class="sig-textarea" id="sigInput" placeholder="Sally Davis&#10;Lecturer - ICT, Cyber Security &amp; Digital&#10;CDU TAFE (Professional Service Industries)&#10;T: +61 8946 6409"></textarea>
+      <textarea class="sig-textarea" id="sigInput" placeholder="Jordan Taylor&#10;Client Support Officer&#10;NT Community Services&#10;T: (08) 8900 0142"></textarea>
       <div class="settings-btns">
         <button class="sig-save-btn" onclick="saveSignature()">Save signature</button>
         <button class="settings-close-btn" onclick="closeSettings()">Close</button>
@@ -696,7 +724,7 @@ body.high-contrast .sim-reply-btn { color: #FFD54F; border-color: #FFD54F; }
   </div>
 </div>
 
-<!-- New folder dialog -->
+<!-- New folder dialogue -->
 <div class="modal-overlay" id="folderDialog">
   <div class="folder-dialog-box">
     <h3>📁 Create New Folder</h3>
@@ -713,7 +741,7 @@ body.high-contrast .sim-reply-btn { color: #FFD54F; border-color: #FFD54F; }
 <!-- Report menu -->
 <div class="ctx-menu" id="reportMenu">
   <div class="ctx-menu-title">Report this message:</div>
-  <div class="ctx-menu-item" onclick="reportSelected('phishing')">🎣 Report phishing</div>
+  <div class="ctx-menu-item" onclick="reportPhishing()">🎣 Report phishing</div>
   <div class="ctx-menu-item" onclick="reportSelected('junk')">🚫 Report junk</div>
 </div>
 
@@ -770,7 +798,7 @@ let emails = [
     time: 'Yesterday', unread: false, importance: false, attachment: null
   },
 
-  // ===== Junk Email (external scams — links are disabled) =====
+  // ===== Junk Email (external scams; links are disabled) =====
   {
     id: 5, folder: 'junk', from: 'Centrelink-Payments', fromEmail: 'centrelink.payments.verify@mail-server29.com', to: 'You',
     subject: 'URGENT: Verify your account NOW!', html: true,
@@ -933,13 +961,22 @@ function renderMsgList() {
     div.onclick = () => selectEmail(e.id);
     div.oncontextmenu = (ev) => { ev.preventDefault(); selectedEmailId = e.id; renderMsgList(); showMoveMenuAt(ev.clientX, ev.clientY); };
     const ext = e.from !== 'You' && isExternal(e.fromEmail);
+    const repLabel = e.reported === 'phishing' ? '[Reported: Phishing]' : (e.reported === 'junk' ? '[Reported: Junk]' : '');
     div.innerHTML = `
-      <div class="msg-from">${e.importance ? '<span class="msg-importance">❗</span>' : ''}${escapeHtml(e.from)}${ext ? '<span class="external-tag">[External]</span>' : ''}</div>
+      <div class="msg-from">${e.importance ? '<span class="msg-importance">❗</span>' : ''}${escapeHtml(e.from)}${ext ? '<span class="external-tag">[External]</span>' : ''}${repLabel ? `<span class="reported-tag">${repLabel}</span>` : ''}</div>
       <div class="msg-subject">${escapeHtml(e.subject)}</div>
       <div class="msg-preview">${escapeHtml(previewText(e))}</div>
       <div class="msg-time">${e.time}</div>`;
     list.appendChild(div);
   });
+}
+
+function dismissDiagnostic(emailId) {
+  const email = emails.find(e => e.id === emailId);
+  if (email) {
+    email.diagFeedback = null;
+    renderReadingPane();
+  }
 }
 
 function renderReadingPane() {
@@ -951,19 +988,24 @@ function renderReadingPane() {
   }
   const bodyHTML = email.html ? email.body : escapeHtml(email.body).replace(/\n/g, '<br>');
   const ext = email.from !== 'You' && isExternal(email.fromEmail);
+  const repLabel = email.reported === 'phishing' ? '[Reported to IT: Phishing]' : (email.reported === 'junk' ? '[Reported to IT: Junk]' : '');
   const fromLine = email.from === 'You'
     ? `<strong>You</strong> &lt;${YOU_EMAIL}&gt;`
     : `<strong>${escapeHtml(email.from)}</strong>${email.fromEmail ? ' &lt;' + escapeHtml(email.fromEmail) + '&gt;' : ''}`;
+  const diagHTML = email.diagFeedback
+    ? `<div class="diag-banner ${email.diagFeedback.type}"><span>${email.diagFeedback.html}</span><button class="diag-close" onclick="dismissDiagnostic(${email.id})" title="Dismiss">✕</button></div>`
+    : '';
   pane.innerHTML = `
+    ${diagHTML}
     ${ext ? '<div class="external-banner">⚠️ <span><strong>[External]</strong> This message came from outside your organisation. Take care with links and attachments.</span></div>' : ''}
     <div class="reading-header">
-      <div class="reading-subject">${email.importance ? '<span style="color:var(--red);">❗</span>' : ''}${escapeHtml(email.subject)}${ext ? '<span class="external-tag">[External]</span>' : ''}</div>
+      <div class="reading-subject">${email.importance ? '<span style="color:var(--red);">❗</span>' : ''}${escapeHtml(email.subject)}${ext ? '<span class="external-tag">[External]</span>' : ''}${repLabel ? `<span class="reported-tag">${repLabel}</span>` : ''}</div>
       <div class="reading-meta">From: ${fromLine}<br>To: ${escapeHtml(email.to)}${email.cc && email.from !== 'You' ? ' &nbsp;·&nbsp; Cc: ' + escapeHtml(email.cc) : ''} &nbsp;·&nbsp; ${email.time}</div>
     </div>
     ${email.attachment ? `<div class="reading-attachment">📎 ${escapeHtml(email.attachment)}</div>` : ''}
     <div class="reading-body">${bodyHTML}</div>`;
 
-  // Disable scam links — teach, don't navigate
+  // Disable scam links; teach, don't navigate
   pane.querySelectorAll('a').forEach(a => {
     a.addEventListener('click', function(ev) {
       ev.preventDefault();
@@ -991,7 +1033,7 @@ function selectEmail(id) {
   renderReadingPane();
   renderSidebar();
 
-  // Guide step 8 — read colleague's response
+  // Guide step 8: read colleague's response
   if (email && email.isAutoReply) completeGuideStep(7);
 }
 
@@ -1014,11 +1056,11 @@ function closeSettings() {
 }
 function saveSignature() {
   const val = document.getElementById('sigInput').value.trim();
-  if (!val) { toast('Type your signature first — your name, job title and organisation.'); return; }
+  if (!val) { toast('Type your signature first: your name, job title and organisation.'); return; }
   signature = val;
   try { localStorage.setItem('vtp482_signature', signature); } catch (e) {}
   document.getElementById('sigSavedMsg').classList.add('show');
-  toast('✓ Signature saved — it will be added to every new email.');
+  toast('✓ Signature saved; it will be added to every new email.');
   completeGuideStep(0);
 }
 
@@ -1188,7 +1230,7 @@ function sendEmail() {
   }
   if (!wasReply && !wasForward) {
     completeGuideStep(6); // sent the new email
-    // Colleague auto-reply (Activity 9e) — arrives ~5s after sending to the colleague
+    // Colleague auto-reply (Activity 9e): arrives ~5s after sending to the colleague
     if (to.toLowerCase().includes('colleague') && !colleagueReplied) {
       colleagueReplied = true;
       setTimeout(() => { deliverColleagueReply(subject); }, 5000);
@@ -1265,17 +1307,64 @@ function showReportMenu(ev) {
 function closeReportMenu() {
   document.getElementById('reportMenu').classList.remove('open');
 }
+function reportPhishing() {
+  reportSelected('phishing');
+}
+
 function reportSelected(kind) {
   const email = emails.find(e => e.id === selectedEmailId);
-  if (email) {
-    email.folder = (email.folder === 'junk') ? 'deleted' : 'junk';
-    selectedEmailId = null;
-    renderSidebar(); renderMsgList(); renderReadingPane();
-    toast(kind === 'phishing'
-      ? '🎣 Thanks — reported as phishing. Messages like this go to IT.'
-      : '🚫 Thanks — reported as junk. Messages like this go to IT.');
-  }
   closeReportMenu();
+  if (!email) return;
+
+  if (email.from === 'You') {
+    toast('ℹ️ This is your own sent message from @' + ORG_DOMAIN + '; it does not need to be reported.', 5000);
+    return;
+  }
+
+  // Genuine internal workplace message: keep in place and give supportive diagnostic feedback
+  if (!isExternal(email.fromEmail)) {
+    const senderAddr = escapeHtml(email.fromEmail || ('staff@' + ORG_DOMAIN));
+    email.diagFeedback = {
+      type: 'legit',
+      html: `<strong>ℹ️ Good instinct checking carefully, ${kind === 'phishing' ? 'but this email is legitimate' : 'and this is genuine workplace mail'}:</strong> ` +
+        `the sender address (<strong>${senderAddr}</strong>) matches your internal organisation domain (<strong>@${ORG_DOMAIN}</strong>), ` +
+        `the topic fits normal workplace context, and there is no suspicious external link, password prompt, or payment lure. We have kept it in this folder.`
+    };
+    renderReadingPane();
+    toast(
+      kind === 'phishing'
+        ? `ℹ️ Legitimate internal email (${email.fromEmail}): sender domain matches @${ORG_DOMAIN}, expected workplace context, and no credential or payment lure.`
+        : `ℹ️ Legitimate internal email (${email.fromEmail}): routine message from inside NT Community Services, kept in your folder.`,
+      6500
+    );
+    return;
+  }
+
+  // External phishing / scam message: quarantine in Junk (never silently delete items already in Junk!)
+  const wasInJunk = (email.folder === 'junk');
+  email.folder = 'junk';
+  email.reported = kind;
+  const senderAddr = escapeHtml(email.fromEmail || 'external sender');
+  email.diagFeedback = {
+    type: 'phish',
+    html: kind === 'phishing'
+      ? `<strong>🎣 Good catch! Reported to IT Security as phishing.</strong> Clues spotted: external lookalike sender (<strong>${senderAddr}</strong>), artificial urgency, and a link or request for sensitive personal or banking details.`
+      : `<strong>🚫 Reported to IT as junk mail.</strong> External sender (<strong>${senderAddr}</strong>) kept quarantined in Junk Email.`
+  };
+
+  if (!wasInJunk) {
+    selectedEmailId = null;
+  }
+  renderSidebar();
+  renderMsgList();
+  renderReadingPane();
+
+  toast(
+    kind === 'phishing'
+      ? `🎣 Good catch! Reported to IT Security as phishing (${email.fromEmail}) and kept quarantined in Junk Email.`
+      : `🚫 Good catch! Reported as junk (${email.fromEmail}) and kept quarantined in Junk Email.`,
+    5500
+  );
 }
 
 // ===== MOVE =====
@@ -1358,11 +1447,11 @@ function copilotDraft() {
   } else if (/(review|procedure|document|approve|attach)/.test(prompt)) {
     template = 'Hi,<br><br>Please find attached the new procedure document for your review. Could you please reply to let me know if you approve it?<br><br>Kind regards,';
   } else if (/(thank|thanks|appreciate)/.test(prompt)) {
-    template = 'Hi,<br><br>Thank you very much for your help with this — I really appreciate you taking the time.<br><br>Kind regards,';
+    template = 'Hi,<br><br>Thank you very much for your help with this; I really appreciate you taking the time.<br><br>Kind regards,';
   } else if (/(leave|holiday|absent|sick)/.test(prompt)) {
     template = 'Hi,<br><br>I would like to request leave and will submit the details through the staff portal. Please let me know if you need anything else from me.<br><br>Kind regards,';
   } else {
-    template = 'Hi,<br><br>I hope you are well. [Copilot has started this draft for you — add the details of your message here.]<br><br>Kind regards,';
+    template = 'Hi,<br><br>I hope you are well. [Copilot has started this draft for you; add the details of your message here.]<br><br>Kind regards,';
   }
 
   const composeOpen = document.getElementById('composeOverlay').classList.contains('open');
@@ -1370,7 +1459,7 @@ function copilotDraft() {
   const bodyEl = document.getElementById('compBody');
   bodyEl.innerHTML = template + (signature ? '<br><div class="sig-block">' + escapeHtml(signature).replace(/\n/g, '<br>') + '</div>' : '') +
     (composeState.replyToId ? bodyEl.querySelector('div[style*="border-left"]')?.outerHTML || '' : '');
-  toast('✨ Copilot added a draft — read it and make it sound like you.');
+  toast('✨ Copilot added a draft; read it and make it sound like you.');
 }
 
 // ===== HELP =====
@@ -1387,15 +1476,15 @@ function closeHelp() {
 const helpTopics = {
   'signature': {
     title: 'How to create your email signature',
-    steps: ['Click the <strong>⚙️ Settings</strong> button in the ribbon.', 'In the <strong>Signature</strong> box, type your name, job title and organisation — each on its own line.', 'Click <strong>Save signature</strong>.', 'From now on, your signature is added automatically to the bottom of every new email you write.']
+    steps: ['Click the <strong>⚙️ Settings</strong> button in the ribbon.', 'In the <strong>Signature</strong> box, type your name, job title and organisation, each on its own line.', 'Click <strong>Save signature</strong>.', 'From now on, your signature is added automatically to the bottom of every new email you write.']
   },
   'high importance': {
     title: 'How to mark an email as High Importance',
-    steps: ['Open a new email by clicking <strong>New Email</strong>.', 'In the compose window, look at the small ribbon above the To field.', 'Click the <strong>❗ High Imp.</strong> button.', 'The button will highlight red and you\'ll see "❗ High Importance" appear near the Send button.', 'Send your email as normal — the recipient will see it marked as important.']
+    steps: ['Open a new email by clicking <strong>New Email</strong>.', 'In the compose window, look at the small ribbon above the To field.', 'Click the <strong>❗ High Imp.</strong> button.', 'The button will highlight red and you\'ll see "❗ High Importance" appear near the Send button.', 'Send your email as normal; the recipient will see it marked as important.']
   },
   'attach': {
     title: 'How to attach a file to an email',
-    steps: ['Open a new email by clicking <strong>New Email</strong>.', 'In the compose window ribbon, click the <strong>📎 Attach</strong> button.', 'A file picker will appear — click the file you want to attach.', 'The file name will appear below your message.', 'You can remove the attachment by clicking the ✕ next to the file name.']
+    steps: ['Open a new email by clicking <strong>New Email</strong>.', 'In the compose window ribbon, click the <strong>📎 Attach</strong> button.', 'A file picker will appear; click the file you want to attach.', 'The file name will appear below your message.', 'You can remove the attachment by clicking the ✕ next to the file name.']
   },
   'folder': {
     title: 'How to create a new folder',
@@ -1411,11 +1500,11 @@ const helpTopics = {
   },
   'subject': {
     title: 'How to write a good subject line',
-    steps: ['The subject should clearly describe what the email is about.', 'Use specific words: "Document Review Request" is better than "Hey" or "stuff".', 'Keep it short but descriptive — aim for 4–8 words.', 'For work emails, include the topic and action needed: "Budget Report — Please Review by Friday".']
+    steps: ['The subject should clearly describe what the email is about.', 'Use specific words: "Document Review Request" is better than "Hey" or "stuff".', 'Keep it short but descriptive: aim for 4 to 8 words.', 'For work emails, include the topic and action needed: "Budget Report: Please Review by Friday".']
   },
   'bcc': {
     title: 'What is Bcc (blind carbon copy)?',
-    steps: ['<strong>Cc</strong> sends a copy — everyone can see who was copied in.', '<strong>Bcc</strong> also sends a copy, but the other recipients <strong>cannot see</strong> the Bcc addresses.', 'Use Bcc when emailing a big group so you don\'t share everyone\'s address.', 'In this simulator the Bcc field is under the Cc field in the compose window.']
+    steps: ['<strong>Cc</strong> sends a copy; everyone can see who was copied in.', '<strong>Bcc</strong> also sends a copy, but the other recipients <strong>cannot see</strong> the Bcc addresses.', 'Use Bcc when emailing a big group so you don\'t share everyone\'s address.', 'In this simulator the Bcc field is under the Cc field in the compose window.']
   },
   'report': {
     title: 'How to report a suspicious or junk email',
@@ -1423,11 +1512,11 @@ const helpTopics = {
   },
   'external': {
     title: 'What does the [External] tag mean?',
-    steps: ['The yellow <strong>[External]</strong> tag means the email came from <strong>outside</strong> NT Community Services.', 'External email can be genuine — but scams almost always come from outside.', 'Check the sender\'s address carefully, and take care with links and attachments.', 'If it looks suspicious, use <strong>🛡️ Report ▾</strong> to report it.']
+    steps: ['The yellow <strong>[External]</strong> tag means the email came from <strong>outside</strong> NT Community Services.', 'External email can be genuine, handle with care because scams almost always come from outside.', 'Check the sender\'s address carefully, and take care with links and attachments.', 'If it looks suspicious, use <strong>🛡️ Report ▾</strong> to report it.']
   },
   'copilot': {
     title: 'What does the Copilot button do?',
-    steps: ['<strong>✨ Copilot</strong> is an AI writing assistant built into modern Outlook.', 'In this offline simulator it inserts a ready-made professional draft based on what you ask for.', 'Click Copilot, type what your email is about, then click <strong>Draft it for me</strong>.', 'Always read the draft and edit it so it sounds like you — never send an AI draft without checking it.']
+    steps: ['<strong>✨ Copilot</strong> is an AI writing assistant built into modern Outlook.', 'In this offline simulator it inserts a ready-made professional draft based on what you ask for.', 'Click Copilot, type what your email is about, then click <strong>Draft it for me</strong>.', 'Always read the draft and edit it so it sounds like you; never send an AI draft without checking it.']
   }
 };
 
@@ -1467,12 +1556,12 @@ function showSentAnim() {
   setTimeout(() => el.classList.remove('show'), 1600);
 }
 
-function toast(msg) {
+function toast(msg, durationMs) {
   const t = document.getElementById('toast');
   t.textContent = msg;
   t.classList.add('show');
   clearTimeout(t._timer);
-  t._timer = setTimeout(() => t.classList.remove('show'), 3200);
+  t._timer = setTimeout(() => t.classList.remove('show'), durationMs || 3200);
 }
 
 // Close overlays on Escape

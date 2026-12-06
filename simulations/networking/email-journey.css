@@ -1,10 +1,327 @@
-html.email-journey-root { scroll-behavior: auto; }
-/* Page chrome only; the supplied walkthrough stays isolated in its frame. */
-.email-journey-page { margin: 0; padding: 0; background: #071012; color: #ecf4f4; }
-.email-journey-header, .email-journey-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1.5rem; padding: 1rem clamp(.75rem, 3vw, 2rem); font: .875rem/1.5 system-ui, sans-serif; }
-.email-journey-page a { color: #75e0d4; }
-.email-journey-wordmark { font-weight: 700; font-size: 1.1rem; }
-.email-journey-page a:focus-visible { outline: 2px solid #75e0d4; outline-offset: 4px; }
-.email-journey-page main { margin: 0; padding: .75rem; max-width: none; }
-.email-journey-page iframe { display: block; width: 100%; min-height: 80vh; height: calc(100vh - 4rem); margin: 0; border: 0; color-scheme: light dark; }
-.email-journey-footer { border-top: 1px solid #244344; }
+/* Email Across the Ocean (email-journey.css)
+   Companion layout & SVG stage styles layered atop shared/ntwi-net.css.
+   Zero external dependencies; respects prefers-reduced-motion. */
+
+.ej-whatif-bar {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 18px 0 14px;
+}
+@media (max-width: 980px) {
+  .ej-whatif-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 560px) {
+  .ej-whatif-bar { grid-template-columns: 1fr; }
+}
+
+.ej-whatif-btn {
+  background: var(--bg-2);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius);
+  padding: 11px 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background 0.16s ease;
+}
+.ej-whatif-btn:hover {
+  border-color: var(--accent-deep);
+}
+.ej-whatif-btn.is-active {
+  border-color: var(--accent);
+  background: var(--accent-wash);
+}
+.ej-whatif-btn.is-warn-active {
+  border-color: var(--amber);
+  background: var(--amber-wash);
+}
+.ej-whatif-btn.is-danger-active {
+  border-color: var(--coral);
+  background: var(--coral-wash);
+}
+.ej-whatif-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  margin-bottom: 3px;
+}
+.ej-whatif-btn.is-warn-active .ej-whatif-kicker { color: var(--amber); }
+.ej-whatif-btn.is-danger-active .ej-whatif-kicker { color: #ffb3b6; }
+.ej-whatif-title {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+}
+.ej-whatif-sub {
+  display: block;
+  font-size: 11.5px;
+  color: var(--text-2);
+  margin-top: 2px;
+}
+
+/* 10-Stage Scrubber */
+.ej-scrubber {
+  background: var(--bg-2);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-lg);
+  padding: 13px 16px;
+  margin-bottom: 18px;
+}
+.ej-scrubber-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 11px;
+}
+.ej-stage-pills {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(0, 1fr));
+  gap: 6px;
+}
+@media (max-width: 780px) {
+  .ej-stage-pills { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+}
+.ej-step-pill {
+  background: var(--bg-3);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-sm);
+  padding: 6px 4px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-2);
+  cursor: pointer;
+  transition: border-color 0.15s ease, background 0.15s ease, color 0.15s ease;
+}
+.ej-step-pill:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.ej-step-pill.is-current {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #041012;
+  font-weight: 700;
+}
+.ej-step-pill.is-visited:not(.is-current) {
+  border-color: rgba(26, 201, 201, 0.35);
+  color: var(--accent-bright);
+}
+
+/* Main Walkthrough Grid */
+.ej-grid {
+  display: grid;
+  grid-template-columns: 235px minmax(0, 1fr) 360px;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 1180px) {
+  .ej-grid { grid-template-columns: 220px minmax(0, 1fr); }
+  .ej-inspector-col { grid-column: 1 / -1; }
+}
+@media (max-width: 760px) {
+  .ej-grid { grid-template-columns: 1fr; }
+}
+
+/* 7-Layer OSI Lens */
+.ej-osi-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.ej-osi-btn {
+  display: grid;
+  grid-template-columns: 28px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-3);
+  border: 1px solid var(--rule-2);
+  cursor: pointer;
+  text-align: left;
+  transition: border-color 0.15s ease, background 0.15s ease;
+}
+.ej-osi-btn:hover {
+  border-color: var(--accent-deep);
+}
+.ej-osi-btn.is-stage-active {
+  border-color: rgba(26, 201, 201, 0.55);
+  background: var(--accent-wash);
+}
+.ej-osi-btn.is-focused {
+  outline: 1.5px solid var(--accent-bright);
+}
+.ej-osi-num {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--accent);
+}
+.ej-osi-name {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text);
+}
+.ej-osi-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: transparent;
+}
+.ej-osi-btn.is-stage-active .ej-osi-dot {
+  background: var(--accent-bright);
+  box-shadow: 0 0 6px var(--accent);
+}
+
+/* Scene Canvas */
+.ej-scene-box {
+  background: var(--term-bg);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius);
+  padding: 16px;
+  min-height: 350px;
+}
+.ej-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Email Compose / Inbox Card */
+.ej-mail-card {
+  background: var(--bg-2);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius);
+  padding: 16px 18px;
+  max-width: 560px;
+  margin: 0 auto;
+}
+.ej-mail-row {
+  display: grid;
+  grid-template-columns: 78px 1fr;
+  gap: 10px;
+  padding: 5px 0;
+  border-bottom: 1px solid var(--rule);
+  font-size: 13px;
+}
+.ej-mail-key {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-3);
+  text-transform: uppercase;
+}
+.ej-photo-preview {
+  margin-top: 12px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  border: 1px solid var(--rule-2);
+  background: #0d131a;
+}
+
+/* TCP Segment Strip */
+.ej-seg-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  margin: 12px 0;
+}
+@media (max-width: 600px) {
+  .ej-seg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+.ej-seg-card {
+  background: var(--bg-2);
+  border: 1px solid var(--rule-2);
+  border-radius: var(--radius-sm);
+  padding: 9px 10px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+}
+.ej-seg-card.is-ok {
+  border-color: rgba(26, 201, 201, 0.5);
+  background: rgba(26, 201, 201, 0.1);
+}
+.ej-seg-card.is-buffered {
+  border-color: rgba(226, 169, 75, 0.6);
+  background: var(--amber-wash);
+}
+.ej-seg-card.is-dropped {
+  border-color: var(--coral);
+  background: var(--coral-wash);
+}
+
+/* Encapsulation / Decapsulation Stack Inspector */
+.ej-pdu-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-bottom: 12px;
+}
+.ej-pdu-tab {
+  flex: 1;
+  min-width: 62px;
+  padding: 7px 6px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--rule-2);
+  background: var(--bg-3);
+  font-family: var(--font-mono);
+  font-size: 11px;
+  text-align: center;
+  cursor: pointer;
+  color: var(--text-2);
+}
+.ej-pdu-tab:hover {
+  border-color: var(--accent);
+  color: var(--text);
+}
+.ej-pdu-tab.is-active {
+  background: var(--accent-wash);
+  border-color: var(--accent);
+  color: var(--accent-bright);
+  font-weight: 600;
+}
+.ej-pdu-tab.is-plain {
+  border-color: var(--coral);
+  color: #ffb3b6;
+}
+
+.ej-kv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.ej-kv-item {
+  background: var(--term-bg);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  padding: 8px 10px;
+}
+.ej-kv-k {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--text-3);
+}
+.ej-kv-v {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text);
+  margin-top: 2px;
+  word-break: break-word;
+}
+
+.ej-sources-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 8px 16px;
+  margin-top: 14px;
+  font-size: 12.5px;
+}
