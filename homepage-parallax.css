@@ -178,21 +178,130 @@
   transform: none;
 }
 
-.hp-home-keyboard {
-  --keyboard-x: 0px;
-  --keyboard-y: 0px;
-  --keyboard-r: 0deg;
-  --keyboard-scale: 1;
-  --keyboard-shadow-y: 8px;
-  --keyboard-shadow-blur: 12px;
-  --keyboard-shadow-alpha: 0.24;
+.hp-home-interface {
+  z-index: 3;
+}
+
+[data-scene="home"] .hp-stage {
+  --carousel-x: 0px;
+  --carousel-y: 0px;
+  --carousel-r: 0deg;
+  --carousel-scale: 1;
+  --carousel-shadow-y: 10px;
+  --carousel-shadow-blur: 16px;
+  --carousel-shadow-alpha: 0.34;
+}
+
+.hp-home-carousel,
+.hp-hero-lights {
   transform:
-    translate3d(var(--keyboard-x), var(--keyboard-y), 0)
-    rotate(var(--keyboard-r))
-    scale(var(--keyboard-scale));
-  transform-origin: 55% 72%;
-  filter: drop-shadow(0 var(--keyboard-shadow-y) var(--keyboard-shadow-blur) rgb(0 0 0 / var(--keyboard-shadow-alpha)));
-  will-change: transform, filter;
+    translate3d(var(--carousel-x), var(--carousel-y), 0)
+    rotate(var(--carousel-r))
+    scale(var(--carousel-scale));
+  transform-origin: 56% 74%;
+  will-change: transform, opacity, filter;
+}
+
+.hp-home-carousel {
+  z-index: 4;
+  filter: drop-shadow(0 var(--carousel-shadow-y) var(--carousel-shadow-blur) rgb(0 0 0 / var(--carousel-shadow-alpha)));
+}
+
+.hp-hero-lights {
+  z-index: 5;
+  pointer-events: none;
+  mix-blend-mode: screen;
+}
+
+.hp-carousel-lights-green {
+  animation: hp-plc-green-breathe 9.4s ease-in-out infinite;
+}
+
+.hp-carousel-lights-blue {
+  animation: hp-plc-blue-breathe 13.2s ease-in-out -4.1s infinite;
+}
+
+.hp-carousel-mist {
+  position: absolute;
+  inset: 44% -8% 0 -8%;
+  z-index: 6;
+  pointer-events: none;
+  background:
+    radial-gradient(42% 34% at 56% 74%, rgba(28, 168, 172, 0.10), transparent 72%),
+    radial-gradient(36% 26% at 76% 76%, rgba(20, 130, 150, 0.08), transparent 70%);
+  opacity: 0.72;
+  animation: hp-swamp-mist-drift 22s ease-in-out infinite alternate;
+}
+
+@keyframes hp-plc-green-breathe {
+  0%, 100% {
+    opacity: 0.16;
+    filter: brightness(0.88);
+  }
+  34% {
+    opacity: 0.88;
+    filter: brightness(1.06);
+  }
+  58% {
+    opacity: 0.52;
+    filter: brightness(0.96);
+  }
+  /* Subtle corroded Raspberry Pi GPIO relay dip */
+  63% {
+    opacity: 0.84;
+    filter: brightness(1.04);
+  }
+  65.5% {
+    opacity: 0.24;
+    filter: brightness(0.84);
+  }
+  68% {
+    opacity: 0.78;
+    filter: brightness(1.02);
+  }
+  84% {
+    opacity: 0.34;
+    filter: brightness(0.92);
+  }
+}
+
+@keyframes hp-plc-blue-breathe {
+  0%, 100% {
+    opacity: 0.20;
+    filter: brightness(0.90);
+  }
+  28% {
+    opacity: 0.62;
+    filter: brightness(1.00);
+  }
+  52% {
+    opacity: 0.94;
+    filter: brightness(1.08);
+  }
+  76% {
+    opacity: 0.30;
+    filter: brightness(0.92);
+  }
+  /* Brief faint voltage brownout flicker */
+  80% {
+    opacity: 0.14;
+    filter: brightness(0.85);
+  }
+  83% {
+    opacity: 0.48;
+    filter: brightness(0.96);
+  }
+}
+
+@keyframes hp-swamp-mist-drift {
+  0% {
+    transform: translate3d(-2.2%, 0.6%, 0) scale(1);
+    opacity: 0.52;
+  }
+  100% {
+    transform: translate3d(2.2%, -0.8%, 0) scale(1.03);
+    opacity: 0.86;
+  }
 }
 
 .hp-glow {
@@ -543,13 +652,24 @@
 }
 
 @media (prefers-reduced-motion: reduce), (pointer: coarse) {
-  .hp-home-keyboard {
+  .hp-home-carousel,
+  .hp-hero-lights {
     transform: none !important;
     transition: none !important;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .hp-carousel-lights-green,
+  .hp-carousel-lights-blue {
+    animation: none !important;
+    opacity: 0.72 !important;
+  }
+
+  .hp-carousel-mist {
+    animation: none !important;
+    opacity: 0.45 !important;
+  }
   .hp-chapter {
     height: auto;
   }

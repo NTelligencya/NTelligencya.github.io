@@ -138,7 +138,16 @@ def main() -> int:
         fail_if(chapter_count != 1, f"{name} should contain exactly one landing hero, found {chapter_count}", failures)
 
     expected_scene = {
-        "home": ("p3", ("01-clean-background-v2.jpg", "03-hero-keyboard-v2.png", "05-brand-interface.webp")),
+        "home": (
+            "p3",
+            (
+                "01-clean-background-v2.jpg",
+                "03-hero-carousel-v1.png",
+                "03b-carousel-lights-green-v1.png",
+                "03c-carousel-lights-blue-v1.png",
+                "05-brand-interface.webp",
+            ),
+        ),
         "library": ("p4", ("01-clean-background.webp", "02-midground-trees-fence.webp", "04-foreground-earth-circuitry.webp", "03-hero-processor.webp", "05-brand-interface.webp")),
         "courses": ("p8", ("01-clean-background.webp", "02-midground-trees-fence.webp", "04-foreground-earth-circuitry.webp", "03-hero-stone-qr.webp", "05-brand-interface.webp")),
         "tools": ("p5", ("01-clean-background.webp", "02-midground-trees-fence.webp", "04-foreground-earth-circuitry.webp", "03-hero-glass-envelope.webp", "05-brand-interface.webp")),
@@ -157,8 +166,8 @@ def main() -> int:
             fail_if((image.get("width"), image.get("height")) != ("1672", "941"), f"wrong HTML dimensions: {source}", failures)
             fail_if(f"/parallax/{scene}/" not in image.get("src", ""), f"wrong scene layer on {name}: {image.get('src')}", failures)
 
-    fail_if(len(all_layers) != 23, f"expected 23 active layers across five landing pages, found {len(all_layers)}", failures)
-    fail_if(any(retired in html["home"] for retired in ("02-midground-trees-fence.webp", "03-hero-keyboard.webp", "04-foreground-earth-circuitry.webp")), "homepage still references a retired damaged P3 layer", failures)
+    fail_if(len(all_layers) != 25, f"expected 25 active layers across five landing pages, found {len(all_layers)}", failures)
+    fail_if(any(retired in html["home"] for retired in ("02-midground-trees-fence.webp", "03-hero-keyboard.webp", "03-hero-keyboard-v2.png", "04-foreground-earth-circuitry.webp")), "homepage still references a retired P3 layer", failures)
     fail_if(any(marker in html["home"] for marker in ('id="workshops"', 'id="training-games"', 'id="courses"', 'id="about"', '/parallax/p4/', '/parallax/p5/', '/parallax/p8/')), "homepage contains content assigned to a subsection", failures)
     fail_if('id="menu"' not in html["home"] or 'id="site-search-mount"' not in html["home"], "homepage Main Menu or search is missing", failures)
     fail_if('>Main Menu<' not in html["home"], "approved Main Menu wording is missing", failures)
@@ -201,10 +210,10 @@ def main() -> int:
 
     fail_if("prefers-reduced-motion: reduce" not in css, "reduced-motion CSS is missing", failures)
     fail_if("prefers-reduced-motion: reduce" not in js, "reduced-motion JavaScript guard is missing", failures)
-    fail_if("(pointer: coarse)" not in css or "(pointer: fine)" not in js, "coarse-pointer keyboard guard is missing", failures)
-    fail_if("requestAnimationFrame(applyKeyboardMotion)" not in js, "keyboard interpolation loop is missing", failures)
-    fail_if("pointerleave" not in js or "resetKeyboardTarget" not in js, "keyboard pointer-leave reset is missing", failures)
-    fail_if("pointerX * 4" not in js or "lift * -8" not in js, "keyboard motion range is not ±4px by 0 to -8px", failures)
+    fail_if("(pointer: coarse)" not in css or "(pointer: fine)" not in js, "coarse-pointer carousel guard is missing", failures)
+    fail_if("requestAnimationFrame(applyCarouselMotion)" not in js, "carousel interpolation loop is missing", failures)
+    fail_if("pointerleave" not in js or "resetCarouselTarget" not in js, "carousel pointer-leave reset is missing", failures)
+    fail_if("pointerX * 4" not in js or "lift * -8" not in js, "carousel motion range is not ±4px by 0 to -8px", failures)
     fail_if('data-motion="1.15"' not in html["tools"], "P5 movement multiplier is missing", failures)
     fail_if("scene === 'tools' ? 0.18 : 0.14" not in js, "P4/P5 glow gains are missing", failures)
     fail_if(js.count("data-pointer-motion") < 2, "pointer-responsive page-hero hooks are missing", failures)
@@ -217,12 +226,14 @@ def main() -> int:
     fail_if(tuple(manifest.get("canvas", [])) != EXPECTED_CANVAS, "asset manifest canvas is incorrect", failures)
     for path in (
         ROOT / "assets" / "homepage" / "parallax" / "p3" / "01-clean-background-v2.jpg",
-        ROOT / "assets" / "homepage" / "parallax" / "p3" / "03-hero-keyboard-v2.png",
+        ROOT / "assets" / "homepage" / "parallax" / "p3" / "03-hero-carousel-v1.png",
+        ROOT / "assets" / "homepage" / "parallax" / "p3" / "03b-carousel-lights-green-v1.png",
+        ROOT / "assets" / "homepage" / "parallax" / "p3" / "03c-carousel-lights-blue-v1.png",
         ROOT / "assets" / "homepage" / "parallax" / "p3" / "05-brand-interface.webp",
     ):
-        fail_if(not path.is_file(), f"missing active P3 v2 asset: {path}", failures)
+        fail_if(not path.is_file(), f"missing active P3 asset: {path}", failures)
         if path.is_file():
-            fail_if(image_size(path) != EXPECTED_CANVAS, f"wrong active P3 v2 dimensions: {path}", failures)
+            fail_if(image_size(path) != EXPECTED_CANVAS, f"wrong active P3 dimensions: {path}", failures)
     for scene in SCENES:
         source_files = sorted((ROOT / "assets" / "homepage" / "parallax" / "_source" / scene).glob("*.png"))
         delivery_files = sorted((ROOT / "assets" / "homepage" / "parallax" / scene).glob("*.webp"))
@@ -250,8 +261,8 @@ def main() -> int:
 
     print("SECTION HERO QA PASS")
     print("P3 home · P4 library · P5 simulation tools · P8 full course list and flashcards")
-    print("5 routes · 23 active delivery layers · 2 discreet course links · 4 client destinations")
-    print("P3 uses 3 registered v2 planes; retired damaged layers remain stored but unreferenced")
+    print("5 routes · 25 active delivery layers · 2 discreet course links · 4 client destinations")
+    print("P3 uses registered Crocodile Carousel + dual PLC light planes; retired keyboard layers remain stored")
     print("1672 × 941 active, source and delivery files verified · no duplicate IDs · safe new-tab navigation")
     print("noindex/nofollow and index exclusion verified · reduced motion hooks present")
     if layout_report.is_file():

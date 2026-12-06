@@ -5,16 +5,16 @@
   var header = document.querySelector('header.site');
   var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var finePointer = window.matchMedia('(pointer: fine)').matches;
-  var keyboardStage = document.querySelector('[data-scene="home"] .hp-stage');
-  var keyboard = keyboardStage ? keyboardStage.querySelector('.hp-home-keyboard') : null;
+  var homeStage = document.querySelector('[data-scene="home"] .hp-stage');
+  var carousel = homeStage ? homeStage.querySelector('.hp-home-carousel') : null;
   var scheduled = false;
   var parallaxFrame = 0;
   var parallaxStates = [];
   var parallaxStateByLayer = new WeakMap();
   var pointerStateByChapter = new WeakMap();
-  var keyboardFrame = 0;
-  var keyboardTarget = { x: 0, y: 0, rotation: 0, scale: 1 };
-  var keyboardCurrent = { x: 0, y: 0, rotation: 0, scale: 1 };
+  var carouselFrame = 0;
+  var carouselPointer = { x: 0, y: 0, rotation: 0, scale: 1 };
+  var carouselCurrent = { x: 0, y: 0, rotation: 0, scale: 1 };
 
   if (!chapters.length) return;
 
@@ -169,55 +169,65 @@
     requestUpdate();
   }
 
-  function applyKeyboardMotion() {
-    keyboardFrame = 0;
-    var easing = 0.12;
-    var largestDelta = 0;
+  function applyCarouselMotion(timestamp) {
+    carouselFrame = 0;
+    var t = (timestamp || window.performance.now()) * 0.001;
+    var easing = 0.09;
 
-    Object.keys(keyboardCurrent).forEach(function (key) {
-      var delta = keyboardTarget[key] - keyboardCurrent[key];
-      keyboardCurrent[key] += delta * easing;
-      largestDelta = Math.max(largestDelta, Math.abs(delta));
-    });
+    /* Subtle autonomous mechanical creep: a barely-perceptible slow sway and
+       periodic stepper-motor nudge, summed cleanly with pointer parallax. */
+    var idleSwayX = Math.sin(t * 0.46) * 1.35 + Math.sin(t * 1.18) * 0.35;
+    var idleBobY = Math.cos(t * 0.62) * -1.45;
+    var idleRock = Math.sin(t * 0.46 + 0.5) * 0.085;
 
-    var lift = clamp(-keyboardCurrent.y / 8);
-    keyboard.style.setProperty('--keyboard-x', keyboardCurrent.x.toFixed(2) + 'px');
-    keyboard.style.setProperty('--keyboard-y', keyboardCurrent.y.toFixed(2) + 'px');
-    keyboard.style.setProperty('--keyboard-r', keyboardCurrent.rotation.toFixed(3) + 'deg');
-    keyboard.style.setProperty('--keyboard-scale', keyboardCurrent.scale.toFixed(4));
-    keyboard.style.setProperty('--keyboard-shadow-y', (8 + lift * 5).toFixed(2) + 'px');
-    keyboard.style.setProperty('--keyboard-shadow-blur', (12 + lift * 5).toFixed(2) + 'px');
-    keyboard.style.setProperty('--keyboard-shadow-alpha', (0.24 + lift * 0.06).toFixed(3));
+    var targetX = carouselPointer.x + idleSwayX;
+    var targetY = carouselPointer.y + idleBobY;
+    var targetR = carouselPointer.rotation + idleRock;
+    var targetS = carouselPointer.scale;
 
-    if (largestDelta > 0.002) {
-      keyboardFrame = window.requestAnimationFrame(applyKeyboardMotion);
+    carouselCurrent.x += (targetX - carouselCurrent.x) * easing;
+    carouselCurrent.y += (targetY - carouselCurrent.y) * easing;
+    carouselCurrent.rotation += (targetR - carouselCurrent.rotation) * easing;
+    carouselCurrent.scale += (targetS - carouselCurrent.scale) * easing;
+
+    var lift = clamp(-carouselCurrent.y / 8);
+    homeStage.style.setProperty('--carousel-x', carouselCurrent.x.toFixed(2) + 'px');
+    homeStage.style.setProperty('--carousel-y', carouselCurrent.y.toFixed(2) + 'px');
+    homeStage.style.setProperty('--carousel-r', carouselCurrent.rotation.toFixed(3) + 'deg');
+    homeStage.style.setProperty('--carousel-scale', carouselCurrent.scale.toFixed(4));
+    homeStage.style.setProperty('--carousel-shadow-y', (10 + lift * 5).toFixed(2) + 'px');
+    homeStage.style.setProperty('--carousel-shadow-blur', (16 + lift * 6).toFixed(2) + 'px');
+    homeStage.style.setProperty('--carousel-shadow-alpha', (0.34 + lift * 0.06).toFixed(3));
+
+    if (!document.hidden && !reducedMotion && finePointer) {
+      carouselFrame = window.requestAnimationFrame(applyCarouselMotion);
     }
   }
 
-  function requestKeyboardMotion() {
-    if (keyboardFrame) return;
-    keyboardFrame = window.requestAnimationFrame(applyKeyboardMotion);
+  function requestCarouselMotion() {
+    if (carouselFrame || reducedMotion || !finePointer) return;
+    carouselFrame = window.requestAnimationFrame(applyCarouselMotion);
   }
 
-  function updateKeyboardTarget(event) {
-    var rect = keyboardStage.getBoundingClientRect();
+  function updateCarouselTarget(event) {
+    var rect = homeStage.getBoundingClientRect();
     var pointerX = clamp((event.clientX - rect.left) / Math.max(1, rect.width)) * 2 - 1;
     var pointerY = clamp((event.clientY - rect.top) / Math.max(1, rect.height)) * 2 - 1;
     var lift = clamp((1 - pointerY) / 2);
 
-    keyboardTarget.x = pointerX * 4;
-    keyboardTarget.y = lift * -8;
-    keyboardTarget.rotation = pointerX * 0.2;
-    keyboardTarget.scale = 1 + lift * 0.003;
-    requestKeyboardMotion();
+    carouselPointer.x = pointerX * 4;
+    carouselPointer.y = lift * -8;
+    carouselPointer.rotation = pointerX * 0.16;
+    carouselPointer.scale = 1 + lift * 0.003;
+    requestCarouselMotion();
   }
 
-  function resetKeyboardTarget() {
-    keyboardTarget.x = 0;
-    keyboardTarget.y = 0;
-    keyboardTarget.rotation = 0;
-    keyboardTarget.scale = 1;
-    requestKeyboardMotion();
+  function resetCarouselTarget() {
+    carouselPointer.x = 0;
+    carouselPointer.y = 0;
+    carouselPointer.rotation = 0;
+    carouselPointer.scale = 1;
+    requestCarouselMotion();
   }
 
   measureHeader();
@@ -225,10 +235,14 @@
     window.addEventListener('scroll', requestUpdate, { passive: true });
     window.addEventListener('resize', requestUpdate);
   }
-  if (keyboard && finePointer && !reducedMotion) {
-    keyboardStage.addEventListener('pointermove', updateKeyboardTarget, { passive: true });
-    keyboardStage.addEventListener('pointerleave', resetKeyboardTarget);
-    keyboardStage.addEventListener('pointercancel', resetKeyboardTarget);
+  if (carousel && finePointer && !reducedMotion) {
+    homeStage.addEventListener('pointermove', updateCarouselTarget, { passive: true });
+    homeStage.addEventListener('pointerleave', resetCarouselTarget);
+    homeStage.addEventListener('pointercancel', resetCarouselTarget);
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) requestCarouselMotion();
+    });
+    requestCarouselMotion();
   }
   if (finePointer && !reducedMotion) {
     Array.prototype.forEach.call(document.querySelectorAll('[data-pointer-motion] .hp-stage'), function (stage) {

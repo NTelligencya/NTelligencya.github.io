@@ -432,6 +432,45 @@ THEME3 = '''
 
   <h3>The finding that changes how you judge a result</h3>
   <p>On 3D Arena, models with textures held a 144.1 Elo advantage over models without them. People vote for the surface. A model that looks finished can be hollow, and a plain one can be sound. The vocabulary is what lets a person look past the surface and ask about the structure.</p>
+
+  <h3>Getting a mixed-media project right across frontier models: the crocodile carousel</h3>
+  <p>The same discipline applies across a whole mixed-media build. The Darwin Waterfront crocodile carousel spans a physical 3 mm MDF Trotec laser-cut model wired to a Raspberry Pi and stepper motor, an animated layered hero on the site home page, and a 3D Blender render. Asking one model to "build the carousel" in a single leap produces a toy version at every stage. Getting an optimal result means breaking the job by medium, getting the upstream design and geometry right first, and making the model inspect its own output before handing that geometry to the next tool.</p>
+
+  <h3>Stage 1: lifting the fidelity of the wooden laser-cut design</h3>
+  <p>The first laser-cut concept (<code>caurosel1.jpeg</code>) proved that a 140 mm turntable, eight finger-jointed plinth walls and four slotted crocodiles would fit on a 760 &times; 480 mm sheet of 3 mm MDF and turn cleanly on a 28BYJ-48 stepper shaft. Beside the gothic Darwin Waterfront artwork, though, the woodwork was sparse: open rafters, a pennant flag, alternating palm-harbour and blank cameo valances, and no ticket booth or balustrade.</p>
+  <p>Before touching Blender, Gemini Spark was tasked with upgrading both the wooden reference pair and the kerf-compensated Trotec vector generator so the physical cut sheet matched the richer design.</p>
+
+  <div class="two two--figs">
+    <figure class="fig">
+      <img src="assets/caurosel1.jpeg" width="1376" height="768" loading="lazy" alt="Unpainted and painted wooden laser-cut carousel models on round bases, with octagonal finger-jointed walls, four simple engraved crocodiles, palm-harbour and oval cameo valances, open rafters and a pennant flag on top.">
+      <figcaption>Before (caurosel1.jpeg). First 3 mm MDF design for the 760 &times; 480 mm sheet: octagonal base, open rafters, pennant flag and simple crocodile profiles, with no ticket booth or picket fence.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="assets/carosel2.png" width="1024" height="571" loading="lazy" alt="Upgraded unpainted and painted wooden laser-cut crocodile carousel and Tickets booth on a shared oval base, with Baroque shell plinth panels, wrought-iron style MDF picket balustrade, twisted vine poles, detailed osteoderm-engraved crocodiles, NT crocodile cameo valances and glowing green and blue LEDs.">
+      <figcaption>After (carosel2.png). Upgraded 3 mm MDF feature pair for the 792 &times; 492 mm sheet: shared oval base with integrated Tickets booth and concealed electronics bay, Baroque plinth panels, picket balustrade, twisted vine poles and backlit LEDs.</figcaption>
+    </figure>
+  </div>
+
+  <ol class="steps">
+    <li><b>Reconcile the richer design with mechanical clearances.</b> The model mapped the crocodile mounting radii against the turntable edge, moved the ride onto a shared oval base plate with an integrated <code>Tickets</code> booth and concealed electronics bay for the Arduino and Raspberry Pi, and checked stepper-shaft clearance.</li>
+    <li><b>Upgrade the vector engraving detail.</b> Generic scale lines on the crocodiles were replaced with a tight curvilinear interlocking osteoderm mosaic, scute spikes, interlocking teeth, a raised tail, leather saddle lappets and a studded bridle. Open rafters were replaced with solid pitched canopy roof wedges with Baroque scroll moulding, scalloped <code>NT</code> crocodile valances, Gothic-Baroque centre column panels, Baroque plinth skirt walls and backlit LED mounts inside the booth.</li>
+    <li><b>Render, zoom in and self-audit before delivery.</b> Rather than stopping once the Python script wrote valid XML, Gemini Spark ran Trotec pre-flight checks, rendered both the full 792 &times; 492 mm cut sheet (<code>waterfront-carousel-high-fidelity.svg</code>) and the wood-toned engraving preview (<code>preview-waterfront-carousel.svg</code>) to PNG, inspected zoomed crops to spot alignment and crocodile skin-pattern defects, regenerated the vectors, and noted the physical dry-fit check (whether the MDF stock measures 3.00 mm or 3.16 mm) before gluing the plinth over the electronics.</li>
+  </ol>
+
+  <h3>Stage 2: taking the optimised laser-cut pattern into Blender</h3>
+  <p>With the 2D cut sheet verified in millimetres, a parallel Gemini Spark session is building out the Blender rendering of the wooden laser-cut carousel from that optimised pattern. Tinkering with how to get the best Blender output comes back to the same evaluation vocabulary: the SVG settles the part shapes, while lighting, material separation, engraving relief and multi-angle checks determine whether the render reads as real laser-cut 3 mm MDF rather than flat computer graphics.</p>
+
+  <div class="tblwrap"><table class="tbl tbl--prose">
+    <thead><tr><th>What has to read cleanly</th><th>Vocabulary and Blender setting</th><th>Why the cut-sheet workflow helps</th></tr></thead>
+    <tbody>
+      <tr><td>Accurate 3 mm parts, finger joints and slot clearances</td><td>Reference alignment; extruding closed 2D SVG curves to exact 3.00 mm meshes</td><td>The model builds from verified millimetre profiles instead of guessing fairground proportions from text.</td></tr>
+      <tr><td>Raw MDF faces beside dark laser-burnt cut edges</td><td>Multi-material slot assignment; procedural fibre noise and bump on faces, dark char shader on kerf walls</td><td>Laser-cut wood is defined by the contrast between pale MDF face grain and charred 3 mm tab edges.</td></tr>
+      <tr><td>Crisp osteoderm scales, Baroque scrolls and Tickets type</td><td>Bump or displacement depth; avoiding coplanar decals that cause Z-fighting</td><td>Keeps fine vector engraving legible across turntable animation frames without shimmering.</td></tr>
+      <tr><td>Catchlights along finger joints and picket posts</td><td>0.2 mm bevel modifier; smooth shading on turned shafts and LED domes only</td><td>Unbevelled 90-degree mesh corners lose the rim highlights that show separate wooden pieces.</td></tr>
+      <tr><td>Dim green and blue LEDs on the plinth and inside the booth</td><td>AgX view transform; low-strength point lights and capped emission shaders</td><td>Stops saturated fairground LEDs clipping to flat white or washing out the warm wood tones.</td></tr>
+      <tr><td>No floating panels or colliding crocodiles as the deck turns</td><td>Multi-view consistency check across front, three-quarter, booth close-up and cutaway cameras</td><td>Catches interpenetrating tabs or misaligned rafters from angles a single hero camera hides.</td></tr>
+    </tbody>
+  </table></div>
 </section>
 
 <section class="sec" id="learn-bus">
@@ -532,7 +571,28 @@ page = f'''<!doctype html>
 <meta name="robots" content="noindex,nofollow">
 <title>ICT, CS and Digital PD Day · NTellWorldInk</title>
 <meta name="description" content="A one-day PD session for the CDU TAFE ICT, Cyber Security and Digital team, in three themes: students' use of AI and the competency conversation; mapping and assessment design in Claude Cowork for the Open Cabler units; and using AI in an advanced and responsible way.">
+<!-- social: generated by tools/add-meta.js; edit the script, not this -->
+<link rel="canonical" href="https://ntworldink.com/cdu-ict-pd-day/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="NT World Ink">
+<meta property="og:locale" content="en_AU">
+<meta property="og:title" content="ICT, CS and Digital PD Day">
+<meta property="og:description" content="A one-day PD session for the CDU TAFE ICT, Cyber Security and Digital team, in three themes: students' use of AI and the competency conversation; mapping and assessment design in Claude Cowork for the Open Cabler units; and using AI in an advanced and responsible way.">
+<meta property="og:url" content="https://ntworldink.com/cdu-ict-pd-day/">
+<meta property="og:image" content="https://ntworldink.com/assets/brand/ntwi-social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="ntworld.ink. Learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="ICT, CS and Digital PD Day">
+<meta name="twitter:description" content="A one-day PD session for the CDU TAFE ICT, Cyber Security and Digital team, in three themes: students' use of AI and the competency conversation; mapping and assessment design in Claude Cowork for the Open Cabler units; and using AI in an advanced and responsible way.">
+<meta name="twitter:image" content="https://ntworldink.com/assets/brand/ntwi-social-card.png">
+<meta name="twitter:image:alt" content="ntworld.ink. Learning materials in cybersecurity, AI literacy, Microsoft Office and workplace digital skills.">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0a0a0c">
+<!-- /social -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500&amp;family=JetBrains+Mono:wght@400;500&amp;family=Manrope:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -1056,7 +1116,7 @@ page = f'''<!doctype html>
 
   <footer class="foot">
     <p><span class="mark">NTellWorldInk</span><br>Course materials © Charles Darwin University. TAFE ICT, Cyber Security and Digital. RTO Provider No: 0373.</p>
-    <p>Last updated 6 September 2026.<br><a href="/client-access/">Course access</a> · <a href="#top">Back to the top</a></p>
+    <p>Last updated 6 December 2026.<br><a href="/client-access/">Course access</a> · <a href="#top">Back to the top</a></p>
   </footer>
 </section>
 {THEME3}
