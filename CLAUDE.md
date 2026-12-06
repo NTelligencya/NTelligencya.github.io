@@ -697,3 +697,10 @@ TRAPS found while building:
 - `tools/add-search.js` treats the Cyber City pages as missing search because they load `../../search.js` relatively, and adds a second Index link and a second script tag to all 16 of them. Those edits were reverted. Fix the script's detection before relying on it there.
 
 Checked 5 December 2026 on a local server: every page at 1280 px and 390 px with no page-level horizontal overflow, no broken images or internal links, clean console; the figure in light and dark with the kit's line-end check at zero. Not checked on the live site. Not committed.
+
+## Two small changes (6 December 2026)
+
+- Prompt gallery, directions handout: the output at `/resources/prompt-gallery-outputs/directions-handout.html` was replaced with SD's real one-pager for the Excel short course. The HTML page now shows the page as an image (`/resources/prompt-gallery-assets/directions-handout-page.png`) with a "Download the PDF" button for `directions-handout.pdf` beside it. The gallery thumbnail (`directions-handout.png`, 1600 by 1000) is the top crop of that page and now links to the output page. The handout as supplied carries SD's mobile number; SD confirmed on 6 December 2026 that it stays.
+- PD day, first theme: "Building the questions" in `THEME1` of `tools/pd-day/build-pd-doc.py` now states the skill's inputs and output, has a "Sample guide" download (`cdu-ict-pd-day/assets/example-competency-conversation-guide-vu23223-bsbins401-at1-at2.docx`) and a "Trial only" box asking the group for feedback. `doc.css` gained `.dlbtn`. Page regenerated; the generator now writes the social block itself.
+
+Not checked in a browser or on the live site. Not committed.
