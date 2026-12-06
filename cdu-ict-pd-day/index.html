@@ -78,6 +78,7 @@
     <li><a href="#learn-lock">Video: a lock-picking rig</a></li>
     <li><a href="#learn-3d">Case study: 3D model evaluation</a></li>
     <li><a href="#learn-bus">Applying it to the bus model</a></li>
+    <li><a href="#learn-carousel">Carrying it to the carousel</a></li>
     <li><a href="#learn-students">Where students can start</a></li>
     <li><a href="#sources">Sources used</a></li>
   </ol>
@@ -1816,7 +1817,7 @@ Typical requests:
   </ol>
 
   <h3>Stage 2: taking the optimised laser-cut pattern into Blender</h3>
-  <p>With the 2D cut sheet verified in millimetres, a parallel Gemini Spark session is building out the Blender rendering of the wooden laser-cut carousel from that optimised pattern. Tinkering with how to get the best Blender output comes back to the same evaluation vocabulary: the SVG settles the part shapes, while lighting, material separation, engraving relief and multi-angle checks determine whether the render reads as real laser-cut 3 mm MDF rather than flat computer graphics.</p>
+  <p>With the 2D cut sheet verified in millimetres, the next step was a Blender scene built from that optimised pattern. The scene now exists: Claude built it through the Blender MCP add-on on 6 December 2026, after the bus work below, and the renders are under <a href="#learn-carousel">Carrying it to the carousel</a>. Getting the best Blender output comes back to the same evaluation vocabulary: the SVG settles the part shapes, while lighting, material separation, engraving relief and multi-angle checks determine whether the render reads as real laser-cut 3 mm MDF rather than flat computer graphics.</p>
 
   <div class="tblwrap"><table class="tbl tbl--prose">
     <thead><tr><th>What has to read cleanly</th><th>Vocabulary and Blender setting</th><th>Why the cut-sheet workflow helps</th></tr></thead>
@@ -1891,6 +1892,64 @@ Typical requests:
     <li>Only one still was rendered. The animation and the other four cameras have not been checked.</li>
   </ul>
   <p>The model made every change. The person chose what to ask for, and judged each result.</p>
+</section>
+
+<section class="sec" id="learn-carousel">
+  <h2><span class="sec__n">Case study</span>Carrying the bus lessons to the crocodile carousel</h2>
+  <p>The bus showed which faults to name and in what order to fix them. The carousel scene was built with that list from the start, so the first render did not have to fail in the same ways. The work was done by Claude through the Blender MCP add-on on 6 December 2026, in Blender 5.3.</p>
+  <p>The request had three parts: show the carousel in a dark swamp world like the ntworldink.com home page, show the Raspberry Pi controlling the lights and the motor speed, and use the bus lessons. The geometry comes from the high-fidelity cut sheet in Stage 1, read by the same parser Gemini wrote for its fit check. The wiring follows the Waterfront Carousel station page: driver inputs IN1 to IN4 on GPIO 17, 18, 27 and 22, four lights on GPIO 5, 6, 13 and 19 through 220 ohm resistors, and an external 5 V supply for the motor.</p>
+
+  <h3>The bus fixes, applied before the first render</h3>
+  <div class="tblwrap"><table class="tbl tbl--prose">
+    <thead><tr><th>Fault named on the bus</th><th>Setting in the carousel scene</th></tr></thead>
+    <tbody>
+      <tr><td>Clipped emission</td><td>AgX view transform, so the green and cyan lights keep their colour</td></tr>
+      <tr><td>Shadow noise and aliasing</td><td>96 render samples for stills, 48 for the video; ray tracing on</td></tr>
+      <tr><td>Untextured materials</td><td>Procedural grain and weathering on the painted MDF; separate materials for boards, wires and metal</td></tr>
+      <tr><td>No bevels; flat shading</td><td>Small bevels on the panels; smooth shading on round parts</td></tr>
+      <tr><td>Flat world lighting</td><td>A dark teal swamp world with mist and haze in place of a flat colour</td></tr>
+      <tr><td>No depth of field</td><td>On, focused on the electronics in the close-up cameras</td></tr>
+      <tr><td>Z-fighting</td><td>Engraving and paint layers lifted off the panel faces; no coplanar faces</td></tr>
+      <tr><td>Only one camera checked</td><td>Five cameras rendered: hero, cutaway, electronics close-up, crocodile and the video camera</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>What came back</h3>
+  <figure class="fig fig--wide">
+    <img src="assets/carousel-pi-v2-hero-swamp.jpg" width="1280" height="720" loading="lazy" alt="Render of the blue and gold laser-cut crocodile carousel at night in a misty swamp of dead trees and palms, with glowing teal lines across the ground. Two crocodiles stand on the deck, a green and a cyan light glow at its edge, and a red and yellow emergency stop button sits beside the striped Tickets booth.">
+    <figcaption>Hero camera. The carousel, the Tickets booth and the emergency stop in the swamp world.</figcaption>
+  </figure>
+  <div class="two two--figs">
+    <figure class="fig">
+      <img src="assets/carousel-pi-v2-cutaway-electronics.jpg" width="1280" height="720" loading="lazy" alt="The carousel with its lower walls taken away. Under the deck sit the Raspberry Pi, the ULN2003 driver board with its four indicator lamps, rainbow ribbon wires, resistors on the light legs and the motor. The emergency stop box is on the right.">
+      <figcaption>Cutaway. The Pi, the driver board and the motor under the deck.</figcaption>
+    </figure>
+    <figure class="fig">
+      <img src="assets/carousel-pi-v2-electronics-macro.jpg" width="1280" height="720" loading="lazy" alt="Close-up of the ULN2003 driver board in front of the Raspberry Pi header. Coloured jumper wires run from the Pi pins to the board inputs, the motor plug sits in its white socket, four small resistors stand on the board and a larger resistor sits on a light leg above.">
+      <figcaption>Electronics close-up, with depth of field on the driver board.</figcaption>
+    </figure>
+  </div>
+
+  <h3>The video</h3>
+  <figure class="fig fig--wide">
+    <video controls preload="metadata" playsinline width="1280" height="720" poster="assets/carousel-pi-v2-video-poster.jpg">
+      <source src="assets/carousel-pi-v2-speed-leds-estop.mp4" type="video/mp4">
+    </video>
+    <figcaption>12.5 seconds, no sound. The speed ramps from 3 to 12 rpm and eases back to 6, the four lights fade in and run a chase, and the walls slide away. A readout shows the speed, the IN1 to IN4 pattern (slowed down) and the light levels. At about 10 seconds the emergency stop is pressed: the motor stops, the driver lamps go dark, and the Pi and the lights keep running.</figcaption>
+  </figure>
+
+  <h3>The second pass: the emergency stop</h3>
+  <p>The first render had no emergency stop, although the station page puts a normally closed stop in series on the external 5 V motor supply. The second pass added it: a mushroom button in a yellow box beside the Tickets booth, its two-core cable run to the motor supply, and a press near the end of the video. The first files were kept, and every second-pass output was saved as a new version.</p>
+  <p>The video shows what the wiring means. The stop cuts power to the motor only. The Pi has its own supply, so it keeps running, and so do the lights it drives. This is the design on the station page, and it is easier to see in a video than to explain.</p>
+
+  <h3>What the checks found</h3>
+  <ul>
+    <li><b>Interpenetrating parts.</b> The light holes in the top deck sit directly above the solid motor deck. A light's legs cannot reach the electronics bay. The cut sheet needs matching holes in the motor deck.</li>
+    <li><b>Prompt alignment.</b> The cut sheet has eight light holes; the station page wires four lights. The render fits four.</li>
+    <li><b>Quality against the reference.</b> The crocodiles render flat, because the cut sheet's crocodiles are flat laser-cut profiles. The reference images are sculpted AI renders. The scene matches their colour and setting, not their shape.</li>
+  </ul>
+  <p>None of these shows in a single hero render. They were found by checking the parts against each other and from several cameras, which is the multi-view check in the vocabulary.</p>
+  <p>The same build is drawn as a step-by-step wiring figure for students: <a href="../cyber-city/waterfront-carousel/wiring/">how the Pi, the driver board and the motor are wired</a>.</p>
 </section>
 
 <section class="sec" id="learn-students">
