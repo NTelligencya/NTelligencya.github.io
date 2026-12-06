@@ -704,3 +704,17 @@ Checked 5 December 2026 on a local server: every page at 1280 px and 390 px with
 - PD day, first theme: "Building the questions" in `THEME1` of `tools/pd-day/build-pd-doc.py` now states the skill's inputs and output, has a "Sample guide" download (`cdu-ict-pd-day/assets/example-competency-conversation-guide-vu23223-bsbins401-at1-at2.docx`) and a "Trial only" box asking the group for feedback. `doc.css` gained `.dlbtn`. Page regenerated; the generator now writes the social block itself.
 
 Not checked in a browser or on the live site. Not committed.
+
+## Subnetting from Zero (7 December 2026)
+
+New networking tool at `/simulations/networking/subnetting-from-zero/index.html`, with a `README.md` beside it. Single file, inline styles on the `ntwi-net.css` tokens (teal, steel, sage and mint only), no external JavaScript, no timers, no storage. Card added to the Networking group of `/simulations/index.html`, after the IP Address Calculator card. It links to the workbench (`04-ip-calculator.html`) as the practice calculator; the workbench itself was not changed.
+
+- Three sections: what subnetting is and why we use it; how the calculation works (prefix explorer, /8 to /30, with the six-step working rewritten live); quiz drills (eight question types, four practice sets, nine fictional NT scenarios, working shown after every answer).
+- Every number on the page is calculated by the block between `/* ==== CORE START ====` and `/* ==== CORE END ==== */`. The scenario bank is inside it, between `/* ==== SCENARIO BANK ====` and `/* ==== END SCENARIO BANK ==== */`; scenarios carry a private site block and device ranges, never typed addresses.
+- After any edit, run the checks in `tools/tests/subnetting-from-zero/` (commands in the tool's README). They compare the page's own code with Python's `ipaddress` module and must end with `FAILURES: 0`.
+- Sources are eight RFCs, cited with dates on the page and listed in the README.
+- Tools run: `build-index.js --sync`, `add-search.js`, `add-meta.js`. `add-search.js` again doubled the Index link and `search.js` tag on the 16 Cyber City pages; they were restored from HEAD. `add-meta.js` refreshed stale social tags on 14 other simulation pages; the workbench was restored from HEAD and still has a pending refresh.
+- `tools/index-meta.json` has a `title` override for the page ("Subnetting from Zero").
+- Build notes: `ntworldink-LIVE/subnetting-from-zero-build-notes.md`.
+
+Checked in Chromium at 1280px and 390px from `file://`. Not checked on the live site. Not committed.
