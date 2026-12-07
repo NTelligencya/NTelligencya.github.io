@@ -718,3 +718,16 @@ New networking tool at `/simulations/networking/subnetting-from-zero/index.html`
 - Build notes: `ntworldink-LIVE/subnetting-from-zero-build-notes.md`.
 
 Checked in Chromium at 1280px and 390px from `file://`. Not checked on the live site. Not committed.
+
+## How AI Reads a Handwritten Number (7 December 2026)
+
+New AI Workshop tool at `/simulations/how-ai-reads-a-number/index.html`, with a `README.md` beside it. Card added to the AI Workshop group of `/simulations/index.html`, second, after How AI Predicts the Next Word.
+
+- One interactive isometric figure (a "reading bench") built with the anatomy kit, like the Cyber City figures, in the site's teal and black with a light view button. Five steps: Ink, Numbers, Edges, Untrained, Trained. Site chrome copied from Turn the Knobs (star mark, wordmark, Simulation Tools link). Text sections: why it matters, the five steps, try it yourself, what the machine gets wrong, what is real in the figure, sources used.
+- Self-contained generated page (inline CSS and one inline module script, Google Fonts link only). Do not hand-edit it. The build files are beside the repo in `ntworldink-LIVE/how-ai-reads-a-number-build/`: `build.mjs` (figure, script and all page text; the last-updated date is `UPDATED`), `reader_model.json` (the numbers) and `train_model.py` (retrains the model). Rebuild steps are in the tool's README. A rebuild removes the social tags, so run `node tools/add-meta.js` afterwards.
+- Every number is real and comes from one `MODEL` object: the 2 is MNIST test image index 1; edge readings are a Sobel filter over its pixels; scores come from a small model trained on the 60,000 MNIST training images (97.3% on the 10,000 test images). The bench itself is invented and the page says so.
+- Tools run: `build-index.js --sync`, `add-search.js`, `add-meta.js`. `add-search.js` again doubled the Index link and `search.js` tag on the 16 Cyber City pages, and `add-meta.js` again touched the networking workbench (`04-ip-calculator.html`); all 17 were restored to HEAD. Restoring left 17 empty temporary files, moved to `ntworldink-LIVE/_to_delete/empty-tmp-2026-12-07/` for SD to delete.
+- `tools/index-meta.json` has the page's topic ("How AI works") and published date (2026-12-07).
+- Build notes: `ntworldink-LIVE/how-ai-reads-a-number-build-notes.md`. Two items there for SD to verify: the page range in the 1998 LeCun citation, and the unsourced line about a car camera reading a speed sign on the Stuart Highway.
+
+Checked in Chromium at 1280px and 390px from `file://`, dark and light, with the site fonts; no overflow, clean console, kit line-end check at 0. Not checked on the live site. Not committed.
