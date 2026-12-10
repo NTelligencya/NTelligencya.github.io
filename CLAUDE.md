@@ -747,3 +747,21 @@ New IT and Cyber page at `/simulations/it-cyber/256-bit-elliptic-curves/index.ht
 - Build notes: `ntworldink-LIVE/256-bit-elliptic-curves-build-notes.md`, including what was not verified (reference links not click-tested; NSA advisory PDF not opened; New York Times article cited without a URL).
 
 Checked in Chromium from `file://`: the site build at 1280px, dark and light, without the site fonts, with a clean console and the kit line-end check at 0; the same page without site chrome at 820px and 390px. The site build was not checked at phone width, with the site fonts, or on the live site. Not committed.
+
+## Light view for the shared pages (11 December 2026)
+
+A reader-chosen light view for pages that carry the site header. Dark stays the default.
+
+- Rule set by SD: artwork stays on dark. `header.site`, the hero bands (`.plate-band`, `.plate-strip`, `.hero-banner`, `.hp-page-hero`), artwork mastheads, message samples and `footer.site` keep the dark values in both views. Only the reading area turns light.
+- `/theme.js` (new) is loaded in `<head>`, not deferred. It sets `data-theme="light"` on `<html>` from `localStorage` key `ntwi-theme` and adds a text toggle ("Light view" / "Dark view") to `header.site .site-inner`.
+- `tools/add-theme.js` (new) adds the script tag after the `styles.css` link. 166 pages have it. Run it after adding a page with the site header.
+- Colours: `styles.css` section 26, plus the home page menu values at the foot of `homepage-parallax.css`. Light ground `#f6f5f1`, panels `#eeede8` and `#e5e4de`, text `#121215`, accent the dim teal `#0b5555`. The off-white and greys are new values, not from the palette list.
+- Dark only, no toggle (`DARK_ONLY` in `tools/add-theme.js`): all of `/cyber-city/`, `/simulations/` (the Tools catalogue and Network Architect), `/cdu-teaching-staff/ai-watermarking-and-provenance.html`, and `/digitalliteracy/`. Their page-level styles hard-code dark panels.
+- Not covered: every page without the site header (decks, simulations, crammers, flashcards, client tools). They stay dark.
+- Header change in both views: the search field is 170px wide at desktop widths (was 260px) to make room for the toggle, and between 901px and 1279px the header wraps onto a second row when the nav is long. Before this, the search field ran off the right edge at those widths.
+- Page-level text colours that needed a light value are listed under "Page-level colours" in section 26 (activity labels, callout labels in the Shadow AI manual, stumble labels, prompt gallery notes, tier cards, library topic list, five CDU teaching staff label styles).
+
+Checked 11 December 2026 in headless Chrome from a local server, all 166 pages: text contrast in light view at 1280px and 390px with no new failures against the dark view, no added horizontal overflow, no new script errors; toggle visible and clickable at 390, 768, 1024, 1280, 1440 and 1920px; the choice carries between pages. One page from each of 26 sections reviewed by eye. Content hidden at load (closed accordions, inactive tabs) and hover states were not checked. Not checked on the live site. Not committed.
+
+Open for SD: the faint private-access thumbnail beside the home page menu title is more visible on the light ground; `/digitalliteracy/digital-literacy-s1.html` renders unstyled in both views because its `styles.css` link does not resolve (it was like this before).
+

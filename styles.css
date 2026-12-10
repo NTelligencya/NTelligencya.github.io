@@ -2200,3 +2200,134 @@ footer.site.footer-plate > .container { padding-top: 52px; }
   .kit-part { grid-template-columns: 1fr; }
   .kit-part picture { justify-self: start; }
 }
+
+
+/* ============================================================
+   26. LIGHT VIEW
+   Switched on by /theme.js, which sets data-theme="light" on <html>
+   when the reader chooses it. Dark stays the default.
+
+   The rule: artwork stays on dark. The site header, the hero bands,
+   artwork mastheads and the footer keep the dark values in both
+   views; only the reading area between them turns light.
+
+   On the light ground the accent is the dim teal (#0b5555), because
+   the bright teal (#1ac9c9) is hard to read on a light colour.
+   ============================================================ */
+
+html[data-theme="light"] {
+  --bg: #f6f5f1; --bg-2: #eeede8; --bg-3: #e5e4de;
+  --text: #121215; --text-2: #4a4a51; --text-3: #65656c;
+  --accent: #0b5555; --accent-2: #0e7474; --accent-deep: #0b5555; --warm: #0b5555;
+  --accent-glow: rgba(11, 85, 85, 0.10);
+  --rule: #dcdbd4; --rule-2: #c9c8c0;
+  --accent-wash-2: rgba(11, 85, 85, 0.03);
+  --accent-wash-4: rgba(11, 85, 85, 0.05);
+  --accent-wash-6: rgba(11, 85, 85, 0.07);
+  --accent-wash-8: rgba(11, 85, 85, 0.09);
+  --accent-wash-12: rgba(11, 85, 85, 0.13);
+  --accent-line-25: rgba(11, 85, 85, 0.30);
+  --accent-line-35: rgba(11, 85, 85, 0.42);
+  --accent-line-40: rgba(11, 85, 85, 0.50);
+  color-scheme: light;
+}
+
+html[data-theme="light"] .noise-overlay { display: none; }
+
+/* --- Dark plates -------------------------------------------
+   These keep the dark values whatever the view. The scrims are
+   repeated here because a custom property that uses var(--bg) is
+   resolved where it is declared, at :root, not where it is used.
+   ---------------------------------------------------------- */
+
+html[data-theme="light"] :is(
+  header.site,
+  .plate-band,
+  .plate-strip,
+  .hero-banner,
+  .hp-page-hero,
+  .masthead-plate:has(.masthead-art),
+  .msg-sample,
+  .message-sample,
+  footer.site,
+  .plate-foot
+) {
+  --bg: #0a0a0c; --bg-2: #111114; --bg-3: #17171b;
+  --text: #f5f5f7; --text-2: #9b9ba0; --text-3: #6b6b70;
+  --accent: #1ac9c9; --accent-2: #4ddcdc; --accent-deep: #0b5555; --warm: #1ac9c9;
+  --accent-glow: rgba(26, 201, 201, 0.14);
+  --rule: #1f1f23; --rule-2: #2a2a30;
+  --accent-wash-2: rgba(26, 201, 201, 0.02);
+  --accent-wash-4: rgba(26, 201, 201, 0.04);
+  --accent-wash-6: rgba(26, 201, 201, 0.06);
+  --accent-wash-8: rgba(26, 201, 201, 0.08);
+  --accent-wash-12: rgba(26, 201, 201, 0.12);
+  --accent-line-25: rgba(26, 201, 201, 0.25);
+  --accent-line-35: rgba(26, 201, 201, 0.35);
+  --accent-line-40: rgba(26, 201, 201, 0.40);
+  --scrim-hero-vertical: linear-gradient(to bottom, rgba(10,10,12,0.72) 0%, rgba(10,10,12,0.5) 34%, rgba(10,10,12,0.78) 72%, #0a0a0c 100%);
+  --scrim-hero-right: linear-gradient(to left, #0a0a0c 0%, rgba(10,10,12,0.86) 34%, rgba(10,10,12,0) 100%);
+  --scrim-masthead: linear-gradient(to right, #0a0a0c 0%, rgba(10,10,12,0.95) 32%, rgba(10,10,12,0.6) 68%, rgba(10,10,12,0.8) 100%);
+  --scrim-band: linear-gradient(to right, #0a0a0c 0%, rgba(10,10,12,0.92) 18%, rgba(10,10,12,0.3) 40%, rgba(10,10,12,0.55) 100%);
+  --scrim-band-right: linear-gradient(to left, #0a0a0c 0%, rgba(10,10,12,0.92) 18%, rgba(10,10,12,0.3) 40%, rgba(10,10,12,0.55) 100%);
+  background-color: #0a0a0c;
+  color: #f5f5f7;
+  color-scheme: dark;
+}
+
+html[data-theme="light"] :is(.msg-sample, .message-sample) { background-color: #0d0d10; }
+
+/* --- Page-level colours ------------------------------------
+   Some pages set a text colour in their own style block that only
+   reads on a dark ground. Each one found when the light view was
+   checked gets a light value here. See tools/README.md.
+   ---------------------------------------------------------- */
+
+html[data-theme="light"] .activity-box .label { color: #f6f5f1; }
+html[data-theme="light"] .callout.breaks .callout-label,
+html[data-theme="light"] .stumble .stumble-label,
+html[data-theme="light"] .callout-settled .callout-title,
+html[data-theme="light"] .tier-card h4,
+html[data-theme="light"] .prompt-card .prompt-why strong,
+html[data-theme="light"] .library-topic-list a span { color: var(--text); }
+html[data-theme="light"] .prompt-card .prompt-why { color: var(--text-2); }
+html[data-theme="light"] .library-topic-list a { color: var(--text); }
+html[data-theme="light"] .library-topic-list li + li { border-top-color: var(--rule); }
+html[data-theme="light"] :is(.gwhy, .decl-field .k, .worked-row .wk, .review-phase-label, .dc-kicker) { color: var(--accent); }
+
+/* --- The toggle, both views -------------------------------- */
+
+.theme-toggle {
+  flex: none;
+  margin-left: 16px;
+  padding: 7px 12px;
+  border: 1px solid var(--rule-2);
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-2);
+  font: 500 11px/1 'JetBrains Mono', ui-monospace, monospace;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+.theme-toggle:hover { color: var(--text); border-color: var(--accent); }
+.theme-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+/* The full nav, the search field and the toggle do not fit on one line
+   inside the 1280px container, so the search field is narrower than its
+   original 260px, and below 1280px the header may wrap onto a second
+   row instead of clipping. */
+@media (min-width: 901px) {
+  header.site .site-search { width: 170px; }
+  .theme-toggle { margin-left: 10px; padding: 7px 9px; }
+}
+@media (min-width: 901px) and (max-width: 1279px) {
+  header.site .site-inner { flex-wrap: wrap; row-gap: 12px; }
+}
+
+@media (max-width: 900px) {
+  .theme-toggle { order: 1; margin-left: auto; }
+  .site-search { order: 2; }
+}

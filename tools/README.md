@@ -118,3 +118,27 @@ The two redirect stubs under `/resources/` are skipped, because they carry their
 | `apple-touch-icon.png` | 180 by 180, on a solid dark ground, since iOS does not handle transparency here |
 
 Every page shares one card. Per-section cards would mean one image per section and a change to `CARD` in the script; nothing else in the pipeline would need to move.
+
+# tools/add-theme.js
+
+Adds the light and dark view toggle to every page that carries the site header and links `styles.css`.
+
+```
+node tools/add-theme.js            apply
+node tools/add-theme.js --dry-run  report only
+```
+
+It makes one edit per page and is safe to rerun: `<script src="/theme.js"></script>` goes straight after the `styles.css` link in `<head>`. The script is not deferred, because the stored choice has to be applied before the first paint.
+
+Run it after adding a page with the site header, along with `add-search.js` and `add-meta.js`.
+
+Pages listed in `DARK_ONLY` at the top of the script keep the dark view and get no toggle. Rerunning the tool removes the script from any page later added to that list. Pages without `<header class="site">` (decks, simulations, flashcards, client tools) are not touched and are not covered by the light view.
+
+How the light view works:
+
+- `/theme.js` sets `data-theme="light"` on `<html>` when the reader has chosen it, and adds the toggle button to the header. Dark is the default. The choice is kept in `localStorage` under `ntwi-theme`.
+- The colours are in `styles.css`, section 26, with the home page menu values at the foot of `homepage-parallax.css`.
+- The site header, hero bands, artwork mastheads, message samples and the footer stay dark in both views.
+
+A page that sets its own text colours in a page-level style block can read badly in light view. Check a new page in both views. If a colour only works on dark, add a light value under "Page-level colours" in section 26, or add the page to `DARK_ONLY`.
+
