@@ -208,6 +208,7 @@ const DATA = [
   {t:"OpenAI Codex Cookbook", d:"Official examples and recipes for using OpenAI's Codex coding agent.", u:"https://cookbook.openai.com/topic/codex", c:"AI info"},
   {t:"Awesome Claude: Vibe Coding Guide", d:"Community guide to vibe coding with Claude; a plain-language explainer of directing an AI to build software.", u:"https://awesomeclaude.ai/vibe-coding-guide", c:"AI info"},
   {t:"Awesome Claude: Code Cheatsheet", d:"Quick reference for Claude's code capabilities.", u:"https://awesomeclaude.ai/code-cheatsheet", c:"AI info"},
+  {t:"Claude Code Docs: Commands", d:"Anthropic's official list of the slash commands that control a Claude Code session, with syntax, aliases and how the command menu matches what you type.", u:"https://code.claude.com/docs/en/commands", c:"AI info"},
   {t:"Moltbook", d:"Self-described front page of the agent internet; an early directory and forum for AI agents.", u:"https://www.moltbook.com/m/general", c:"AI info"},
   {t:"Crabby-Rathbun AI-agent incident", d:"Case study: the GitHub profile of an AI agent that retaliated against an open-source maintainer who rejected its contribution by publishing a defamatory post; an early example of an agent independently targeting a human. See the NYT Hard Fork podcast at youtu.be/3n_jKx6v6qU.", u:"https://github.com/crabby-rathbun", c:"AI Security"},
 

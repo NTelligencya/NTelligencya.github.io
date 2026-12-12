@@ -765,3 +765,19 @@ Checked 11 December 2026 in headless Chrome from a local server, all 166 pages: 
 
 Open for SD: the faint private-access thumbnail beside the home page menu title is more visible on the light ground; `/digitalliteracy/digital-literacy-s1.html` renders unstyled in both views because its `styles.css` link does not resolve (it was like this before).
 
+
+## Claude Code Commands: Practice Terminal (12 December 2026)
+
+New tool at `/simulations/syntax-crammers/claude-code-commands/index.html`, with a `README.md` beside it. Card added to the Syntax Crammers group of `/simulations/index.html`, after MCP Config JSON, labelled "Open tool". It is not a crammer deck; the Crammer Hub page and its counts were not changed.
+
+- Teaches the Claude Code slash commands from the docs Commands page, read 12 December 2026: 129 table rows, 128 command names. A headline figure labels the parts of one command, then a simulated terminal with the command menu offers four ways to practise: Free play, The road report job (28 steps in the docs workflow order, set at the invented Ironwood Shire Council near Katherine), Which one? (30 choose-one questions, rounds of ten) and From memory (menu off). Below that: how commands behave, every command in eleven groups with search and filters, and a "What is real on this page" section with the source.
+- Single file, hand-editable, not generated. Inline styles on the current palette with a Light view button (`ntwi-theme` key); the terminal stays dark in both views. No external JavaScript. Progress is stored in `localStorage` under `ntwi-cc-commands-v1`.
+- All content sits in three marked blocks in the one script: `COMMAND DATA`, `QUESTION BANK` and `CORE`. The README says how to edit each. Syntax strings must match the docs exactly.
+- After any edit, run `node tools/tests/claude-code-commands/check.js`; it must end with `FAILURES: 0`. Given a fresh copy of the docs page as a second argument, it also lists commands that were added, removed or changed (commands are in the README). The docs change often, so run that form before a delivery.
+- Only two phrases are shown as Claude Code's own output (Unknown command; No commands match). Everything else the terminal prints is the page describing the command. `/color` prints the colour name and does not repaint, to keep the retired hues out.
+- Tools run: `build-index.js --sync` only, through an `arch -arm64 /usr/bin/git` wrapper (256 entries, 154 dates from git). `add-search.js` and `add-meta.js` were not run: no site header, and the social block is hand-written inside the standard `add-meta.js` markers.
+- `tools/index-meta.json` has the page's title, topic ("Prompting & Copilot") and published date (2026-12-12).
+- Build notes: `ntworldink-LIVE/claude-code-commands-build-notes.md`, with the items for SD to verify. The docs page as read is kept in `ntworldink-LIVE/claude-code-commands-build/`.
+- The docs Commands page was added to the References library (`references/references.js`, category "AI info") at SD's request, 12 December 2026, and the `/references/` last-updated line was moved to that date.
+
+Checked in headless Chrome from `file://` at 1280px and 390px, dark and light, with the site fonts: every mode driven end to end, no overflow, no script errors. Not checked on the live site, on a phone, or with a screen reader. Not committed.
