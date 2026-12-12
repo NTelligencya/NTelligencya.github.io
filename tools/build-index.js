@@ -87,6 +87,7 @@ const SKIP_URLS = new Set([
   '/AI Workshop Gallery Pages/site/resources/basic-prompts-gallery.html',  // redirect stub to /resources/basic-prompts-gallery.html (20 Sept 2026)
   '/client-access/',                      // discreet noindex hub, reached from homepage artwork
   '/client-access/nt-travel-planner/',    // SD's internal NT travel planning tool (23 Sept 2026); noindex, not a learning resource
+  '/client-access/ctf-knowledge-engineering/',  // NTellWorldInk internal CTF course (12 Dec 2026); noindex client-access page
 ]);
 
 // Filename patterns excluded.
