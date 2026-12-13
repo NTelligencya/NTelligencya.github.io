@@ -669,6 +669,13 @@ Signal, program and circuit panel on the carousel figure (10 December 2026). `/c
 - Known mismatch left for SD: the data centre page's Suricata rule watches the BMS on port 80; the technical manual and the SOC page use port 8080.
 - Checked from staged copies at 1280 px and 390 px with a clean console; figures pass the kit's line-end check in light and dark. Not checked on the live site. Not committed.
 
+### Added 13 December 2026: tabs and Teardown models
+
+- `/cyber-city/index.html` now has two tabs on one page: City map (`#city`) and Models and teardowns (`#models`). The model catalogue, laser files, MDF gallery and checklist moved to the second tab with one sentence changed. The four interactive figures stay on the first. The tabs are plain links; `showTab` and `openFromHash` in `cyber-city.js` open the tab that holds the hash target, so older links such as `#model-catalogue` still work. One page, not two, because the MDF gallery cards load the inspector on the map tab. With no script, both tabs show.
+- `#teardown-models` sits directly under the MDF gallery and uses the same `.asset-grid` and `.asset-card`. Add a card only when its page exists.
+- `/cyber-city/waterfront-carousel/teardown/index.html` is the first Teardown model: a self-contained, GENERATED page (three.js, light studio look, Inter), the same kind of exception as the figures. Source and `rebuild.sh` and `publish.sh` are in `Websites/skill-tests-waterfront-carousel/teardown/`. Later stations build in `ntworldink-LIVE/cyber-city-teardown-build/`, which also holds the publish and picture scripts.
+- Conflicts between station pages and wiring pages wait for SD; they are listed in `ntworldink-LIVE/cyber-city-teardown-build-notes.md`.
+- Checked over a local server at 1280 px and 390 px. Not checked on the live site. Not committed.
 
 ## Raspberry Pi course (5 December 2026)
 

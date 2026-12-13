@@ -411,10 +411,47 @@
     });
   }
 
+  /* Two tabs on one page. A hash opens the tab that holds its target, so #models and
+     older links such as #model-catalogue both land in the right place. With no script, both tabs show. */
+  function showTab(name) {
+    document.querySelectorAll('[data-tabpanel]').forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-tabpanel') !== name;
+    });
+    document.querySelectorAll('[data-tablink]').forEach(function (link) {
+      if (link.getAttribute('data-tablink') === name) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+
+  function openFromHash() {
+    var id = location.hash.slice(1);
+    var target = id ? document.getElementById(id) : null;
+    var panel = target && target.closest('[data-tabpanel]');
+    if (!id || panel) showTab(panel ? panel.getAttribute('data-tabpanel') : 'city');
+    if (panel === target && panel) window.scrollTo({ top: 0, behavior: 'instant' });
+    else if (panel) target.scrollIntoView({ behavior: 'instant' });
+  }
+
+  document.querySelectorAll('[data-tablink]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      if (location.hash !== link.hash) history.pushState(null, '', link.hash);
+      showTab(link.getAttribute('data-tablink'));
+    });
+  });
+  window.addEventListener('hashchange', openFromHash);
+  window.addEventListener('popstate', openFromHash);
+
   document.querySelectorAll('[data-station]').forEach(function (el) {
     el.addEventListener('click', function () {
       var id = el.getAttribute('data-station');
       renderInspector(id);
+      /* The gallery cards sit on the other tab, so bring the map tab forward first */
+      if (el.classList.contains('station-card-select')) {
+        history.pushState(null, '', '#stationInspector');
+        showTab('city');
+      }
       var inspEl = document.getElementById('stationInspector');
       if (inspEl && el.classList.contains('station-card-select')) {
         inspEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -529,4 +566,14 @@
 
   setMapView('physical');
   renderInspector('ev');
+  openFromHash();
+  /* Pictures and fonts that arrive late move the page, so settle on the target once more after loading,
+     unless the reader has already started to scroll. */
+  var readerMoved = false;
+  ['wheel', 'touchstart', 'keydown', 'pointerdown'].forEach(function (type) {
+    window.addEventListener(type, function () { readerMoved = true; }, { once: true, passive: true });
+  });
+  window.addEventListener('load', function () {
+    if (location.hash && !readerMoved) setTimeout(openFromHash, 60);
+  });
 })();

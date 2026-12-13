@@ -700,6 +700,49 @@
     line-height: 1.45;
   }
 
+  .city-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 28px;
+    margin: 26px 0 24px;
+  }
+
+  .city-tabs a {
+    padding: 12px 2px;
+    border-bottom: 2px solid transparent;
+    color: var(--text-2);
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .city-tabs a:hover {
+    color: var(--text);
+  }
+
+  .city-tabs a[aria-current] {
+    color: var(--text);
+    border-bottom-color: var(--accent);
+  }
+
+  #models > .part:first-child {
+    margin-top: 0;
+    padding-top: 0;
+  }
+
+  #models > .part:first-child .part-header {
+    border-top: 0;
+  }
+
+  [data-tabpanel][hidden] {
+    display: none;
+  }
+
+  .teardown-card {
+    color: inherit;
+    text-decoration: none;
+  }
+
   @media (max-width: 960px) {
     .cat-head { display: none; }
     .cat-row {
@@ -758,6 +801,12 @@
   <h1>The City at a Glance</h1>
   <p class="subtitle">A 3 m by 1.5 m tabletop model of Darwin and desk-sized Mini District built in laser-cut 3 mm MDF, mapping real Raspberry Pi, OpenPLC, and Arduino CAN controllers across six network trust zones.</p>
 
+  <nav class="city-tabs" aria-label="Cyber City sections">
+    <a href="#city" data-tablink="city" aria-current="page">City map</a>
+    <a href="#models" data-tablink="models">Models and teardowns</a>
+  </nav>
+
+  <div data-tabpanel="city">
   <div class="page-meta">
     <span class="page-meta-item">ADDRESSING &middot; <strong>10.zone.site.0/24 + 203.0.113.0/24</strong></span>
     <span class="page-meta-item">MATERIAL &middot; <strong>3 mm MDF on Trotec Speedy 360</strong></span>
@@ -768,7 +817,7 @@
     <a class="btn btn-primary" href="connected-ev/index.html">Open Connected EV Scenario Lab &rarr;</a>
     <a class="btn btn-ghost" href="waterfront-carousel/index.html">Open Motorised Waterfront Carousel &rarr;</a>
     <a class="btn btn-ghost" href="../simulations/it-cyber/network-architect.html">Companion Network Architect Lab &rarr;</a>
-    <a class="btn btn-ghost" href="#model-catalogue">17-Element Cut &amp; Build Catalogue &darr;</a>
+    <a class="btn btn-ghost" href="#model-catalogue">17-Element Cut &amp; Build Catalogue &rarr;</a>
     <a class="btn btn-download" href="assets/trotec%20city%20models/mock%20ups%20catalogue.pdf" target="_blank" rel="noopener">
       3 mm MDF Mock-Ups Catalogue (.pdf)
     </a>
@@ -800,9 +849,13 @@
       <div class="zone-legend-sub">203.0.113.0/24 &middot; Homes, Starlink, EV</div>
     </div>
   </div>
+  </div>
 </section>
 
 <main class="content-body">
+
+<!-- TAB: CITY MAP -->
+<div id="city" data-tabpanel="city">
 
   <!-- INTERACTIVE TOPOLOGY + TECHNICAL INSPECTOR -->
   <section class="container-hub" id="topology">
@@ -1177,6 +1230,11 @@
     </div>
   </section>
 
+
+</div>
+
+<!-- TAB: MODELS AND TEARDOWNS -->
+<div id="models" data-tabpanel="models">
 
   <!-- 4-COLUMN LASER-CUT & MODEL ASSEMBLY CATALOGUE INDEX (ALL 17 ELEMENTS) -->
   <section class="container-hub part" id="model-catalogue">
@@ -1769,7 +1827,7 @@
       <span>All 12 3 mm MDF model renders wired from cyber-city/assets</span>
     </div>
     <h2>Darwin landmarks, residences, and fleet in 3 mm MDF</h2>
-    <p>Click any model card below to load its subnet, hardware pinout, and security exercise into the inspector above.</p>
+    <p>Click any model card below to load its subnet, hardware pinout, and security exercise into the inspector on the City map tab.</p>
 
     <div class="btn-group" style="margin: 18px 0 6px;">
       <button type="button" class="mode-btn is-active" data-zonefilter="all">All Models (12)</button>
@@ -1903,6 +1961,28 @@
     </div>
   </section>
 
+  <!-- TEARDOWN MODELS: one card for each finished 3D model, same grid as the MDF gallery. Add a card only when its page exists. -->
+  <section class="container-hub part" id="teardown-models">
+    <div class="part-header">
+      <span class="part-tag">Teardown models</span>
+      <span>Interactive 3D models you can run and take apart in the browser</span>
+    </div>
+    <h2>Teardown models of the city hardware</h2>
+    <p>Each model runs from the same numbers as its station page. Open one, start it, lift the parts apart, and watch the readouts change as you work the controls.</p>
+
+    <div class="asset-grid">
+      <a class="asset-card teardown-card" href="waterfront-carousel/teardown/index.html">
+        <img src="waterfront-carousel/teardown/exhibit-carousel-teardown.jpg" alt="3D model of the crocodile carousel lifted apart above its base, with the roof, crocodiles, turntable and motor separated">
+        <div class="asset-card-body">
+          <div class="asset-zone-tag"><span class="z-dot" style="background:var(--zone-comm)"></span><span>Blue &middot; Community &middot; VLAN 304</span></div>
+          <h3>Waterfront Crocodile Carousel</h3>
+          <p>Lift the ride off its stepper motor, follow the four-wire pattern from the Raspberry Pi, and press the emergency stop to see what loses power.</p>
+          <div class="asset-file-line">Open the teardown model &rarr;</div>
+        </div>
+      </a>
+    </div>
+  </section>
+
   <!-- PERSISTENT BUILD & LEARNING CHECKLIST -->
   <section class="container-hub part" id="checklist">
     <div class="part-header">
@@ -1927,8 +2007,13 @@
       <li data-idx="11">Step through Jordan's 5-stop Connected EV route, map ISM-2099, ISM-2100, and ISM-2101 to the leaked telemetry, and harden MQTT (TLS 8883 + signed commands) and the Gateway ECU.</li>
     </ul>
 
-    <p class="last-updated">Last updated 13 December 2026</p>
   </section>
+
+</div>
+
+<div class="container-hub">
+  <p class="last-updated">Last updated 13 December 2026</p>
+</div>
 
 </main>
 
