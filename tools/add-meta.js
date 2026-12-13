@@ -51,6 +51,7 @@ const SKIP_DIRS = new Set([
   'node_modules',
   'assets',
   'cyber-city',        // noindex Cyber City Darwin project; keeps relative icon links intact
+  'cyber-tales',       // noindex Cyber Security Tales series; preserves bespoke chapter share cards
 ]);
 
 const SKIP_PATTERNS = [

@@ -796,3 +796,14 @@ New tool at `/simulations/syntax-crammers/claude-code-commands/index.html`, with
 - The docs Commands page was added to the References library (`references/references.js`, category "AI info") at SD's request, 12 December 2026, and the `/references/` last-updated line was moved to that date.
 
 Checked in headless Chrome from `file://` at 1280px and 390px, dark and light, with the site fonts: every mode driven end to end, no overflow, no script errors. Not checked on the live site, on a phone, or with a screen reader. Not committed.
+
+
+## The Book of Cyber Security Tales for Territory Adults (13 December 2026)
+
+New ten-part interactive cybersecurity explainer series at `/client-access/cyber-tales/index.html` and `/client-access/cyber-tales/episodes/<slug>.html`, linked from a featured illustrated banner card (`.access-feature--tales`) on `/client-access/index.html`.
+
+- Ten standalone chapters starring SD's signature watercolour characters (Plux, Cooper, Charles and Todd), bylined "sh*t you should know but don't": `bitcoin`, `password-manager`, `browser-extension`, `cloud-storage`, `vpn`, `phishing`, `two-factor-authentication`, `algorithm`, `cookies` and `qr-code`.
+- Self-contained deliberate exception to the shared-chrome rule, like the other client-access tools and decks: warm parchment storybook stylesheet (`styles/storybook.css`), custom license-free procedural ink-and-wash SVG diagram engine (`engine/ink-wash.js`, variable-pressure spring-damped strokes, off-register watercolour washes and clickable scalloped thought clouds), episode registry (`data/episodes.js`), watercolour character vignettes (`assets/characters/`), and contributor bible (`AGENTS.md` and `README.md`).
+- Five playable state-machine stages per chapter (`0. What Plux Thinks` plus four reality steps) with a clickable hand-drawn statechart rules modal and an automated reachability checker (`episodes/<slug>.check.mjs`).
+- Client-access visibility: every HTML page carries `<meta name="robots" content="noindex,nofollow">` and chapter-specific Open Graph preview tags. `'cyber-tales'` is listed in `SKIP_DIRS` in both `tools/build-index.js` and `tools/add-meta.js`, keeping all eleven pages out of `sitemap.xml` and `search-index.json` while preserving their custom social share images.
+- Verified 13 December 2026: all ten `.check.mjs` statechart tests pass (`5/5` states each, zero dead-ends); driven in Chromium over a local server at 1280px across `/client-access/`, the series hub and all fifty diagram stages with zero console errors or failed requests. Not checked on the live site. Not committed; left in the working tree for SD to review and push.
