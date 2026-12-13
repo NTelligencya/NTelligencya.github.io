@@ -45,4 +45,12 @@ The Cyber City pages now link the `*-high-fidelity.svg` sheets (24 November 2026
 
 - Five-colour standard: black fill engrave, blue score, magenta inner cuts, red outer cuts, green labels (off in Ruby). Joints carry a 0.20 mm kerf allowance. `trotec-ruby-profile-guide.md` has the layer order and starting settings.
 - `calibration-strip.svg`: cut first on each new batch of MDF to set thickness and kerf.
-- `preview-*.svg`: wood-toned engraved previews. Each station page shows the matching preview under its cut sheet, because hairline sheets read faintly on screen. Single-model previews exist for the bus, public building, carousel and Connected EV ute; the rest are in three batch previews (signs and vehicles; homes and water tower; civic and commercial).
+- `preview-*.svg`: wood-toned engraved previews. Each station page shows the matching preview under its cut sheet, because hairline sheets read faintly on screen. Single-model previews exist for the bus, public building, carousel, Connected EV ute, Port of Darwin, and Defence Base gate; the rest are in batch previews (signs and vehicles; homes and water tower; civic and commercial; backdrop panels; Starlink satellites).
+
+## Full 17-element catalogue sync and Blender assemblies (added 13 December 2026)
+
+Synced the remaining Trotec Speedy 360 cut sheets, wood-toned previews, 3 mm MDF mock-up thumbnails, and Blender `.blend` assemblies into `cyber-city/assets/` to power the 17-row four-column Laser-Cut and Model Assembly Catalogue (`#model-catalogue`) on `/cyber-city/index.html`:
+
+- `Laser files/` additions: `port-of-darwin-high-fidelity.svg`, `preview-port-of-darwin.svg`, `defence-base-gate-high-fidelity.svg`, `preview-defence-base-gate.svg`, `public-building-428mm-sheet-1-of-2.svg`, `public-building-428mm-sheet-2-of-2.svg`, `backdrop-1-wetland-sunset-high-fidelity.svg`, `backdrop-2-tin-shed-harbour-high-fidelity.svg`, `backdrop-3-remote-road-sign-high-fidelity.svg`, `preview-backdrop-panels.svg`, `preview-starlink-satellites.svg`, `waterfront-carousel-high-fidelity.svg`, and `preview-waterfront-carousel.svg`.
+- `trotec city models/` additions: `port-of-darwin-mockup.png`, `defence-base-gate-mockup.png`, `connected-ev-ute-mockup.png`, `coastal-backdrops-mockup.png` (plus individual harbour, shed, and road-sign tiles), `waterfront-carousel-mockup.png`, and `waterfront-carousel-3d-render.png`.
+- `Blender/` assembly files: `darwin-bus-microcontroller-sim-v4-evaluated.blend`, `darwin-bus-v2-cut-parts.blend`, `waterfront-carousel-pi-swamp-scene-v2.blend`, and `build_carousel_assembly_check.py`.
