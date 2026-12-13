@@ -763,6 +763,8 @@ A reader-chosen light view for pages that carry the site header. Dark stays the 
 
 Checked 11 December 2026 in headless Chrome from a local server, all 166 pages: text contrast in light view at 1280px and 390px with no new failures against the dark view, no added horizontal overflow, no new script errors; toggle visible and clickable at 390, 768, 1024, 1280, 1440 and 1920px; the choice carries between pages. One page from each of 26 sections reviewed by eye. Content hidden at load (closed accordions, inactive tabs) and hover states were not checked. Not checked on the live site. Not committed.
 
+Follow-up fixes, 13 December 2026, from a contrast audit of all 166 pages in light view: `--accent-2` in light view darkened from `#0e7474` to `#0b6a6a` (teal code and links on the `#e5e4de` panels now pass 4.5:1); breadcrumb separators take `--text-3` (the Shadow AI manual set them to the border grey); Excel grid header cells (`.xl-grid` th and `.corner`) take the light panel colours instead of their hard-coded dark fills. Re-audit: no remaining failures except false positives (SVG figure text measured by `color` not `fill`, the deliberate redaction bars, video fallback text) and one amber label on `/roper-gulf/session-2.html` at 4.18:1, which reads the same in dark view.
+
 Open for SD: the faint private-access thumbnail beside the home page menu title is more visible on the light ground; `/digitalliteracy/digital-literacy-s1.html` renders unstyled in both views because its `styles.css` link does not resolve (it was like this before).
 
 
