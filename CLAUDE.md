@@ -674,8 +674,14 @@ Signal, program and circuit panel on the carousel figure (10 December 2026). `/c
 - `/cyber-city/index.html` now has two tabs on one page: City map (`#city`) and Models and teardowns (`#models`). The model catalogue, laser files, MDF gallery and checklist moved to the second tab with one sentence changed. The four interactive figures stay on the first. The tabs are plain links; `showTab` and `openFromHash` in `cyber-city.js` open the tab that holds the hash target, so older links such as `#model-catalogue` still work. One page, not two, because the MDF gallery cards load the inspector on the map tab. With no script, both tabs show.
 - `#teardown-models` sits directly under the MDF gallery and uses the same `.asset-grid` and `.asset-card`. Add a card only when its page exists.
 - `/cyber-city/waterfront-carousel/teardown/index.html` is the first Teardown model: a self-contained, GENERATED page (three.js, light studio look, Inter), the same kind of exception as the figures. Source and `rebuild.sh` and `publish.sh` are in `Websites/skill-tests-waterfront-carousel/teardown/`. Later stations build in `ntworldink-LIVE/cyber-city-teardown-build/`, which also holds the publish and picture scripts.
-- Conflicts between station pages and wiring pages wait for SD; they are listed in `ntworldink-LIVE/cyber-city-teardown-build-notes.md`.
-- Checked over a local server at 1280 px and 390 px. Not checked on the live site. Not committed.
+- Checked over a local server at 1280 px and 390 px. Not checked on the live site. Committed in `5d4fbb9`.
+
+### Simplest build rule (13 December 2026)
+
+- SD's rule: the basic build of every station is the simplest one, with the fewest component parts; complexity can be added later. Extra scenarios, such as the hackable EV camera hack, live on the website as labelled blueprints or extensions ("Extension, not in the basic build"). Teardown models show the basic build only and may mention extensions as labelled notes.
+- Settled by the rule, station page and wiring page now agree: Port of Darwin (SG90 gate servo, two beacon LEDs on GPIO 17 and 27 under Coil 0, no crane light, no push-buttons); Royal Darwin Hospital (mains sense on GPIO 23, as in the station's published code; no generator fan, ambulance light or test button); Defence Base (10.20.1.30 is a Pi Zero 2 WH with one PIR on GPIO 4). The Pi 5 camera version of the Defence gate is kept at `/cyber-city/defence-base/wiring/stage-b-extension/`.
+- Still waiting for SD: Power and Water (GPIO 5 and 6, level lights or float switches), Casuarina (defrost limit 15 or 3 minutes), and which way the hospital relay rests. Both options are in `ntworldink-LIVE/cyber-city-teardown-build-notes.md`. Do not build those Teardown models until they are answered.
+- The Port, Hospital and Defence wiring pages are now generated from `ntworldink-LIVE/cyber-city-wiring-figures-build/` (`sh build.sh`), not from the vault's `Website figures/`. The vault copies are the older, fuller builds; rebuilding from them would undo these changes.
 
 ## Raspberry Pi course (5 December 2026)
 

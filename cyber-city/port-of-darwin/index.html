@@ -101,7 +101,7 @@
         <div class="topo-btn-group">
           <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Physical &amp; GPIO Wiring" data-summary="Port PLC (Raspberry Pi 4) drives the SG90 boom servo on PWM GPIO 18 and navigation beacon LEDs on GPIO 17/27, patched directly into Port 2 of the dedicated TP-Link TL-SG108E OT switch.">Physical &amp; GPIO</button>
           <button type="button" class="topo-btn" data-topomode="logical" data-title="Logical Subnet &amp; VLAN 101" data-summary="10.10.1.0/24 sits inside Vital OT (10.10.x.0/24). Port HMI (.10) polls Port PLC (.20) over TCP 502 and provides local Stratum-10 NTP time when external uplinks are severed.">Subnet &amp; VLAN</button>
-          <button type="button" class="topo-btn" data-topomode="fortify" data-title="ASD CI Fortify Isolation" data-summary="Unplugging the single RJ45 coupler on the OT Isolation Plinth disconnects VLANs 101 to 106 from the City Firewall while local HMI-to-PLC crane and gate control keeps running.">CI Fortify Isolation</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="ASD CI Fortify Isolation" data-summary="Unplugging the single RJ45 coupler on the OT Isolation Plinth disconnects VLANs 101 to 106 from the City Firewall while local HMI-to-PLC beacon and gate control keeps running.">CI Fortify Isolation</button>
         </div>
       </div>
 
@@ -190,7 +190,7 @@
         <tr>
           <td><a href="https://www.raspberrypi.com/products/raspberry-pi-4-model-b/" target="_blank" rel="noopener">Raspberry Pi 4 Model B</a></td>
           <td><code>10.10.1.20/24</code> · M2.5 58 &times; 49 mm mounts</td>
-          <td>Runs OpenPLC runtime driving the wharf crane beacons and boom gate servo</td>
+          <td>Runs OpenPLC runtime driving the wharf navigation beacons and boom gate servo</td>
         </tr>
         <tr>
           <td>SG90 Micro Servo + 2x 5 mm LEDs</td>
@@ -261,7 +261,7 @@ alert tcp !10.10.1.10 any -> 10.10.1.20 502 (msg:"CYBERCITY Unauthorised Port Mo
       <li data-idx="1">Confirm Port PLC (10.10.1.20) and Port HMI (10.10.1.10) communicate on untagged VLAN 101 across the TP-Link TL-SG108E switch.</li>
       <li data-idx="2">Demonstrate the unsegmented pymodbus coil-1 write on TCP 502, then block Community-to-OT traffic on the City Firewall and PLC host firewall.</li>
       <li data-idx="3">Trigger Suricata alert SID 100001 on the SOC mirror-port capture adapter and verify the log entry on 10.20.9.10.</li>
-      <li data-idx="4">Pull the physical OT Isolation Plinth coupler (<a href="https://www.cyber.gov.au/publication/ci-fortify-advice-for-isolating-vital-systems" target="_blank" rel="noopener">ASD CI Fortify</a>) and verify local HMI crane and gate control continues uninterrupted.</li>
+      <li data-idx="4">Pull the physical OT Isolation Plinth coupler (<a href="https://www.cyber.gov.au/publication/ci-fortify-advice-for-isolating-vital-systems" target="_blank" rel="noopener">ASD CI Fortify</a>) and verify local HMI beacon and gate control continues uninterrupted.</li>
     </ul>
 
     <ul class="sources">
@@ -281,7 +281,7 @@ alert tcp !10.10.1.10 any -> 10.10.1.20 502 (msg:"CYBERCITY Unauthorised Port Mo
       </a>
     </div>
 
-    <p class="last-updated">Last updated 28 November 2026</p>
+    <p class="last-updated">Last updated 13 December 2026</p>
   </section>
 </main>
 
