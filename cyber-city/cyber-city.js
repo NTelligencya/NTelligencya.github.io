@@ -14,10 +14,10 @@
       weakness: 'Before hardening, the university zone can reach TCP port 502 (Modbus has no authentication); one pymodbus coil write opens the boom gate.',
       control: 'Default-deny on the city firewall, PLC host firewall allowing only HMI 10.10.1.10, Suricata alert on unauthorised Modbus, and physical OT isolation plinth.',
       code: '# Attacker test (before): open boom gate coil 1 on TCP 502\npython3 -c "from pymodbus.client import ModbusTcpClient; c=ModbusTcpClient(\'10.10.1.20\'); c.write_coil(1, True)"\n\n# Blue team host rule on Port PLC (accept HMI only)\nsudo nft add rule inet filter input tcp dport 502 ip saddr != 10.10.1.10 drop',
-      img: 'assets/trotec%20city%20models/port-crane.jpeg',
-      imgCaption: '3 mm MDF Port of Darwin gantry crane and SG90 boom gate on the workbench (port-crane.jpeg).',
-      svgCut: 'assets/Laser%20files/hwy-signs-high-fidelity.svg',
-      svgLabel: 'Download hwy-signs-high-fidelity.svg',
+      img: 'assets/trotec%20city%20models/port-of-darwin-mockup.png',
+      imgCaption: '3 mm MDF Port of Darwin OpenPLC shed, FS90 boom gate, and STS gantry crane (port-of-darwin-mockup.png).',
+      svgCut: 'assets/Laser%20files/port-of-darwin-high-fidelity.svg',
+      svgLabel: 'Download port-of-darwin-high-fidelity.svg',
       pageUrl: 'port-of-darwin/index.html',
       pageLabel: 'Open Port of Darwin Page'
     },
@@ -128,10 +128,10 @@
       weakness: 'Network perimeter blocks external scans, so exposure arrives physically via Jordan\'s paired connected EV ute in the base car park (ISM-2099/2100/2101).',
       control: 'Dedicated physical switch and firewall port, syslog forwarding to SOC 10.20.9.10, and PSPF/ISM connected-vehicle mobile device policy.',
       code: '# Defence gate PIR event forwarded to SOC rsyslog (UDP 514)\nlogger -n 10.20.9.10 -P 514 "DEF-GATE: motion triggered at 10.20.1.30"',
-      img: 'assets/trotec%20city%20models/police-vehicle.jpeg',
-      imgCaption: 'Government & Defence fleet aesthetic in 3 mm laser-cut MDF (police-vehicle.jpeg).',
-      svgCut: 'assets/Laser%20files/police-vehicle-high-fidelity.svg',
-      svgLabel: 'Download police-vehicle-high-fidelity.svg',
+      img: 'assets/trotec%20city%20models/defence-base-gate-mockup.png',
+      imgCaption: '3 mm MDF Defence Base guardhouse, PIR mount, boom gate, and Stage B EV camera post (defence-base-gate-mockup.png).',
+      svgCut: 'assets/Laser%20files/defence-base-gate-high-fidelity.svg',
+      svgLabel: 'Download defence-base-gate-high-fidelity.svg',
       pageUrl: 'defence-base/index.html',
       pageLabel: 'Open Defence Base Page'
     },
@@ -303,8 +303,8 @@
       code: '# Overseas cloud command that unlocks Jordan\'s ute while parked at Defence (before fix)\nmosquitto_pub -h 198.51.100.20 -t "ev/EVU-0417/cmd" -m "UNLOCK"',
       img: 'assets/trotec%20city%20models/ev-ute.jpeg',
       imgCaption: '3 mm MDF dual-cab Connected EV ute on the workbench (ev-ute.jpeg); interactive 5-stop lab linked below.',
-      svgCut: 'assets/Laser%20files/police-vehicle-high-fidelity.svg',
-      svgLabel: 'Download Dual-Cab Ute Cut Sheet (.svg)',
+      svgCut: 'assets/Laser%20files/connected-ev-ute-high-fidelity.svg',
+      svgLabel: 'Download connected-ev-ute-high-fidelity.svg',
       pageUrl: 'connected-ev/index.html',
       pageLabel: 'Open Connected EV Interactive Lab'
     }
@@ -472,6 +472,26 @@
         var show = (z === 'all') || (card.getAttribute('data-zone') === z);
         card.style.display = show ? '' : 'none';
       });
+    });
+  });
+
+  /* Zone filter on 4-column Laser-Cut & Model Assembly Catalogue */
+  document.querySelectorAll('[data-catfilter]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var z = btn.getAttribute('data-catfilter');
+      document.querySelectorAll('[data-catfilter]').forEach(function (b) {
+        b.classList.toggle('is-active', b === btn);
+      });
+      var shown = 0;
+      document.querySelectorAll('.cat-row[data-catzone]').forEach(function (row) {
+        var show = (z === 'all') || (row.getAttribute('data-catzone') === z);
+        row.style.display = show ? '' : 'none';
+        if (show) shown++;
+      });
+      var countEl = document.getElementById('catRowCount');
+      if (countEl) {
+        countEl.textContent = '// showing ' + shown + ' of 17 laser-cut city elements';
+      }
     });
   });
 
