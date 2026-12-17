@@ -99,7 +99,7 @@
       <div class="topo-bar">
         <span class="topo-bar-label">// topology view</span>
         <div class="topo-btn-group">
-          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Physical &amp; GPIO Wiring" data-summary="Port PLC (Raspberry Pi 4) drives the SG90 boom servo on PWM GPIO 18 and navigation beacon LEDs on GPIO 17/27, patched directly into Port 2 of the dedicated TP-Link TL-SG108E OT switch.">Physical &amp; GPIO</button>
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Physical &amp; GPIO Wiring" data-summary="Port PLC (Raspberry Pi 4) drives the navigation beacon LEDs on GPIO 20 and GPIO 10, and a small helper script drives the SG90 boom servo on GPIO 18 from Coil 1, patched directly into Port 2 of the dedicated TP-Link TL-SG108E OT switch.">Physical &amp; GPIO</button>
           <button type="button" class="topo-btn" data-topomode="logical" data-title="Logical Subnet &amp; VLAN 101" data-summary="10.10.1.0/24 sits inside Vital OT (10.10.x.0/24). Port HMI (.10) polls Port PLC (.20) over TCP 502 and provides local Stratum-10 NTP time when external uplinks are severed.">Subnet &amp; VLAN</button>
           <button type="button" class="topo-btn" data-topomode="fortify" data-title="ASD CI Fortify Isolation" data-summary="Unplugging the single RJ45 coupler on the OT Isolation Plinth disconnects VLANs 101 to 106 from the City Firewall while local HMI-to-PLC beacon and gate control keeps running.">CI Fortify Isolation</button>
         </div>
@@ -166,7 +166,7 @@
         <div class="topo-mode-detail">
           <span class="detail-eyebrow">// active view explanation</span>
           <h3 data-role="mode-title">Physical &amp; GPIO Wiring</h3>
-          <p data-role="mode-body">Port PLC (Raspberry Pi 4) drives the SG90 boom servo on PWM GPIO 18 and navigation beacon LEDs on GPIO 17/27, patched directly into Port 2 of the dedicated TP-Link TL-SG108E OT switch.</p>
+          <p data-role="mode-body">Port PLC (Raspberry Pi 4) drives the navigation beacon LEDs on GPIO 20 and GPIO 10, and a small helper script drives the SG90 boom servo on GPIO 18 from Coil 1, patched directly into Port 2 of the dedicated TP-Link TL-SG108E OT switch.</p>
         </div>
       </div>
     </div>
@@ -194,8 +194,8 @@
         </tr>
         <tr>
           <td>SG90 Micro Servo + 2x 5 mm LEDs</td>
-          <td>Servo PWM <code>GPIO 18</code> (5 V rail) · LEDs <code>GPIO 17, 27</code></td>
-          <td>Physical boom arm lifts immediately when Modbus Coil 1 changes to <code>True</code></td>
+          <td>Servo signal <code>GPIO 18</code> (5 V rail) · LEDs <code>GPIO 20, 10</code></td>
+          <td>Physical boom arm lifts within a fraction of a second when Modbus Coil 1 changes to <code>True</code></td>
         </tr>
         <tr>
           <td><a href="https://www.tp-link.com/au/business-networking/easy-smart-switch/tl-sg108e/" target="_blank" rel="noopener">TP-Link TL-SG108E</a></td>
@@ -209,6 +209,39 @@
         </tr>
       </tbody>
     </table>
+    <h3>Pin table</h3>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>PLC address</th>
+          <th>Pi pin</th>
+          <th>Signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>%QX0.0 (Coil 0)</code></td>
+          <td>GPIO 20, pin 38</td>
+          <td>Port red beacon</td>
+        </tr>
+        <tr>
+          <td><code>%QX0.1 (Coil 1)</code></td>
+          <td>GPIO 21, pin 40</td>
+          <td>Gate command. Connect no wire; adding this pin keeps the green beacon on <code>%QX0.2</code></td>
+        </tr>
+        <tr>
+          <td><code>%QX0.2 (Coil 2)</code></td>
+          <td>GPIO 10, pin 19</td>
+          <td>Starboard green beacon. The program copies it from the red one: <code>Green_Beacon := Red_Beacon;</code></td>
+        </tr>
+        <tr>
+          <td><code>Helper script</code></td>
+          <td>GPIO 18, pin 12</td>
+          <td>SG90 servo signal. Do not add this pin in OpenPLC Editor</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="summary"><strong>Check before wiring:</strong> these pins follow the suggested list in OpenPLC's Raspberry Pi package 2.3.1, for OpenPLC Runtime v4 (4.4.1, December 2026). In OpenPLC Editor, add each pin by its header number, in the order shown, and set its type to digital input (%IX) or digital output (%QX). The Editor then gives it the address in the table. Check the list in your installed version first; the retired OpenPLC v3 uses a different, fixed list. Turn on the Modbus TCP server in the project so the HMI can reach the coils. Leave the Pi's SPI interface off, because GPIO 10 is also an SPI pin.</p>
   </section>
 
   <section class="container-station part" id="code">
@@ -240,11 +273,58 @@ c.close()
           <button type="button" class="copy-code-btn">Copy</button>
         </div>
         <pre># 1. On Port PLC (10.10.1.20): accept TCP 502 from HMI (.10) only
+#    The first rule lets the gate helper script reach OpenPLC on the same Pi
+sudo nft add rule inet filter input iif lo accept
 sudo nft add rule inet filter input tcp dport 502 ip saddr 10.10.1.10 accept
 sudo nft add rule inet filter input tcp dport 502 log prefix "PORT-MODBUS-DROP: " drop
 
 # 2. On SOC Suricata (/etc/suricata/rules/cybercity.rules):
 alert tcp !10.10.1.10 any -> 10.10.1.20 502 (msg:"CYBERCITY Unauthorised Port Modbus TCP"; sid:100001; rev:1;)</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// openplc: port program</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre>PROGRAM Port
+  VAR
+    Red_Beacon   AT %QX0.0 : BOOL := TRUE;  (* Coil 0 *)
+    Gate_Open    AT %QX0.1 : BOOL;          (* Coil 1, read by the helper *)
+    Green_Beacon AT %QX0.2 : BOOL;          (* Coil 2, follows Coil 0 *)
+  END_VAR
+
+  Green_Beacon := Red_Beacon;
+END_PROGRAM</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// gate helper: coil 1 moves the sg90 servo</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre># Runs on the Port PLC itself. OpenPLC's own PWM output is not set up for
+# a hobby servo, so this script reads Coil 1 and makes the servo signal.
+from time import sleep
+from gpiozero import AngularServo
+from pymodbus.client import ModbusTcpClient
+from pymodbus.exceptions import ModbusException
+
+gate = AngularServo(18, initial_angle=0, min_angle=0, max_angle=180,
+                    min_pulse_width=0.0005, max_pulse_width=0.0024)
+plc = ModbusTcpClient("127.0.0.1", port=502)
+
+was_open = False
+while True:
+    try:
+        plc.connect()
+        reply = plc.read_coils(1, count=1)
+        if not reply.isError() and reply.bits[0] != was_open:
+            was_open = reply.bits[0]
+            gate.angle = 78 if was_open else 0   # 78 degrees is open
+    except ModbusException:
+        pass   # OpenPLC is restarting: hold the gate and try again
+    sleep(0.2)</pre>
       </div>
     </div>
   </section>
@@ -281,7 +361,7 @@ alert tcp !10.10.1.10 any -> 10.10.1.20 502 (msg:"CYBERCITY Unauthorised Port Mo
       </a>
     </div>
 
-    <p class="last-updated">Last updated 13 December 2026</p>
+    <p class="last-updated">Last updated 14 December 2026</p>
   </section>
 </main>
 

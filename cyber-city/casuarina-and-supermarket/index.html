@@ -101,7 +101,7 @@
         <div class="topo-btn-group">
           <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Before: Port 8081 Forward &amp; Flat VLAN 302" data-summary="Public port 8081 forwards to Supervisor 10.30.2.30 on the same VLAN 302 as POS tills. Writing Modbus register 3 forces the defrost heater on and spoils cold-chain stock.">Before (Exposed 8081)</button>
           <button type="button" class="topo-btn" data-topomode="logical" data-title="After: Segmented Cold-Chain VLAN 303" data-summary="Port 8081 DNAT is deleted; Supervisor (.3.10), Case Controller (.3.20), and Independent Monitor (.3.30) move onto isolated VLAN 303.">Segmented VLAN 303</button>
-          <button type="button" class="topo-btn" data-topomode="fortify" data-title="Out-of-Band DS18B20 Spoof-Proof Alarm (.3.30)" data-summary="Even if Supervisor (.10) is tricked into displaying -18 C, Independent Monitor (.30) reads its own physical DS18B20 probe inside the cabinet and sounds a buzzer + syslog alert.">Independent Monitor</button>
+          <button type="button" class="topo-btn" data-topomode="fortify" data-title="Out-of-Band DS18B20 Spoof-Proof Alarm (.3.30)" data-summary="Even if Supervisor (.10) is tricked into displaying a safe 26 C (the model's stand-in for -18 C), Independent Monitor (.30) reads its own physical DS18B20 probe inside the cabinet and sounds a buzzer + syslog alert.">Independent Monitor</button>
         </div>
       </div>
 
@@ -123,7 +123,7 @@
             <text x="39" y="81" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">VLAN 302 · POS &amp; Shop</text>
           </g>
 
-          <g class="topo-node is-selected" data-nodetitle="Freezer Supervisor &amp; Case PLC (10.30.3.10 / .20)" data-nodedesc="Pi 4 Supervisor (.10) + Pi Zero 2 WH Case Controller (.20) driving 5 V compressor fan relay and defrost heater resistor, clamped in firmware to safe defrost durations.">
+          <g class="topo-node is-selected" data-nodetitle="Freezer Supervisor &amp; Case PLC (10.30.3.10 / .20)" data-nodedesc="Pi 4 Supervisor (.10) + Pi Zero 2 WH Case Controller (.20) driving 5 V compressor fan relay and defrost heater resistor, limited in firmware to a defrost of 3 minutes at most.">
             <rect x="25" y="114" width="205" height="62" rx="6" fill="#11161d" stroke="#60a5fa" stroke-width="1.8"/>
             <text x="39" y="139" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Freezer Sup .10 &amp; Case .20</text>
             <text x="39" y="157" fill="#60a5fa" font-family="JetBrains Mono, monospace" font-size="9.5">Moved .2.30 -&gt; VLAN 303</text>
@@ -155,7 +155,7 @@
         <div class="topo-node-detail">
           <span class="detail-eyebrow">// selected node</span>
           <h3 data-role="node-title">Freezer Supervisor &amp; Case PLC (10.30.3.10 / .20)</h3>
-          <p data-role="node-body">Pi 4 Supervisor (.10) + Pi Zero 2 WH Case Controller (.20) driving 5 V compressor fan relay and defrost heater resistor, clamped in firmware to safe defrost durations.</p>
+          <p data-role="node-body">Pi 4 Supervisor (.10) + Pi Zero 2 WH Case Controller (.20) driving 5 V compressor fan relay and defrost heater resistor, limited in firmware to a defrost of 3 minutes at most.</p>
         </div>
         <div class="topo-mode-detail">
           <span class="detail-eyebrow">// active view explanation</span>
@@ -184,9 +184,10 @@
   <section class="container-station part" id="code">
     <div class="part-header">
       <span class="part-tag">Lab code snippets</span>
-      <span>Remove port 8081 DNAT &amp; clamp case-controller setpoint</span>
+      <span>Remove port 8081 DNAT &amp; enforce case-controller limits</span>
     </div>
     <h2>Deleting the exposed port forward and enforcing controller safety bounds</h2>
+    <p class="summary">The model runs near room temperature so changes show in a minute or two: 26 C stands in for a real freezer's -18 C, a defrost ends by 32 C at the latest, and the longest defrost is 3 minutes. <strong>Real-freezer example, not a model setting:</strong> a cabinet held at about -18 C might allow a defrost of up to 15 minutes.</p>
     <div class="code-grid">
       <div class="code-card">
         <div class="code-card-bar">
@@ -203,14 +204,22 @@ sudo nft add rule inet filter input ip saddr != 10.30.3.10 tcp dport 502 drop</p
 
       <div class="code-card">
         <div class="code-card-bar">
-          <span class="code-card-title">// case plc (10.30.3.20): engineering setpoint clamp</span>
+          <span class="code-card-title">// case plc (10.30.3.20): engineering limits</span>
           <button type="button" class="copy-code-btn">Copy</button>
         </div>
-        <pre># Reject dangerous Modbus register 3 setpoint writes above -12 C
-def validate_freezer_setpoint(requested_c, defrost_mins):
-    safe_temp = max(-24.0, min(-15.0, requested_c))
-    safe_defrost = min(defrost_mins, 15)  # cap defrost cycle at 15 min
-    return safe_temp, safe_defrost</pre>
+        <pre># Limits held on the controller, so no network write can pass them
+# Temperatures are stored times ten: 320 means 32.0 C (model scale)
+LIMITS = {
+    2: (1, 3),       # register 2: longest defrost, 1 to 3 minutes
+    3: (280, 320),   # register 3: defrost ends at 28.0 to 32.0 C
+}
+
+def safe_value(register, requested):
+    lowest, highest = LIMITS[register]
+    return max(lowest, min(highest, requested))
+
+# An attacker writes register 3 = 500 (50.0 C): the controller keeps 320
+# An attacker writes register 2 = 600 minutes: the controller keeps 3</pre>
       </div>
     </div>
   </section>
@@ -226,7 +235,7 @@ def validate_freezer_setpoint(requested_c, defrost_mins):
       <li data-idx="0">Cut shopping-centre-high-fidelity.svg on 3 mm MDF, curve the living-hinge barrel roof over the arched facade, and slot the V-strut undercroft columns.</li>
       <li data-idx="1">Scan 203.0.113.2 ports 8000-8100 from the internet side, discover exposed port 8081, and delete the DNAT forward on the City Firewall.</li>
       <li data-idx="2">Migrate the refrigeration supervisor and case controller off retail VLAN 302 onto dedicated cold-chain VLAN 303 (10.30.3.0/24).</li>
-      <li data-idx="3">Enforce firmware engineering bounds on Case Controller 10.30.3.20 so Modbus register 3 cannot hold continuous defrost (<a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">ASD Essentials for OT</a>).</li>
+      <li data-idx="3">Enforce firmware engineering bounds on Case Controller 10.30.3.20 so Modbus registers 2 and 3 cannot hold a defrost past 3 minutes or 32 C (<a href="https://www.cyber.gov.au/publication/essentials-for-ot" target="_blank" rel="noopener">ASD Essentials for OT</a>).</li>
       <li data-idx="4">Verify Independent Monitor 10.30.3.30 runs zero inbound network services and triggers a local buzzer + SOC syslog alert if cabinet temperature rises.</li>
     </ul>
 
@@ -241,7 +250,7 @@ def validate_freezer_setpoint(requested_c, defrost_mins):
       </a>
     </div>
 
-    <p class="last-updated">Last updated 28 November 2026</p>
+    <p class="last-updated">Last updated 14 December 2026</p>
   </section>
 </main>
 

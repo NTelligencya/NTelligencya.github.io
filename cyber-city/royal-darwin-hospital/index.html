@@ -93,13 +93,13 @@
       <span>Click any node or switch topology view</span>
     </div>
     <h2>Mains-sense input, local backup generator transfer, and VLAN 104</h2>
-    <p class="summary">Life-safety transfer logic senses utility voltage locally via GPIO rather than waiting on a network message, ensuring Emergency lighting stays lit during both grid faults and network isolation.</p>
+    <p class="summary">Life-safety transfer logic senses utility voltage locally via GPIO rather than waiting on a network message, ensuring Emergency lighting stays lit during both grid faults and network isolation. The relay rests on backup power, so a controller that loses power, restarts or loses its signal wire also leaves the hospital on backup.</p>
 
     <div class="topo-panel">
       <div class="topo-bar">
         <span class="topo-bar-label">// topology view</span>
         <div class="topo-btn-group">
-          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Physical Mains Sense &amp; ATS Relay" data-summary="GPIO 23 senses the 5 V feeder from Power and Water. If mains drops, OpenPLC energises the backup generator transfer relay (GPIO 17) within one scan cycle to keep Emergency bay LEDs lit.">Physical &amp; ATS</button>
+          <button type="button" class="topo-btn is-active" data-topomode="physical" data-title="Physical Mains Sense &amp; ATS Relay" data-summary="GPIO 23 senses the 5 V feeder from Power and Water. While mains is healthy, OpenPLC holds the transfer relay (GPIO 20) on. If mains drops, OpenPLC releases the relay within one scan cycle and its Normally Closed contact feeds the Emergency bay LEDs from backup power.">Physical &amp; ATS</button>
           <button type="button" class="topo-btn" data-topomode="logical" data-title="VLAN 104 Isolation" data-summary="10.10.4.20 resides on untagged VLAN 104 on the dedicated TL-SG108E OT switch, unreachable from clinical guest or campus networks.">Subnet &amp; VLAN</button>
           <button type="button" class="topo-btn" data-topomode="fortify" data-title="CI Fortify Islanded Operation" data-summary="With both the OT Isolation Plinth unplugged and upstream utility power interrupted, local diesel-generator changeover keeps Emergency bay lighting online autonomously.">CI Fortify Islanded</button>
         </div>
@@ -116,7 +116,7 @@
             <text x="591" y="118" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="8.5" text-anchor="middle">ATS GEN ACTIVE</text>
           </g>
 
-          <g class="topo-node" data-nodetitle="Upstream Grid Feed (VLAN 103)" data-nodedesc="Physical 5 V mains sense line from Power and Water (10.10.3.20). Opto-isolated GPIO 23 detects loss of utility power immediately.">
+          <g class="topo-node" data-nodetitle="Upstream Grid Feed (VLAN 103)" data-nodedesc="Physical 5 V mains sense line from Power and Water (10.10.3.20). Opto-isolated GPIO 23 reads HIGH while mains is present and detects loss of utility power immediately; a broken sense wire reads as an outage.">
             <rect x="30" y="52" width="180" height="66" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.5"/>
             <text x="44" y="78" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Bagot Grid Feeder</text>
             <text x="44" y="96" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">GPIO 23 Mains Sense</text>
@@ -126,7 +126,7 @@
           <g class="topo-node" data-nodetitle="Emergency Canopy &amp; Generator LEDs" data-nodedesc="Red Emergency blade sign LED, white ward lighting bus, and amber Generator-On indicator driven by local ATS changeover.">
             <rect x="30" y="156" width="180" height="66" rx="6" fill="#131116" stroke="#f472b6" stroke-width="1.5"/>
             <text x="44" y="182" fill="#f5f5f7" font-family="JetBrains Mono, monospace" font-size="10.5">Emergency Bay + Gen</text>
-            <text x="44" y="200" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">GPIO 17 Relay + LEDs</text>
+            <text x="44" y="200" fill="#f472b6" font-family="JetBrains Mono, monospace" font-size="9.5">GPIO 20 Relay + LEDs</text>
             <text x="44" y="214" fill="#9b9ba0" font-family="JetBrains Mono, monospace" font-size="8.5">Zero network dependency</text>
           </g>
 
@@ -155,7 +155,7 @@
         <div class="topo-mode-detail">
           <span class="detail-eyebrow">// active view explanation</span>
           <h3 data-role="mode-title">Physical Mains Sense &amp; ATS Relay</h3>
-          <p data-role="mode-body">GPIO 23 senses the 5 V feeder from Power and Water. If mains drops, OpenPLC energises the backup generator transfer relay (GPIO 17) within one scan cycle to keep Emergency bay LEDs lit.</p>
+          <p data-role="mode-body">GPIO 23 senses the 5 V feeder from Power and Water. While mains is healthy, OpenPLC holds the transfer relay (GPIO 20) on. If mains drops, OpenPLC releases the relay within one scan cycle and its Normally Closed contact feeds the Emergency bay LEDs from backup power.</p>
         </div>
       </div>
     </div>
@@ -182,20 +182,44 @@
       <span>Fail-safe ATS ladder / ST logic &amp; Modbus check</span>
     </div>
     <h2>Hardware-priority generator changeover and TCP 502 audit</h2>
+    <p class="summary">Use a relay module that switches on when its input is HIGH. GPIO 20 starts LOW when the Pi powers up, so the relay stays on backup until OpenPLC is running and has seen mains. If the OpenPLC runtime crashes while the Pi stays on, the pin can hold its last state, so the small guard script below releases the relay. A PLC program that gets stuck is handled by OpenPLC v4 itself: its watchdog stops the program and switches the outputs off. Neither covers a Pi that has frozen completely.</p>
+    <h3>Pin table</h3>
+    <table class="ref-table">
+      <thead>
+        <tr>
+          <th>PLC address</th>
+          <th>Pi pin</th>
+          <th>Signal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>%IX0.0</code></td>
+          <td>GPIO 23, pin 16</td>
+          <td>Mains sense, HIGH while mains is present</td>
+        </tr>
+        <tr>
+          <td><code>%QX0.0 (Coil 0)</code></td>
+          <td>GPIO 20, pin 38</td>
+          <td>Transfer relay, both channels. On is mains, off is backup</td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="summary"><strong>Check before wiring:</strong> these pins follow the suggested list in OpenPLC's Raspberry Pi package 2.3.1, for OpenPLC Runtime v4 (4.4.1, December 2026). In OpenPLC Editor, add each pin by its header number, in the order shown, and set its type to digital input (%IX) or digital output (%QX). The Editor then gives it the address in the table. Check the list in your installed version first; the retired OpenPLC v3 uses a different, fixed list. Turn on the Modbus TCP server in the project so the HMI can reach the coils.</p>
     <div class="code-grid">
       <div class="code-card">
         <div class="code-card-bar">
-          <span class="code-card-title">// openplc: mains loss overrides remote inhibit</span>
+          <span class="code-card-title">// openplc: relay on = mains, relay off = backup</span>
           <button type="button" class="copy-code-btn">Copy</button>
         </div>
-        <pre>(* Hardware mains-loss input always overrides Modbus test coils *)
-IF NOT Mains_Present_GPIO23 THEN
-  Backup_Gen_Relay_GPIO17 := TRUE;
-  Emergency_Canopy_LED := TRUE;
-ELSE
-  Backup_Gen_Relay_GPIO17 := Gen_Test_Mode_Coil;
-  Emergency_Canopy_LED := TRUE;
-END_IF;</pre>
+        <pre>(* Relay ON  = mains, through the Normally Open contact.
+   Relay OFF = backup, through the Normally Closed contact.
+   Mains loss always releases the relay. The Modbus test coil
+   can only move the hospital to backup, never hold it on mains. *)
+Mains_Relay_GPIO20 := Mains_Present_GPIO23 AND NOT Gen_Test_Mode_Coil;
+
+(* The Emergency and ward lights take 5 V from the relay's common
+   contact, not from Pi pins, so they need no code to stay lit. *)</pre>
       </div>
 
       <div class="code-card">
@@ -206,8 +230,28 @@ END_IF;</pre>
         <pre># Confirm Community VLAN 301 cannot reach Hospital PLC TCP 502
 nmap -Pn -p 502 10.10.4.20
 
-# Lock 10.10.4.20 Modbus input to OT HMI 10.10.1.10
-sudo nft add rule inet filter input tcp dport 502 ip saddr != 10.10.1.10 drop</pre>
+# Lock 10.10.4.20 Modbus input to Hospital HMI 10.10.4.10
+sudo nft add rule inet filter input tcp dport 502 ip saddr != 10.10.4.10 drop</pre>
+      </div>
+
+      <div class="code-card">
+        <div class="code-card-bar">
+          <span class="code-card-title">// guard script: release the relay if openplc v4 crashes</span>
+          <button type="button" class="copy-code-btn">Copy</button>
+        </div>
+        <pre>#!/bin/sh
+# Run as root when the Pi starts, for example from a systemd service.
+# Once a second, look for plc_main, the OpenPLC v4 runtime process.
+# If it has gone, or has restarted, drive GPIO 20 LOW so the relay lets
+# go. A healthy program switches the relay back on at its next scan.
+last=""
+while sleep 1; do
+  now=$(pgrep -o -x -r R,S,D plc_main)
+  if [ -z "$now" ] || [ "$now" != "$last" ]; then
+    pinctrl set 20 op dl
+  fi
+  last="$now"
+done</pre>
       </div>
     </div>
   </section>
@@ -222,7 +266,7 @@ sudo nft add rule inet filter input tcp dport 502 ip saddr != 10.10.1.10 drop</p
     <ul class="checklist checklist-interactive" data-storage-key="cc_check_hospital_v1" data-status-id="hospCheckStatus">
       <li data-idx="0">Cut hospital-high-fidelity.svg on 3 mm MDF, assemble the ward block, lift shaft, Emergency canopy blade sign, and St John Ambulance standee.</li>
       <li data-idx="1">Mount the Raspberry Pi 4 onto the oval base M2.5 standoffs and wire the Emergency canopy and backup generator LEDs.</li>
-      <li data-idx="2">Disconnect the 5 V utility feed from Power and Water and confirm the ATS logic switches to backup generator power with zero network dependency.</li>
+      <li data-idx="2">Disconnect the 5 V utility feed from Power and Water and confirm the ATS relay lets go and switches to backup generator power with zero network dependency. Reconnect the feed, then unplug the Pi and confirm the hospital moves to backup power again.</li>
       <li data-idx="3">Verify TCP 502 on 10.10.4.20 is unreachable from Community VLANs and continues running when the OT Isolation Plinth is pulled (<a href="https://www.cyber.gov.au/publication/ci-fortify-advice-for-isolating-vital-systems" target="_blank" rel="noopener">ASD CI Fortify</a>).</li>
     </ul>
 
@@ -237,7 +281,7 @@ sudo nft add rule inet filter input tcp dport 502 ip saddr != 10.10.1.10 drop</p
       </a>
     </div>
 
-    <p class="last-updated">Last updated 28 November 2026</p>
+    <p class="last-updated">Last updated 14 December 2026</p>
   </section>
 </main>
 
