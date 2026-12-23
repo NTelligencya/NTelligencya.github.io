@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>The Book of Cyber Security Tales for Territory Adults</title>
+  <style>
+    :root {
+      --primary: #2f4b3c;
+      --accent:  #9c4a2e;
+      --surface: #f2ead8;
+      --border:  #d5c8ae;
+      --text:    #221e1a;
+      --muted:   #5c5247;
+      --bg:      #faf5ea;
+    }
+
+    @page {
+      size: A4;
+      margin: 14mm 15mm 16mm;
+      background: var(--bg);
+      @bottom-left {
+        content: "sh*t you should know but don’t";
+        font-family: 'EB Garamond', 'Palatino Linotype', Georgia, serif;
+        font-style: italic;
+        font-size: 9pt;
+        color: var(--muted);
+      }
+      @bottom-right {
+        content: "Page " counter(page) " of " counter(pages);
+        font-family: 'EB Garamond', 'Palatino Linotype', Georgia, serif;
+        font-size: 9pt;
+        white-space: nowrap;
+        color: var(--muted);
+      }
+    }
+
+    @page :first {
+      @bottom-left { content: none; }
+      @bottom-right { content: none; }
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+    }
+
+    body {
+      font-family: 'EB Garamond', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
+      font-size: 10pt;
+      line-height: 1.38;
+      color: var(--text);
+    }
+
+    @media screen {
+      body {
+        max-width: 820px;
+        margin: 0 auto;
+        padding: 28px 36px;
+      }
+    }
+
+    main.document-flow {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Cover Page (Page 1) */
+    .cover-page {
+      display: block;
+      text-align: center;
+      padding: 16px 20px 18px;
+      border: 2px solid var(--primary);
+      
+      border-radius: 4px;
+      break-after: page;
+      page-break-after: always;
+    }
+
+    .cover-kicker {
+      font-size: 9.5pt;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 2px 0 8px;
+      text-align: center;
+    }
+
+    .cover-title {
+      font-family: 'Fraunces', 'Palatino Linotype', Georgia, serif;
+      font-size: 25pt;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--primary);
+      margin: 0 0 8px;
+    }
+
+    .cover-byline {
+      font-style: italic;
+      font-size: 13.5pt;
+      color: var(--accent);
+      margin: 0 0 12px;
+      text-align: center;
+    }
+
+    .cover-plate {
+      width: 100%;
+      margin: 0 auto 12px;
+      padding: 6px;
+      background: #fffdf7;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+      text-align: center;
+    }
+
+    .cover-plate img {
+      max-width: 100%;
+      max-height: 310px;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    .toc-box {
+      width: 100%;
+      text-align: left;
+      margin-top: 8px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+    }
+
+    .toc-heading {
+      font-family: 'Fraunces', 'Palatino Linotype', Georgia, serif;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: var(--primary);
+      text-align: center;
+      margin: 0 0 8px;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .toc-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4px 20px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      font-size: 10pt;
+      line-height: 1.38;
+    }
+
+    .toc-grid li {
+      margin: 0;
+      padding: 2px 0;
+      border-bottom: 1px dotted var(--border);
+    }
+
+    .toc-grid a {
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .toc-num {
+      color: var(--accent);
+      font-weight: 700;
+      margin-right: 4px;
+    }
+
+    .toc-tag {
+      color: var(--muted);
+      font-style: italic;
+      font-size: 9.2pt;
+    }
+
+    /* Chapters */
+    .chapter-section {
+      margin: 0;
+      break-inside: auto;
+      page-break-inside: auto;
+      break-before: page;
+      page-break-before: always;
+    }
+
+    .chapter-section.intro-section {
+      break-before: auto;
+      page-break-before: auto;
+    }
+
+    .chapter-header {
+      text-align: center;
+      margin: 0 0 6px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+      break-after: avoid;
+      page-break-after: avoid;
+    }
+
+    .chapter-kicker {
+      font-size: 8.8pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 2px;
+      text-align: center;
+    }
+
+    h2 {
+      font-family: 'Fraunces', 'Palatino Linotype', Georgia, serif;
+      font-size: 17pt;
+      font-weight: 700;
+      line-height: 1.15;
+      color: var(--primary);
+      margin: 0 0 3px;
+    }
+
+    .chapter-subtitle {
+      font-style: italic;
+      font-size: 9.8pt;
+      color: var(--muted);
+      margin: 0;
+      text-align: center;
+    }
+
+    /* Storybook Illustrations */
+    figure.story-plate {
+      margin: 5px 0 8px;
+      padding: 4px;
+      background: #fffdf7;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    figure.story-plate img {
+      max-width: 100%;
+      max-height: 230px;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    /* Page 2 Whiteboard Plate */
+    .page-two-break {
+      break-before: page;
+      page-break-before: always;
+    }
+
+    figure.whiteboard-plate {
+      margin: 0 0 7px;
+      padding: 4px;
+      background: #fffdf7;
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      text-align: center;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    figure.whiteboard-plate img {
+      max-width: 100%;
+      max-height: 210px;
+      width: auto;
+      height: auto;
+      display: block;
+      margin: 0 auto;
+      border-radius: 2px;
+    }
+
+    figcaption {
+      font-style: italic;
+      font-size: 8.6pt;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 3px;
+    }
+
+    /* Body Prose */
+    p {
+      margin: 0 0 5.5pt;
+      text-align: left;
+    }
+
+    p.opening-para::first-letter {
+      font-family: 'Fraunces', 'Palatino Linotype', Georgia, serif;
+      float: left;
+      font-size: 27pt;
+      line-height: 0.85;
+      padding-right: 5px;
+      padding-top: 2px;
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    code {
+      font-family: 'Menlo', 'DejaVu Sans Mono', monospace;
+      font-size: 8.6pt;
+      background: var(--surface);
+      padding: 1px 3px;
+      border-radius: 3px;
+      color: var(--primary);
+    }
+
+    /* Survival Box */
+    .callout {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 4px;
+      padding: 7px 11px;
+      margin: 7px 0 2px;
+      break-inside: avoid;
+      page-break-inside: avoid;
+    }
+
+    .callout-title {
+      font-family: 'Fraunces', 'Palatino Linotype', Georgia, serif;
+      font-size: 9.8pt;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0 0 3px;
+    }
+
+    .callout ol {
+      margin: 0;
+      padding-left: 16px;
+      font-size: 9pt;
+      line-height: 1.34;
+    }
+
+    .callout li {
+      margin-bottom: 2.5px;
+    }
+
+    .callout li:last-child {
+      margin-bottom: 0;
+    }
+
+    .cast-list {
+      margin: 10px 0 12px;
+      padding: 0;
+      list-style: none;
+    }
+
+    .cast-list li {
+      margin-bottom: 9px;
+      padding-left: 12px;
+      border-left: 2.5px solid var(--border);
+    }
+
+    .end-mark {
+      text-align: center;
+      font-family: 'Fraunces', 'Palatino Linotype', Georgia, serif;
+      font-style: italic;
+      font-size: 10.2pt;
+      color: var(--primary);
+      margin: 6px 0 0;
+      padding-top: 5px;
+      border-top: 1.5px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <main class="document-flow">
+
+    <!-- PAGE 1: COVER & TABLE OF TALES -->
+    <section class="cover-page">
+      <p class="cover-kicker">An Illustrated Top End Storybook</p>
+      <h1 class="cover-title">The Book of Cyber Security Tales<br>for Territory Adults</h1>
+      <p class="cover-byline">sh*t you should know but don’t</p>
+
+      <div class="cover-plate">
+        <img src="images/00-cover-cast.jpg" alt="Plux, Cooper, Charles, and Todd standing together in Darwin">
+      </div>
+
+      <div class="toc-box">
+        <p class="toc-heading">Table of Tales</p>
+        <ul class="toc-grid">
+          <li><a href="#cast"><span><span class="toc-num">00.</span> Meet the Cast</span><span class="toc-tag">2</span></a></li>
+          <li><a href="#ch-1"><span><span class="toc-num">01.</span> Bitcoin</span><span class="toc-tag">3</span></a></li>
+          <li><a href="#ch-2"><span><span class="toc-num">02.</span> Password Manager</span><span class="toc-tag">5</span></a></li>
+          <li><a href="#ch-3"><span><span class="toc-num">03.</span> Browser Extension</span><span class="toc-tag">7</span></a></li>
+          <li><a href="#ch-4"><span><span class="toc-num">04.</span> Cloud Storage</span><span class="toc-tag">9</span></a></li>
+          <li><a href="#ch-5"><span><span class="toc-num">05.</span> VPN</span><span class="toc-tag">11</span></a></li>
+          <li><a href="#ch-6"><span><span class="toc-num">06.</span> Phishing</span><span class="toc-tag">13</span></a></li>
+          <li><a href="#ch-7"><span><span class="toc-num">07.</span> Two-Factor Authentication</span><span class="toc-tag">15</span></a></li>
+          <li><a href="#ch-8"><span><span class="toc-num">08.</span> Algorithm</span><span class="toc-tag">17</span></a></li>
+          <li><a href="#ch-9"><span><span class="toc-num">09.</span> Cookies</span><span class="toc-tag">19</span></a></li>
+          <li><a href="#ch-10"><span><span class="toc-num">10.</span> QR Code</span><span class="toc-tag">21</span></a></li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- PAGE 2: PROLOGUE -->
+    <section id="cast" class="chapter-section intro-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Prologue</p>
+        <h2>A Note Before We Begin</h2>
+        <p class="chapter-subtitle">In which we meet four Territory creatures of wildly uneven technical competence.</p>
+      </div>
+
+      <p class="opening-para">In the warm, humid corner of the Northern Territory where the mango trees drop fruit onto parked cars and the louvre windows are always propped slightly ajar, there lived four creatures of very different temperaments and wildly uneven technical competence.</p>
+
+      <ul class="cast-list">
+        <li><strong>Plux (Masked Lapwing — Chief Misinformation Officer):</strong> A plump lapwing of Very Little Brain and Enormous Administrative Confidence. He wears a blank 2GB USB drive on a conference lanyard around his neck because he believes it gives him high-level system privileges, and he is radiantly, aggressively wrong about every piece of technology invented after 1974.</li>
+        <li><strong>Charles (Curlew — Insufferable Tech-Bro Realist):</strong> A tall, deeply insufferable Bush Stone-curlew in a quilted puffer vest, smart sunglasses with a tiny glowing red LED, and two hardware YubiKeys clipped visibly to his jeans so that strangers might ask about his threat model. He corrects everyone as though performing unpaid charity work for lesser minds.</li>
+        <li><strong>Cooper (Scrubfowl — Self-Absorbed Cabling Tradie):</strong> An orange-footed Scrubfowl in a dirty hi-vis vest, muddy steel-cap boots, and a cable tester clipped to his hip. Cooper has no earthly clue what happens inside a server, a cloud, or a browser—except that he personally hauled six hundred metres of Cat6A cable through a roof space in ninety-five per cent humidity and nobody offered him a cold drink.</li>
+        <li><strong>Todd (Cane Toad — Epically Annoying ChatGPT Evangelist):</strong> A cheerful, warty Cane Toad in round spectacles and a green <code>#1 ChatGPT user NT</code> t-shirt. Todd outsourced his entire frontal lobe to a large language model six months ago and can no longer order lunch, cross a road, or sneeze without consulting a seven-bullet AI summary first.</li>
+      </ul>
+
+      <p>Together, they are about to teach you ten things you really ought to know—mostly by watching Plux make an absolute pig’s ear of them first.</p>
+    </section>
+
+    <!-- CHAPTER 1 -->
+    <section id="ch-1" class="chapter-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Chapter 1 · Crypto &amp; Scams</p>
+        <h2>Bitcoin</h2>
+        <p class="chapter-subtitle">In which Plux opens a mint on a Darwin sports oval, and Charles loses the will to live.</p>
+      </div>
+
+      <figure class="story-plate">
+        <img src="images/01-bitcoin.jpg" alt="Plux 3D-printing plastic Bitcoins and taping them to gift cards on a Darwin oval while Charles watches in disbelief">
+      </figure>
+
+      <p class="opening-para">It was a bright, sticky morning on an unkempt Darwin sports oval, where the grass grew in stubborn dry-season tufts and the white boundary lines had mostly given up the ghost, when Plux decided to enter the global financial system.</p>
+      <p>He had dragged a wobbly folding camp table onto the middle of the pitch, run a suspiciously long orange extension cord out of a corrugated-iron shed, and set up a buzzing desktop 3D printer loaded with a spool of shiny yellow plastic. Out popped tiny plastic discs stamped with a proud little <strong>B</strong>. As each warm coin clattered onto the tray, Plux beamed with the quiet satisfaction of a small woodland creature baking scones, peeled off a strip of clear sticky tape, and slapped the plastic Bitcoin firmly onto the front of a retail gift card.</p>
+      <p>It was at precisely this moment that Charles came strolling across the oval in his New Balance sneakers, his quilted vest zipped neatly to the chin despite the Top End heat. He stopped beside the folding table, stared at the buzzing printer, stared at the neat little production line of taped gift cards, and let out a sigh so long and thin it could have been threaded through a needle.</p>
+      <p>“Pray tell,” said Charles, his voice flat enough to iron a shirt on, “what in the name of Satoshi Nakamoto are you doing on a public footy field?”</p>
+      <p>“Minting Bitcoins, obviously,” said Plux brightly, smoothing down a corner of sticky tape with his wing-tip. “A Bitcoin is a very small gold coin for buying computer things on the internet. I’m taping them to gift cards so they don’t get lost in the post. Though you do have to keep them in the fridge during November, or they melt together into an Ethereum.”</p>
+      <p>Inside Charles’s head, a single tiny cloud drifted past bearing the word: <em>Painful.</em></p>
+
+      <div class="page-two-break">
+        <figure class="whiteboard-plate">
+          <img src="images/01-bitcoin-diagram.jpg" alt="Plux's messy whiteboard diagram of how Bitcoin works while Cooper, Todd, and Charles look on">
+          <figcaption>Fig 1. Plux explains his mental model of Bitcoin on the whiteboard.</figcaption>
+        </figure>
+      </div>
+
+      <p>“There is <strong>no coin</strong>, you feathered liability,” Charles said slowly, leaning over the table. “Nobody is posting bullion down an ethernet cable. Bitcoin is a <strong>shared public scoreboard</strong> copied across fifty thousand computers that don’t trust each other—and yours has a big fat zero next to it.”</p>
+      <p>Plux blinked and patted the blank USB drive dangling from his lanyard. “Well, I keep three on here just in case. Wait—no, those are photos of a sandwich. Same thing.”</p>
+      <p>“My private key seed phrase is cold-stamped into marine-grade titanium washers locked in two separate postcodes,” Charles snapped. “You cannot 3D-print a cryptographic ledger. If someone wants to spend Bitcoin, they sign an entry with a secret mathematical key that nobody else can forge, and every copy of the scoreboard checks the maths before locking it into a chain of blocks. Try to cheat, and fifty thousand computers laugh you out of the room.”</p>
+      <p>From the boundary fence, Cooper—who had wandered over with a coil of conduit over his shoulder—scoffed loudly. “Someone hired me to wire up a ‘Bitcoin mine’ once,” he grumbled. “Turned out to be forty space-heaters masquerading as computers in a tin shed. Not a single shovel in sight. Still charged him double for Sunday rates.”</p>
+      <p>Before Charles could recover, Todd hopped out from behind a goalpost, thrusting his glowing phone into everybody’s faces. “Ooh! I just asked ChatGPT which crypto will go up four thousand per cent by Thursday,” Todd announced gleefully, “and it said, <em>‘As an AI language model I cannot give financial advice’</em>—so I put fifty bucks on Dog-With-A-Hat Coin anyway!”</p>
+
+      <div class="callout">
+        <p class="callout-title">Sh*t You Actually Need to Know (Before You Get Fleeced)</p>
+        <ol>
+          <li><strong>There is no “Forgot Password” desk.</strong> Your secret recovery phrase (12 or 24 words) is your Private Key. Lose it, and your money is gone forever. Hand it to a “helpdesk agent,” and your wallet is emptied in four seconds flat.</li>
+          <li><strong>Strangers talking crypto = 100% scam.</strong> Nobody attractive on WhatsApp, Facebook, or a dating app wants to teach you their uncle’s “guaranteed crypto trading platform.” The fake app shows fake profits right up until you try to withdraw.</li>
+          <li><strong>It is public, not invisible.</strong> Every transaction ever confirmed sits on that shared public scoreboard forever. Once law enforcement or scammers link your name to an address, your entire transaction history is an open book.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 2 -->
+    <section id="ch-2" class="chapter-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Chapter 2 · Account Security</p>
+        <h2>Password Manager</h2>
+        <p class="chapter-subtitle">In which Plux posts his entire digital life to Delhi, and Charles contemplates moving to the woods.</p>
+      </div>
+
+      <figure class="story-plate">
+        <img src="images/02-password-manager.jpg" alt="Plux writing passwords with a black marker and stuffing them into a parcel labelled for his Password Manager in Delhi">
+      </figure>
+
+      <p class="opening-para">On a fine suburban morning beneath the frangipani trees, Plux was feeling wonderfully organised. He had dragged a sturdy brown cardboard box down to the bright red Australia Post street box at the end of the footpath, armed with a thick black felt-tip marker and several sheaves of lined notebook paper.</p>
+      <p>Tongue peeking out in concentration, Plux wrote down every single login he possessed—banking, email, Medicare, streaming, and three separate loyalty clubs—and tucked the overflowing bundle neatly into the parcel. Across the front of the box he stuck a white shipping label large enough to be read from a passing helicopter. In bold, proud black letters it declared: <strong>PLUX’S LOGINS AND PASSWORDS — TO: PASSWORD MANAGER, DELHI, INDIA.</strong></p>
+      <p>“There,” said Plux, giving the parcel an affectionate pat. “A Password Manager is a serious professional you hire to look after your passwords, like an accountant or a solicitor. Mine works remotely in Delhi. Very reasonable rates, too—only four hundred and fifty dollars an hour. Every time I want to watch Netflix on a Sunday night, I ring him up and recite my mother’s maiden name.”</p>
+      <p>Charles, who had been walking past with an oat flat white, stopped dead on the concrete. A silent thought drifted above his head: <em>Kill me.</em></p>
+      <p>“Nobody in a three-piece suit is filing your Netflix login in a mahogany cabinet, Plux,” Charles said through gritted teeth. “And if you put that box in the post, you might as well hand a burglar your house keys and a map to the silverware. A <strong>Password Manager</strong> is an <strong>encrypted digital vault</strong>.”</p>
+
+      <div class="page-two-break">
+        <figure class="whiteboard-plate">
+          <img src="images/02-password-manager-diagram.jpg" alt="Plux's messy whiteboard diagram of his Password Manager">
+          <figcaption>Fig 2. Plux explains his remote Password Manager workflow on the whiteboard.</figcaption>
+        </figure>
+      </div>
+
+      <p>“Does he wear a little horsehair wig when I get locked out of Facebook?” asked Plux hopefully.</p>
+      <p>“There is no ‘he’!” Charles barked, nearly spilling his coffee. “You memorise <strong>one</strong> strong four-word passphrase to unlock your vault, and the software invents—and types—a completely different twenty-four-character nightmare password for every site you own. Human brains evolved to remember where fruit trees are, not ninety unique logins. Stop thinking that swapping an <em>S</em> for a dollar sign fools anyone; cracking scripts test that in the first four milliseconds.”</p>
+      <p>“Also,” Charles added, poking his YubiKeys for emphasis, “a real password manager refuses to autofill your login on a fake lookalike website. Unlike you, it actually reads the address bar.”</p>
+      <p>Cooper paused on the verge beside his ute, wiping grease off his knuckles. “I’ve used the serial number off my cordless hammer drill for every trade account since 2014 and nothing ever went wrong,” he said proudly. “Except that Tuesday someone in Eastern Europe ordered twelve drums of armoured fibre on my card. Probably a warehouse clerical glitch.”</p>
+      <p>Todd, beaming from ear to ear, bounced up beside the red post box. “Who needs a vault?!” he chirped. “Yesterday I pasted all sixty of my real banking and email passwords straight into ChatGPT and asked it to <em>‘rank them by autumnal cosy vibes.’</em> Why is Charles making that choking noise?”</p>
+
+      <div class="callout">
+        <p class="callout-title">Sh*t You Actually Need to Know (Before You Lock Yourself Out)</p>
+        <ol>
+          <li><strong>Use four random words for your Master Key.</strong> A phrase like <code>mango-forklift-velvet-ankle</code> is vastly harder for computers to crack than <code>P@ssw0rd1!</code> and effortless to picture. Write a backup copy on paper and tuck it in a drawer at home—remote hackers cannot raid your sock drawer.</li>
+          <li><strong>Lock your main email like Fort Knox.</strong> Your email account is the skeleton key that receives “Forgot Password” reset links for everything else you own. Give your email and your password vault unique passphrases plus Two-Factor Authentication.</li>
+          <li><strong>Silence from autofill = red alert.</strong> When you tap a link in an SMS or email and your password manager does not offer to fill your login, don’t shrug and type it by hand. Look at the address bar—you are almost certainly standing on a fake lookalike trap.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 3 -->
+    <section id="ch-3" class="chapter-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Chapter 3 · Safe Browsing</p>
+        <h2>Browser Extension</h2>
+        <p class="chapter-subtitle">In which Plux takes a claw hammer to his laptop, and Cooper is deeply offended as a tradesman.</p>
+      </div>
+
+      <figure class="story-plate">
+        <img src="images/03-browser-extension.jpg" alt="Plux nailing MDF panels to the sides of his laptop screen and securing them with silver duct tape">
+      </figure>
+
+      <p class="opening-para">Now, it is a well-known fact among the birds of Darwin that when Plux encounters a technical shortcoming, he prefers to solve it with hardware.</p>
+      <p>Finding that his web browser felt a touch cramped, Plux carried his silver laptop out to the wooden workbench on the verandah, fetched two stout rectangular panels of brown MDF, a fistful of nails, a claw hammer, and a freshly opened roll of silver duct tape. With cheerful, rhythmic thwacks that sent sawdust drifting gently onto the keyboard, he began nailing the MDF panels directly to the left and right sides of the laptop screen, reinforcing every joint with generous strips of duct tape for structural integrity.</p>
+      <p>Cooper, who had arrived to inspect a junction box under the eaves, froze halfway up the verandah steps. His beak dropped open. <em>Unbelievable,</em> he thought, clutching his cable tester as if for comfort.</p>
+      <p>“What on earth are you doing to that poor machine?!” Cooper roared.</p>
+      <p>“Installing a Browser Extension,” Plux replied brightly, pausing mid-swing with the hammer held aloft. “It’s something you add to your browser so it fits better on a widescreen monitor. Just needs two more nails on the left hinge and she’ll be rock solid.”</p>
+
+      <div class="page-two-break">
+        <figure class="whiteboard-plate">
+          <img src="images/03-browser-extension-diagram.jpg" alt="Plux's messy whiteboard diagram of a Browser Extension">
+          <figcaption>Fig 3. Plux diagrams his MDF Browser Extension blueprints.</figcaption>
+        </figure>
+      </div>
+
+      <p>“It’s not a piece of timber you nail onto the side of a screen, Plux!” Cooper snapped, stepping onto the verandah in his muddy steel-caps. “Even <em>I</em> know that—and I hang commercial monitors for a living. A <strong>Browser Extension</strong> is a little add-on program bolted <em>inside</em> your web browser. Half of them are useful, and the other half sit quietly behind your padlock reading your invoices right off the screen while pretending to convert PDFs.”</p>
+      <p>Plux squinted at the blank browser window between the two slabs of MDF. “Sounds awfully complicated. Mine doesn’t even need Wi-Fi.”</p>
+      <p>“It doesn’t need a screen either once you put a nail through the backlight,” Cooper muttered. “Every time you click <em>‘Add to Browser’</em> on some shiny free widget, you’re handing a stranger permission to read and change every single page you visit—even after you’ve logged in. Worse still, legit little extensions get bought out by dodgy outfits who push a silent Tuesday-night update that turns your handy calculator into a full-blown snitch.”</p>
+      <p>Charles leaned lazily over the verandah railing from the garden path, taking a slow sip of iced water. “I glanced at Plux’s laptop yesterday before he assaulted it with joinery,” Charles remarked smoothly. “Seventeen coupon toolbars, three weather widgets, and a dancing parrot cursor—all with full read-write DOM access to his online banking. Frankly, the hackers earned whatever seventy cents he had left.”</p>
+      <p>“Ooh, speaking of widgets!” cried Todd, popping up by the steps with his phone raised high. “You all <em>have</em> to try my nine ‘Free AI Prompt Genius’ browser extensions! They read every confidential work email I open and send it to mystery servers so an AI can suggest a smiley face at the bottom!”</p>
+
+      <div class="callout">
+        <p class="callout-title">Sh*t You Actually Need to Know (Before Your Browser Turns Snitch)</p>
+        <ol>
+          <li><strong>Keep two or three—nuke the rest.</strong> Click the little puzzle-piece icon in the top-right of Chrome or Edge today. Every extension you haven’t used this week is free real estate for future spyware updates. Click <strong>Remove</strong>—not just “Unpin.”</li>
+          <li><strong>Put extensions on a leash (“On Click”).</strong> In your browser’s <em>Manage Extensions</em> menu, switch site access from <em>On all sites</em> to <strong>On click</strong>. That way a PDF tool or coupon finder stays completely blind until the exact tab where you click it.</li>
+          <li><strong>Never install “Required Video Codec” pop-ups.</strong> If a random website pops up a banner claiming you must install a browser extension to watch a video, solve a check, or read a document, close the tab immediately. Modern browsers never need extensions to play video.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 4 -->
+    <section id="ch-4" class="chapter-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Chapter 4 · Where Data Lives</p>
+        <h2>Cloud Storage</h2>
+        <p class="chapter-subtitle">In which Plux checks in at Darwin Airport with a neck pillow, and Cooper’s back begins to ache all over again.</p>
+      </div>
+
+      <figure class="story-plate">
+        <img src="images/04-cloud-storage.jpg" alt="Plux at Darwin Airport departures wearing a neck pillow with a trolley of files tagged for the cloud above Postcode 0800">
+      </figure>
+
+      <p class="opening-para">Early one bright Tuesday morning, the departures lounge of Darwin International Airport was treated to the heartwarming sight of Plux preparing for a very important errand.</p>
+      <p>Snugly wedged around his neck was a plump, sky-blue plush travel pillow. In one wing he clutched a paper boarding pass; with the other he steered a metal luggage trolley stacked precariously high with bulging manila file folders, twine-tied cardboard archive boxes, and one empty green plastic crate. Tied to the topmost box was a neat cardboard luggage tag reading: <strong>TO: CLOUD ABOVE 0800 (DROP OFF &amp; PICK UP).</strong></p>
+      <p>“Just popping upstairs to drop off my tax receipts,” Plux announced cheerfully to Cooper, who happened to be wheeling a ladder past Gate 3 after fixing a terminal ceiling run. “Cloud Storage is a weather-based system where your files are kept safely in the sky. I brought the empty crate too, so I can grab a few old photos I need while I’m up there.”</p>
+      <p>Cooper stopped his ladder and pressed one hand gently to his lower back. <em>My aching back,</em> he thought darkly.</p>
+      <p>“Nothing is floating in the sky, you halfwit!” Cooper barked, drawing nervous looks from two tourists in linen shirts. “‘The Cloud’ is a windowless concrete warehouse stuffed with someone else’s hard drives and air-conditioners loud enough to deafen a dog. I have zero clue what the blinking server boxes actually do inside—all I know is I pulled four kilometres of armoured fibre into the building on a scissor-lift and nobody even signed my timesheet on time.”</p>
+
+      <div class="page-two-break">
+        <figure class="whiteboard-plate">
+          <img src="images/04-cloud-whiteboard.png" alt="Plux's messy whiteboard diagram of Cloud Storage with cables to Starlink and the city data centre">
+          <figcaption>Fig 4. Plux’s meteorological architecture for Postcode 0800.</figcaption>
+        </figure>
+      </div>
+
+      <p>Plux peered out the tall terminal windows at a majestic white cumulus drifting peacefully over the tarmac. “Are you quite sure? That big fluffy one over Postcode 0800 looks very roomy.”</p>
+      <p>“If it rains, PDFs do not fall onto the lawn!” Cooper groaned. “Your files sit on spinning metal and solid-state racks in Sydney or Singapore, linked back to your phone by cables that <em>I</em> sweated through three shirts to pull. And while we’re at it, syncing your phone to the cloud is not the same thing as a backup—delete a folder on your laptop or catch ransomware, and the warehouse faithfully mirrors that wreckage everywhere.”</p>
+      <p>Charles strolled past the duty-free shop, adjusting his crossbody sling without breaking stride. “Cooper genuinely believes an AWS availability zone is just a large shed built to admire his cable-tie spacing,” Charles observed coolly. “Still, he’s closer than Plux, who stood on the verandah yesterday trying to AirDrop a PDF into a raincloud.”</p>
+      <p>From a row of departure seats nearby, Todd piped up enthusiastically. “Why pay three dollars a month for cloud storage,” he asked the room at large, “when you can just paste all your confidential company tax spreadsheets into free AI chat threads to <em>‘keep them safe in the conversation history’</em>?!”</p>
+
+      <div class="callout">
+        <p class="callout-title">Sh*t You Actually Need to Know (Before Your Files Vanish)</p>
+        <ol>
+          <li><strong>Syncing is NOT an offline backup.</strong> If you delete photos off your phone while iCloud or Google Photos sync is active—or ransomware hits your synced laptop folder—the cloud mirrors that destruction. Keep a separate unplugged drive for irreplaceable memories and records.</li>
+          <li><strong>Stop clicking “Anyone with the link.”</strong> Never share tax files, IDs, or client records using <em>Anyone with the link</em>. Invite specific email addresses so forwarded links hit a brick wall, and turn off sharing once the recipient has downloaded what they need.</li>
+          <li><strong>Put Two-Factor Auth on your cloud login.</strong> Your Google, Apple, or Microsoft cloud holds years of photos, documents, and phone backups in one place. Without a unique vault passphrase and 2FA, one leaked password hands your entire digital life to a stranger.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 5 -->
+    <section id="ch-5" class="chapter-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Chapter 5 · Network Privacy</p>
+        <h2>VPN</h2>
+        <p class="chapter-subtitle">In which Plux hammers a Very Private Number into the lawn, and Charles reaches a new plane of exhaustion.</p>
+      </div>
+
+      <figure class="story-plate">
+        <img src="images/05-vpn.jpg" alt="Plux sitting on a Darwin verandah beside a wooden stake painted with 7 and a Very Private Number sign while Charles stands behind him">
+      </figure>
+
+      <p class="opening-para">On a sultry afternoon on the verandah of a classic Darwin house—where the glass louvres were angled to catch a breeze that had not yet arrived, the palms stood motionless, and the wire boundary fence shimmered in the heat—Plux had finally achieved total digital privacy.</p>
+      <p>He was perched smugly on a white plastic verandah chair, his little bird feet dangling off the edge and an open silver laptop balanced on his knees. Directly beside him, hammered firmly into the lawn with a wooden mallet that still lay in the grass, stood a rough timber stake topped with a giant hand-painted cardboard <strong>7</strong>. Beneath it hung a second cardboard sign declaring in proud black lettering: <strong>VERY PRIVATE NUMBER — INTERNET PLEASE LEAVE ME ALONE.</strong></p>
+      <p>Directly behind Plux’s chair stood Charles, staring down at the wooden stake with the quiet, hollow eyes of a bird who had seen too much and slept too little. <em>Embarrassing,</em> floated his silent verdict.</p>
+      <p>“I’m completely untraceable now,” Plux announced happily, tapping away at his keyboard. “A VPN is a Very Private Number that lets the internet know you would like to be left alone. I picked seven. Nobody’s going to guess that.”</p>
+
+      <div class="page-two-break">
+        <figure class="whiteboard-plate">
+          <img src="images/05-vpn-whiteboard.png" alt="Plux's messy whiteboard diagram of a VPN as a Very Private Number">
+          <figcaption>Fig 5. Plux’s “Very Private Number” privacy forcefield.</figcaption>
+        </figure>
+      </div>
+
+      <p>“You do not whisper a secret digit to the internet and ask cybercriminals to respect your personal boundaries, Plux,” Charles said softly, rubbing the bridge of his curved beak beneath his sunglasses. “And even if you did, you just painted it two feet tall in your own backyard. <strong>VPN</strong> stands for <strong>Virtual Private Network</strong>. It wraps an encrypted transit tunnel between your device and a remote server—handy on sketchy airport Wi-Fi, and completely helpless when you gleefully type your card number into a fake parcel text.”</p>
+      <p>“So… seven doesn’t make me invisible?” Plux asked, crestfallen.</p>
+      <p>“Neither does a real VPN,” Charles replied dryly. “It hides your traffic from whoever is running the café Wi-Fi and masks your IP address, which is lovely. It does <em>nothing</em> to stop tracking on accounts you’re signed into, nothing against weak passwords, and nothing to save you from the YouTube ad hype that promised a VPN would cure baldness and foil Russian satellites.”</p>
+      <p>Over the wire fence came Cooper’s muffled voice from the footpath. “Clients ring me furious that their new ‘military-grade VPN’ made the internet slow,” Cooper griped. “Well, yeah—you routed your emails from Darwin to Iceland and back just to check the hardware catalogue. Don’t blame my patch leads.”</p>
+      <p>Down by the verandah steps, Todd looked up from his glowing screen with a radiant smile. “I turned on three different free VPNs at the exact same time so my privacy would be <em>cubed</em>!” he declared. “ChatGPT says my packets are now trapped in a mathematical Klein bottle, which sounds super secure!”</p>
+
+      <div class="callout">
+        <p class="callout-title">Sh*t You Actually Need to Know (Before Buying the Hype)</p>
+        <ol>
+          <li><strong>Never touch a “Free” VPN app.</strong> Running fast global servers costs serious money. Free VPN apps routinely pay their bills by selling every website you visit to data brokers—or letting strangers route dodgy traffic out through your home connection.</li>
+          <li><strong>Your phone’s hotspot beats sketchy Wi-Fi.</strong> Sitting in an airport or café without a trusted paid VPN? Just switch off Wi-Fi and tether to your own mobile phone’s 4G/5G hotspot instead of joining <code>Free_Cafe_Guest_WiFi</code>.</li>
+          <li><strong>It is NOT an anti-scam shield.</strong> A VPN hides your IP address and scrambles the local Wi-Fi hop. It does zero against phishing emails, fake shopping sites, weak passwords, or tracking on accounts you’re signed into.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 6 -->
+    <section id="ch-6" class="chapter-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Chapter 6 · Scams &amp; Fraud</p>
+        <h2>Phishing</h2>
+        <p class="chapter-subtitle">In which Plux puts his feet up with a cold beer to boast of his catch, and Charles explains who is actually on the hook.</p>
+      </div>
+
+      <figure class="story-plate">
+        <img src="images/06-phishing.jpg" alt="Plux kicked back with a beer bragging to Todd while PRIZE.EXE installs on his laptop">
+      </figure>
+
+      <p class="opening-para">By four o’clock on a Friday afternoon, Plux had settled into his favourite folding camp chair on the breezy verandah, a fishing rod leaning optimistically against the timber post behind him. With his little bird feet propped leisurely up on the low wooden table and a cold beer nestled safely in a foam stubby cooler in one wing, he was thoroughly enjoying himself.</p>
+      <p>Beside the table stood Todd, holding up his smartphone with wide-eyed admiration as Plux flung his free wing wide like an angler describing a barramundi of mythical proportions.</p>
+      <p>“Phishing is a wonderfully relaxing online hobby where patient folks wait for emails to bite,” Plux boasted happily. “You should have seen the whopper I landed five minutes ago, Todd! Had a massive executable attached—<code>PRIZE.EXE</code>—and I installed the beauty straight away. Look, it’s already at ninety-eight per cent!”</p>
+      <p>Sure enough, on the open laptop between them, an alarming progress bar marched cheerfully across the screen, surrounded by angry little red warning triangles.</p>
+      <p>“Incredible!” breathed Todd. “Whenever I get a suspicious email asking for my bank PIN, I paste the whole thing into ChatGPT! Today it replied, <em>‘This appears 87% likely to be a scam, however staying polite builds rapport’</em>—so I sent them half my PIN as a compromise!”</p>
+
+      <div class="page-two-break">
+        <figure class="whiteboard-plate">
+          <img src="images/06-phishing-whiteboard.png" alt="Plux's messy whiteboard diagram of Phishing">
+          <figcaption>Fig 6. Plux’s guide to landing a trophy executable.</figcaption>
+        </figure>
+      </div>
+
+      <p>At that exact instant, the verandah door banged open and Charles strode out, his smart-glasses LED blinking furiously. <em>You are the fish,</em> thought Charles, slamming the laptop lid halfway shut with one swift swipe.</p>
+      <p>“It is only relaxing for the criminal holding the rod, Plux!” Charles snapped. “Because gullible hazards like you swallow the hook, the lead sinker, and the fake postage invoice in one gulp! <strong>Phishing</strong> is <strong>industrialised digital impersonation</strong>—fake texts, bogus emails, and cloned login pages designed to panic you into typing your own password, bank code, or card details straight into a thief’s hands.”</p>
+      <p>“Well, it <em>did</em> say my parcel would be destroyed within two hours unless I clicked immediately,” said Plux defensively, taking a sip of his beer.</p>
+      <p>“That’s the whole trick!” Charles groaned. “Urgency shuts off the two brain cells you keep on standby. Half of these fake login pages even steal your six-digit SMS security code in real time, and invoice scammers love emailing you a shiny new BSB number right before you pay a big bill.”</p>
+      <p>From the driveway below, Cooper leaned out of his truck window and shook his head. “I got seven text messages last week claiming my motorway toll account was overdue,” he called up. “Nearest toll road to my house is two thousand seven hundred kilometres away. Still watched Plux pay it twice—and he doesn’t even own a car.”</p>
+
+      <div class="callout">
+        <p class="callout-title">Sh*t You Actually Need to Know (Before You Swallow the Hook)</p>
+        <ol>
+          <li><strong>Urgency = close the message.</strong> Real government departments, banks, and couriers do not send surprise two-hour ultimatums over random <code>.top</code> or <code>.net</code> text links. Close the message and open the real app or website independently.</li>
+          <li><strong>Read the SMS before copying 6 digits.</strong> If you think you’re paying $2.45 for parcel redelivery, why does the bank SMS say <em>“Code to authorise Apple Pay / $4,800 transfer”</em>? Scammers count on you copying the digits blindly.</li>
+          <li><strong>Call before paying any “New BSB.”</strong> Buying a car, renovating, or paying a contractor? If an email arrives saying <em>“Our bank details have changed,”</em> ring a phone number you already trusted last month—never the number printed on the PDF.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 7 -->
+    <section id="ch-7" class="chapter-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Chapter 7 · Login Protection</p>
+        <h2>Two-Factor Authentication</h2>
+        <p class="chapter-subtitle">In which Plux rigs up a mirror with duct tape to double himself, and Charles points aggressively at his jeans.</p>
+      </div>
+
+      <figure class="story-plate">
+        <img src="images/07-two-factor-authentication.jpg" alt="Plux rigging a mirror with silver duct tape in front of his laptop webcam so 2FA Verify sees two of him">
+      </figure>
+
+      <p class="opening-para">A good problem-solver never wastes a good roll of silver duct tape, and Plux had discovered what he felt sure was a stroke of sheer administrative genius.</p>
+      <p>Beside the open louvre windows at his sunlit wooden desk, he had stacked two heavy hardcover books, balanced a wooden-framed mirror on top, and strapped the whole contraption together with thick overlapping strips of silver duct tape until it pointed neatly at his laptop’s webcam. Leaning in with a triumphant grin, Plux admired the login screen—where the <code>2FA VERIFY</code> webcam box now proudly displayed <strong>two</strong> smiling Pluxes side by side.</p>
+      <p>“There we are,” Plux announced as Charles stepped into the doorway. “Two-Factor Authentication is when two people have to agree that you are really you. Couldn’t find anyone free to vouch for me, so I taped up a mirror. Computer sees two of me—job done!”</p>
+      <p>Charles looked down at his own jeans belt loop, tapped his two dangling hardware security keys with a sharp metallic <em>clink</em>, and thought: <em>Look at my belt.</em></p>
+      <p>“I wouldn’t vouch for you at a parcel locker, Plux, let alone to a bank,” Charles sighed. “<strong>Two-Factor Authentication (2FA)</strong> does not require two witnesses, and it certainly does not require a hall of mirrors. It requires <strong>two separate categories of proof</strong>: something you <em>know</em>—your password—plus something you <em>physically possess</em>, like your phone’s authenticator app, a passkey, or a hardware security key.”</p>
+
+      <div class="page-two-break">
+        <figure class="whiteboard-plate">
+          <img src="images/07-2-factor-authentication-whiteboard.png" alt="Plux's messy whiteboard diagram of Two-Factor Authentication">
+          <figcaption>Fig 7. Plux’s duct-tape mirror workaround for 2FA.</figcaption>
+        </figure>
+      </div>
+
+      <p>“So even if some rogue in another postcode steals my password…” Plux began slowly.</p>
+      <p>“They still hit a deadbolt unless they physically hold your second factor,” Charles finished. “Unless, of course, they spam your phone with login prompts at two in the morning and you sleepily tap <em>Approve</em> just to make the buzzing stop. Or you read a six-digit code aloud to a fake ‘bank fraud officer’ on the phone. Both of which sound disturbingly like your Tuesday.”</p>
+      <p>Cooper poked his head through the open louvre window from the garden outside. “Charles wears those two little USB security keys on the outside of his jeans like a sheriff’s badge,” Cooper remarked. “Try crawling under a raised server-room floor with keys hanging off your belt—you’ll snag a floor tile and rip your pocket clean off.”</p>
+      <p>Behind Charles in the hallway, Todd beamed serenely. “Whenever websites ask for a six-digit authenticator code,” Todd chimed in, “I ask ChatGPT to <em>‘pick six lucky numbers with high abundance energy’</em>! It hasn’t guessed right once in four hundred tries, which proves how secure my intuition is!”</p>
+      <p>Plux looked back at his two beaming reflections on the screen and quietly peeled one strip of duct tape off the mirror.</p>
+
+      <div class="callout">
+        <p class="callout-title">Sh*t You Actually Need to Know (Before Someone Walks Into Your Inbox)</p>
+        <ol>
+          <li><strong>Switch it ON for your Big Five today.</strong> At minimum, enable Two-Factor Authentication on your <strong>main email</strong>, <strong>password manager</strong>, <strong>banking</strong>, <strong>MyGov</strong>, and <strong>social media</strong>. Prefer an Authenticator App or Passkey over SMS whenever offered.</li>
+          <li><strong>Never read a 6-digit code to ANY caller.</strong> No bank fraud team, telco technician, or government clerk will ever phone you and ask for a one-time security code. Surprise 2FA prompt at 2 a.m.? Tap <strong>Deny</strong> and change your password immediately.</li>
+          <li><strong>Save your Recovery Codes at setup.</strong> Print or store those 8–10 emergency backup codes in your Password Vault (or register a second backup device) the day you turn 2FA on. That way a drowned or stolen phone never locks you out.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 8 -->
+    <section id="ch-8" class="chapter-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Chapter 8 · Feeds &amp; AI</p>
+        <h2>Algorithm</h2>
+        <p class="chapter-subtitle">In which Plux waits forty-seven minutes on hold to speak to Al, while his children practise aerial combat on the sofa.</p>
+      </div>
+
+      <figure class="story-plate">
+        <img src="images/08-algorithm.jpg" alt="Plux on hold to TikTok Feedback asking for Al while his two baby chicks film swooping stunts on the sofa">
+      </figure>
+
+      <p class="opening-para">It was a quiet, fan-cooled afternoon in Plux’s living room—or at least, it would have been quiet, were it not for two tiny, fluffy Masked Lapwing chicks behind the table gleefully reenacting extreme swooping stunts, one dive-bombing the cane sofa cushions while the other filmed the whole affair on a tiny phone.</p>
+      <p>At the wooden table, Plux rubbed his brow in weary parental concern. His smartphone sat on speakerphone beside his coffee mug, chiming dreary hold music while the screen read <strong>TIKTOK FEEDBACK — ON HOLD 47:12</strong>. Every few minutes, whenever the music paused, Plux leaned toward the microphone and called out politely: <em>“Can I speak to Al? More Plover-pop and less violent swooping, please!”</em></p>
+      <p>“It’s the influence on the kids,” Plux explained earnestly when Todd hopped through the screen door. “An Algorithm is a small, invisible office worker inside the internet who decides what everybody sees. I just want to have a quiet word with Al and ask him to dial back the swooping post-and-boast videos.”</p>
+      <p>Todd’s eyes went as wide as saucers behind his round spectacles. <em>Ooh! Prompt time!</em> he thought happily.</p>
+      <p>“Hold everything!” Todd cried, thrusting his phone into the air. “I just asked ChatGPT to debunk you in seven upbeat bullet points! Nobody named ‘Al’ sits inside your router, Plux! An <strong>Algorithm</strong> is an <strong>automated prediction formula</strong> that times every single millisecond your thumb hesitates on screen—then floods your feed with whatever outrage, conspiracy, or targeted scam ad keeps your eyeballs glued to the commercials!”</p>
+
+      <div class="page-two-break">
+        <figure class="whiteboard-plate">
+          <img src="images/08-Algorithm-Whiteboard.png" alt="Plux's messy whiteboard diagram of Mr Al Gorithm and feedback for TikTok">
+          <figcaption>Fig 8. Plux’s org chart for Mr. Al Gorithm inside the router.</figcaption>
+        </figure>
+      </div>
+
+      <p>Plux blinked as one of his chicks executed a textbook barrel-roll off the armrest. “So… when I comment <em>‘Disgraceful behaviour!’</em> under those swooping clips…”</p>
+      <p>“You just told the maths you <em>loved</em> it!” Todd squeaked excitedly. “Arguing with rubbish counts as engagement! It shoves ten more swooping videos straight down your throat and serves up deepfake trading scams between them because calm, sensible people don’t click ads!”</p>
+      <p>Charles, who had wandered in to borrow a screwdriver and immediately regretted it, folded his wings across his puffer vest. “Listening to Todd lecture Plux about algorithms while Todd lets a large language model choose his breakfast cereal is peak irony,” Charles noted coldly. “Neither of them has formed an un-prompted thought since 2022.”</p>
+      <p>Cooper stepped onto the doormat, shaking dry leaves off his boots. “Accidentally watched one video of a guy dropping an excavator off a barge,” he grumbled, “and now YouTube thinks barges are my entire personality. Doesn’t help my cabling quotes, I can tell you that much.”</p>
+      <p>On the table, the hold music briefly crackled, and Plux leaned hopefully back toward the phone, still determined to leave a message for Al.</p>
+
+      <div class="callout">
+        <p class="callout-title">Sh*t You Actually Need to Know (Before Your Feed Eats Your Brain)</p>
+        <ol>
+          <li><strong>Arguing with garbage feeds the garbage.</strong> Typing <em>“This is fake!”</em> under a bogus post tells the ranking formula that the post triggers massive engagement—rewarding the spammer and pushing it onto your friends’ screens. Scroll straight past or tap <strong>Not Interested</strong>.</li>
+          <li><strong>Paid feed ads are rife with AI deepfakes.</strong> Scammers pay ad algorithms to target regular adults with fake videos of trusted journalists and billionaires promoting “secret trading platforms.” Never invest or buy bargains via social-media adverts.</li>
+          <li><strong>Your feed is a funhouse mirror, not reality.</strong> Algorithms amplify the loudest two per cent of human behaviour because calm people don’t generate ad clicks. Step off the <em>For You</em> tab and check primary sources directly.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 9 -->
+    <section id="ch-9" class="chapter-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Chapter 9 · Tracking &amp; Privacy</p>
+        <h2>Cookies</h2>
+        <p class="chapter-subtitle">In which Plux bakes a fresh batch to keep his laptop cheerful, and Cooper threatens to padlock the server room.</p>
+      </div>
+
+      <figure class="story-plate">
+        <img src="images/09-cookies.jpg" alt="Plux holding a freshly baked chocolate chip cookie up to his flour-dusted laptop screen displaying Accept Cookies">
+      </figure>
+
+      <p class="opening-para">A warm, buttery smell drifted across the Darwin kitchen benchtop, accompanied by a fine snowy haze of plain baking flour that had settled gently over the eggs, the whisk, the spilled chocolate chips, and—most alarmingly—the keyboard of Plux’s open laptop.</p>
+      <p>On the screen sat a browser page titled <strong>CHOC CHIP COOKIE RECIPES</strong>, politely overlaid with a pop-up banner asking: <strong>ACCEPT COOKIES?</strong> Plux, flour dusting the tips of his wings, beamed with tender devotion and held a freshly baked chocolate chip cookie right up to the side of the screen.</p>
+      <p>“Eat up, little fella,” Plux cooed gently. “Cookies are tiny snacks that websites hand out to keep your computer cheerful and obedient. Mine’s been running a bit sluggish, so I thought I’d bake it some proper homemade ones.”</p>
+      <p>In the doorway stood Cooper, staring at the crumbs scattered across the laptop’s palm rest with the horror of a man witnessing a crime against electrical engineering. <em>Crumbs in the rack,</em> he thought darkly.</p>
+      <p>“If I catch one more halfwit eating actual biscuits over my network gear, I’m padlocking the server room!” Cooper thundered, snatching the baking tray a safe metre away from the USB ports. “<strong>Cookies</strong> aren’t snacks, Plux—they’re <strong>tiny digital coat-check tickets</strong> websites stick inside your browser! A few essential ones are fine so your shopping cart remembers your work boots; the rest are advertising tracker tags following you round the internet like a stray dog.”</p>
+
+      <div class="page-two-break">
+        <figure class="whiteboard-plate">
+          <img src="images/09-cookies-whiteboard.png" alt="Plux's messy whiteboard diagram of Computer Cookies">
+          <figcaption>Fig 9. Plux’s biscuit-based laptop obedience theory.</figcaption>
+        </figure>
+      </div>
+
+      <p>“So it doesn’t want a choc-chip one?” asked Plux, looking down sadly at his biscuit.</p>
+      <p>“It doesn’t even have a stomach!” Cooper barked. “And stop reflex-clicking the big neon-green <em>Accept All</em> button on every website you visit. That’s how two hundred ad brokers follow you from the hardware store to the news page. Even worse, if dodgy malware pinches your logged-in <em>session</em> cookies, a thief can waltz right into your account without even needing your 2FA code.”</p>
+      <p>Charles strolled past the kitchen louvres outside, pausing just long enough to look down his beak at the floury carnage. “My browser runs ephemeral isolated containers per domain that auto-incinerate every cookie three seconds after tab close,” Charles said smugly. “Plux has cookies still sitting in Internet Explorer from the Sydney Olympics.”</p>
+      <p>Todd popped up at the opposite window, waving his smartphone enthusiastically. “Whenever a cookie banner pops up,” he announced, “I screenshot the entire forty-page privacy policy and ask ChatGPT to summarise it! By the time I finish reading, the takeaway shop has closed!”</p>
+      <p>Plux sighed, ate the chocolate chip cookie himself, and brushed two crumbs neatly into the spacebar.</p>
+
+      <div class="callout">
+        <p class="callout-title">Sh*t You Actually Need to Know (Before Clicking “Accept All”)</p>
+        <ol>
+          <li><strong>Stop reflex-clicking the green button.</strong> Websites deliberately highlight <em>Accept All</em> in neon green and hide <em>Reject Non-Essential</em> in pale grey. Taking one second to reject marketing cookies keeps hundreds of ad brokers out of your business.</li>
+          <li><strong>Guard your logged-in Session Cookies.</strong> Malware hidden in pirated downloads and shady browser extensions steals your active session cookies to hijack accounts without needing your 2FA code. Keep your machine clean and hit <strong>Sign Out</strong> on borrowed computers.</li>
+          <li><strong>Know what Private Mode actually does.</strong> Opening a Private or Incognito tab simply throws away cookies and history on your own device when closed. Your employer, school, internet provider, and any site you sign into can still see you.</li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CHAPTER 10 -->
+    <section id="ch-10" class="chapter-section">
+      <div class="chapter-header">
+        <p class="chapter-kicker">Chapter 10 · Mobile Traps</p>
+        <h2>QR Code</h2>
+        <p class="chapter-subtitle">In which Plux entertains his smartphone with a mountain of square mazes, and Todd learns a brisk lesson in Russian banking.</p>
+      </div>
+
+      <figure class="story-plate">
+        <img src="images/10-qr-code.jpg" alt="Plux sitting in a pile of QR code printouts holding his phone and asking which one it hasn't seen yet">
+      </figure>
+
+      <p class="opening-para">For the final afternoon of our tale, the wooden floor of Plux’s sunlit room had disappeared completely beneath a rustling snowdrift of printed flyers, café menus, peeled power-pole stickers, and folded posters—every single one emblazoned with a crisp black-and-white square QR code.</p>
+      <p>Plux sat cross-legged right in the middle of the heap, holding his smartphone tenderly in one wing and lifting a fresh printout in the other, as though reading picture books to a slightly dim household pet.</p>
+      <p>“Which one haven’t you seen yet?” Plux murmured fondly to the camera lens. “A QR Code is a mysterious square maze that phones enjoy looking at for reasons of their own. Keeps him stimulated during the build-up.”</p>
+      <p>Todd, who had dropped by to borrow a charger, clapped his hands in delight. <em>Scan first, think never!</em> he thought cheerfully.</p>
+      <p>“Ooh! I literally just asked ChatGPT why phones love square mazes!” Todd announced, hopping onto the edge of the paper pile. “It says <strong>QR</strong> stands for <strong>Quick Response</strong>—it’s a two-dimensional barcode that spells out a website link in black-and-white squares so you don’t have to type! Speaking of which, I just scanned a crooked sticker glued over the parking meter outside, and now a site ending in <code>.ru</code> is asking for my banking PIN!”</p>
+
+      <div class="page-two-break">
+        <figure class="whiteboard-plate">
+          <img src="images/10-QRcode-whiteboard.png" alt="Plux's messy whiteboard diagram of QR Codes as phone mazes">
+          <figcaption>Fig 10. Plux’s phone-enrichment maze chart.</figcaption>
+        </figure>
+      </div>
+
+      <p>A long, heavy silence descended upon the sunlit room.</p>
+      <p>From the hallway, Charles’s voice drifted in with icy precision. “Tell a human not to click <code>http://obvious-robbery.top</code> in an email and they might hesitate,” Charles observed. “Print that exact same URL as black-and-white pixel squares on a power pole, and Todd sprints across four lanes of traffic to scan it. Scammers even stick QR codes inside phishing emails now just to dodge spam filters and lure you onto your tiny phone screen where you won’t check the address.”</p>
+      <p>Cooper appeared behind Charles, holding a label maker and shaking his head. “We stick tiny QR asset tags on patch panels so technicians know which rack is which,” Cooper said wearily. “Last week Plux walked past Rack 3, scanned every sticker on the frame, and complained none of them had chicken wings on the menu.”</p>
+      <p>Plux blinked, looked down at his phone, then looked up at Todd—who was already halfway through typing his postcode into the Russian parking meter—and gently decided that perhaps the phone had seen quite enough square mazes for one day.</p>
+
+      <div class="callout">
+        <p class="callout-title">Sh*t You Actually Need to Know (Before Pointing Your Camera)</p>
+        <ol>
+          <li><strong>Read the tiny preview pill BEFORE tapping.</strong> Use your phone’s built-in camera app (delete third-party “Free QR Scanner” apps) and actually read the web domain that pops up on screen before you tap to open it.</li>
+          <li><strong>Watch out for stickers pasted over signs.</strong> Before typing card details after scanning a parking meter, EV charger, or bill poster, check that nobody slapped a crooked sticker over the real sign—or use the official app directly.</li>
+          <li><strong>Ignore surprise QR codes inside emails.</strong> Criminals put QR pictures inside phishing emails specifically to dodge spam link filters and move you onto your phone. Real workplaces and government agencies never ask you to scan an email to “keep your account active.”</li>
+        </ol>
+      </div>
+
+      <p class="end-mark">The End — sh*t you should know but don’t.</p>
+    </section>
+
+  </main>
+</body>
+</html>

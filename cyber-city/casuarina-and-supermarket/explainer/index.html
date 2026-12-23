@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supermarket cold chain: how the freezer is controlled and attacked · Cyber City Darwin · NT World Ink</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="claude:search" content="An interactive touch-screen explainer for a model supermarket freezer in a tabletop cyber security city, opening with a fold-away introduction for a teacher to read aloud. Students step through how the freezer stays cold, how a small computer controls defrost over Modbus, how an attacker could reach it through the shop network, and how layered defences stop the attack. It shows a live illustrated cutaway of the freezer, controllers and network beside a step list, code samples and a message log, like an interactive electronics course.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Carlito:wght@400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:light-dark(#f4f5f6,#0b132b);
+--ink:light-dark(#1c2541,#f2e9e2);
+--soft:light-dark(#3a506b,#b9c3d3);
+--line:light-dark(#d7dbe0,#2b3758);
+--card:light-dark(#e8eaed,#1c2541);
+--stage:light-dark(#e9ebee,#141d3a);
+--blue:light-dark(#1c2541,#3a506b);--blue2:light-dark(#3a506b,#5bc0be);
+--red:#7c0e44;--retail:#aa5e7a;--cold:#3aa9a7;--ok:#2f8f8d;--rose:#d49a9a;--cream:#f2dace;
+--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.55 'Calibri Light',Calibri,Carlito,'Segoe UI',sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Calibri Light',Calibri,Carlito,'Segoe UI',sans-serif;font-weight:400;line-height:1.1;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--blue2);outline-offset:2px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}
+
+header{background:linear-gradient(#14263a,#0a1522);color:#fff;padding:18px max(3vw,16px) 20px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+header p{margin:0 0 6px;color:#c9daea;font-size:15px}
+header h1{font-size:clamp(32px,4.4vw,50px)}
+.hbtns{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.hbtns button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);border-radius:10px;min-height:44px;padding:0 16px;color:#fff}
+.hbtns button:hover{background:rgba(255,255,255,.24)}
+.prog{font-size:15px;color:#5bc0be}
+
+.intro{background:#e6e8eb;color:#1c2541;border-bottom:1px solid var(--line)}
+.intro summary{cursor:pointer;list-style:none;padding:14px max(3vw,16px);display:flex;flex-wrap:wrap;gap:4px 16px;align-items:baseline;min-height:52px}
+.intro summary::-webkit-details-marker{display:none}
+.intro summary span{font-size:24px}
+.intro summary span::before{content:"\25B8";display:inline-block;margin-right:10px;color:var(--red);transition:transform .2s}
+.intro[open] summary span::before{transform:rotate(90deg)}
+.intro summary small{font-size:15px;opacity:.8}
+.introbody{padding:0 max(3vw,16px) 22px;columns:2 34em;column-gap:48px;max-width:1500px;font-size:18px}
+.introbody p{margin:0 0 12px;break-inside:avoid}
+.introbody .ask{font-size:20px;border-left:4px solid var(--red);padding-left:14px}
+.app{display:grid;grid-template-columns:230px minmax(0,1fr) 400px;gap:0;max-width:1600px;margin:0 auto}
+nav.rail{border-right:1px solid var(--line);padding:16px 12px}
+nav.rail ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+nav.rail button{width:100%;text-align:left;background:none;border:0;border-radius:10px;padding:10px 12px;min-height:48px;display:flex;gap:10px;align-items:center;font-weight:500}
+nav.rail button:hover{background:var(--card)}
+nav.rail button[aria-current=step]{background:var(--blue);color:#fff}
+nav.rail .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:14px;border:2px solid currentColor;opacity:.75}
+nav.rail .seen .n{background:var(--ok);border-color:var(--ok);color:#fff;opacity:1}
+nav.rail [aria-current=step] .n{background:#fff;color:var(--blue);border-color:#fff;opacity:1}
+
+.mid{padding:16px;display:flex;flex-direction:column;gap:14px}
+.stagewrap{background:var(--stage);border-radius:16px;padding:8px;position:relative}
+#stage{width:100%;height:auto;display:block}
+#stage .hot{cursor:pointer}
+#stage .hot:hover .hl,#stage .hot:focus .hl{stroke:var(--blue2);stroke-width:4}
+#stage .dim>:not(text){opacity:.3;transition:opacity .3s}#stage .dim>.keep{opacity:.85}
+#stage .lbl{font:700 18px Calibri,Carlito,'Segoe UI',sans-serif;fill:var(--ink)}
+#stage .sub{font:400 15px Calibri,Carlito,'Segoe UI',sans-serif;fill:var(--soft)}
+#stage .wire{fill:none;stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.spin{animation:spin .6s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pulse{animation:pulse .5s ease-in-out infinite alternate}
+@keyframes pulse{from{opacity:.25}to{opacity:1}}
+@media (prefers-reduced-motion:reduce){.spin,.pulse{animation:none}}
+.tip{position:absolute;left:16px;right:16px;bottom:16px;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 44px 12px 14px;box-shadow:0 8px 24px rgba(0,0,0,.18);font-size:15px}
+.tip h3{font-size:20px;margin-bottom:4px}
+.tip p{margin:0}
+.tip button{position:absolute;top:6px;right:6px;width:36px;height:36px;border:0;background:none;font-size:22px;line-height:1}
+.hint{font-size:14px;color:var(--soft);margin:0 4px}
+
+.reads{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rd{background:var(--card);border-radius:12px;padding:10px 12px}
+.rd b{display:block;font:700 26px/1.1 Calibri,Carlito,'Segoe UI',sans-serif}
+.rd span{font-size:13px;color:var(--soft)}
+.rd.bad{background:var(--red);color:#fff}.rd.bad span{color:#fff}
+.rd.warn{outline:3px solid var(--retail)}
+.chart{background:var(--card);border-radius:12px;padding:10px 12px}
+.chart svg{width:100%;height:110px;display:block}
+.chart .cap{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);gap:8px;flex-wrap:wrap}
+
+aside.panel{border-left:1px solid var(--line);padding:18px;display:flex;flex-direction:column;gap:16px}
+.panel h2{font-size:clamp(28px,3vw,36px)}
+.panel .lead{font-size:18px;margin:6px 0 0}
+.panel p{margin:0 0 10px}
+.body p:last-child{margin-bottom:0}
+.try{background:var(--card);border-radius:14px;padding:14px}
+.try h3{font-size:20px;margin-bottom:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{min-height:48px;padding:0 18px;border-radius:10px;border:0;background:var(--blue);color:#fff;font-weight:700;font-family:Calibri,Carlito,'Segoe UI',sans-serif}
+.btn:hover{filter:brightness(1.1)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.btn.red{background:var(--red)}
+.btn[disabled]{opacity:.45;cursor:default;filter:none}
+label.sl{display:grid;gap:4px;width:100%;margin-top:6px;font-size:15px}
+label.sl output{font-weight:600}
+input[type=range]{width:100%;height:44px;accent-color:var(--blue)}
+.tg{display:flex;gap:12px;align-items:center;width:100%;min-height:52px;padding:8px 10px;border-radius:10px;background:var(--bg);border:1px solid var(--line);text-align:left}
+.tg .sw{flex:none;width:52px;height:30px;border-radius:15px;background:var(--line);position:relative;transition:background .2s}
+.tg .sw::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:left .2s}
+.tg[aria-pressed=true] .sw{background:var(--ok)}
+.tg[aria-pressed=true] .sw::after{left:25px}
+.tg small{display:block;color:var(--soft);font-size:13px}
+.stack2{display:grid;gap:8px}
+.reg{width:100%;border-collapse:collapse;font-size:15px}
+.reg td,.reg th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:left}
+.reg td:last-child{font-family:var(--mono);font-weight:500}
+
+.code{border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+.code .bar{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:4px 6px 4px 12px;font-size:14px;color:var(--soft)}
+.code .bar button{min-height:40px;border:0;background:none;padding:0 10px;font-weight:600;color:var(--blue2)}
+.code pre{margin:0;padding:12px 14px;font:13.5px/1.55 var(--mono);background:#0b132b;color:#dbe7f3}
+.code pre .c{color:#7fa8c9}
+.log{border-radius:14px;border:1px solid var(--line);overflow:hidden}
+.log .bar{display:flex;justify-content:space-between;align-items:center;background:var(--card);padding:6px 12px;font-size:14px;color:var(--soft)}
+.log ul{list-style:none;margin:0;padding:8px 12px;height:180px;overflow-y:auto;font:13px/1.5 var(--mono);background:#0b132b;color:#dbe7f3}
+.log li .t{color:#7fa8c9}
+.log li.atk{color:#ff8a93}.log li.def{color:#8fe3a5}.log li.sys{color:#ffd28a}
+.nav2{display:flex;gap:10px}
+.nav2 .btn{flex:1}
+.q{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:10px}
+.q p{font-weight:600}
+.q .row button{flex:1 1 100%;text-align:left;min-height:48px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card)}
+.q button.right{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.q button.wrong{border-color:var(--red);background:color-mix(in srgb,var(--red) 14%,transparent)}
+.q .fb{margin:8px 0 0;font-size:15px}
+
+dialog{border:0;border-radius:16px;padding:0;max-width:min(720px,92vw);width:100%;background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgba(5,12,20,.6)}
+dialog .in{padding:20px 22px}
+dialog h2{font-size:30px;margin-bottom:12px}
+dialog dl{margin:0;display:grid;grid-template-columns:minmax(0,9em) minmax(0,1fr);gap:8px 16px}
+dialog dt{font-weight:600}dialog dd{margin:0}
+dialog .x{float:right;min-height:44px;min-width:44px;border:0;background:var(--card);border-radius:10px;font-size:20px}
+footer{border-top:1px solid var(--line);padding:14px max(3vw,16px);font-size:14px;color:var(--soft);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between}
+footer a{color:var(--blue2)}
+
+@media(max-width:1180px){
+ .app{grid-template-columns:minmax(0,1fr) 380px}
+ nav.rail{grid-column:1/-1;border-right:0;border-bottom:1px solid var(--line);padding:10px 12px}
+ nav.rail ol{flex-direction:row;overflow-x:auto;scroll-snap-type:x mandatory}
+ nav.rail li{flex:none;scroll-snap-align:start}
+ nav.rail button{white-space:nowrap}
+}
+@media(max-width:860px){
+ .app{grid-template-columns:minmax(0,1fr)}
+ aside.panel{border-left:0;border-top:1px solid var(--line)}
+ .reads{grid-template-columns:repeat(2,minmax(0,1fr))}
+ dialog dl{grid-template-columns:minmax(0,1fr)}
+}
+</style>
+</head>
+<body>
+<header>
+ <div>
+  <p>Cyber City Darwin, Casuarina shopping centre</p>
+  <h1>Supermarket cold chain</h1>
+ </div>
+ <div class="hbtns">
+  <span class="prog" id="prog">Steps visited 1 of 9</span>
+  <button id="gloss" type="button">Technical terms</button>
+  <button id="reset" type="button">Reset model</button>
+ </div>
+</header>
+
+<details class="intro" id="intro" open>
+ <summary><span>For teachers: what are we looking at?</span><small>Read aloud, about three minutes. Tap to fold away.</small></summary>
+ <div class="introbody">
+  <p>Think about the last time you bought an ice cream or a bag of frozen peas. Before it reached the shelf, it travelled from a factory, in a refrigerated truck, through a warehouse and into a supermarket freezer. At every step it had to stay frozen. We call that the cold chain. If it breaks for a few hours, food is thrown away and shelves go empty.</p>
+  <p>The model in front of you is the supermarket at the Casuarina shopping centre in our Cyber City, a miniature Darwin. Inside the freezer there is a temperature sensor, a fan and a small heater. They are controlled by a tiny computer called a Raspberry Pi, the same kind of computer you could buy and program at home. Another computer in the manager's office watches every freezer and can change its settings over the shop's network.</p>
+  <p>That is convenient. It also means that anyone who can reach that network might be able to change the settings too. In 2026, supermarkets in Europe had their refrigeration systems attacked. On this screen you will play both sides. First you will see how the freezer keeps itself cold. Then you will act as the attacker, finding a forgotten doorway from the internet and quietly turning up the heat while the manager's screen still says everything is fine. Then you will switch sides and close the doors one at a time.</p>
+  <p>Why does this matter to you? Food, water, power, hospitals, ports and the internet itself are what Australia calls critical infrastructure, and Australian law now lists food and grocery as one of those sectors. Keeping these systems safe takes people who understand more than one thing: someone who knows how a fridge works and how a network works, someone who can wire a sensor and read a log file, someone who can think like an attacker and then build the defence.</p>
+  <p>Nobody who does this work started as an expert. They started by being curious about how things work, pulling them apart, and asking "what if someone used this the wrong way?" The skills on this screen, electronics, coding, networking and cyber security, lead to jobs such as security analyst, network technician, control systems engineer, electrician, refrigeration technician and penetration tester. Many people begin through TAFE courses, apprenticeships and traineeships, and some go on to university.</p>
+  <p>The Northern Territory runs on systems like this one: power stations, ports, defence bases and the supermarkets that supply remote communities. Those systems need people from here to look after them.</p>
+  <p class="ask">As you work through the steps, ask yourself two questions: how does this work, and how could it go wrong? Those two questions are where a career in cyber security begins.</p>
+ </div>
+</details>
+<div class="app">
+ <nav class="rail" aria-label="Steps"><ol id="steps"></ol></nav>
+
+ <section class="mid" aria-label="Live model">
+  <div class="stagewrap">
+  <svg id="stage" viewBox="0 0 1000 610" role="img" aria-label="Cutaway of the supermarket freezer, its controllers and the shop network">
+   <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d3f0ef"/><stop offset="1" stop-color="#8fd0ce"/></linearGradient>
+    <linearGradient id="body" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#f4f7fa"/><stop offset="1" stop-color="#d4dde6"/></linearGradient>
+    <linearGradient id="scr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#14263a"/><stop offset="1" stop-color="#0a1522"/></linearGradient>
+   </defs>
+
+   <!-- network wires (drawn first so boxes sit on top) -->
+   <g id="wires">
+    <path id="wInet" class="wire" d="M120 545 H230" stroke="#8a99a8"/>
+    <path id="wFw" class="wire" d="M330 540 H430" stroke="#8a99a8"/>
+    <path id="wSup" class="wire" d="M575 520 V115 H610"/>
+    <path id="wZero" class="wire" d="M520 520 V372"/>
+    <path id="wMon" class="wire" d="M590 532 H600 V300 H610" stroke="var(--cold)"/>
+    <path id="wPos" class="wire" d="M590 548 H860" stroke="var(--retail)"/>
+    <path id="wModbus" class="wire" d="M610 130 H592 V330 H552" stroke="transparent" stroke-dasharray="2 10"/>
+   </g>
+   <path id="atkPath" d="M120 545 H280 V540 H500 V520 H575 V115 H610" fill="none" stroke="none"/>
+   <path id="atkPath2" d="M610 130 H575 V520 H520 V372" fill="none" stroke="none"/>
+
+   <!-- freezer -->
+   <g class="hot" data-part="cabinet" tabindex="0" role="button" aria-label="Display freezer">
+    <rect x="40" y="30" width="300" height="440" rx="14" fill="url(#body)" stroke="#9aa9b8" stroke-width="2" class="hl"/>
+    <rect x="40" y="30" width="300" height="52" rx="14" fill="var(--blue)"/>
+    <rect x="40" y="62" width="300" height="20" fill="var(--blue)"/>
+    <text x="190" y="64" text-anchor="middle" fill="#fff" font-family="Calibri,Carlito,Segoe UI,sans-serif" font-weight="700" font-size="24">Frozen foods</text>
+    <rect x="62" y="94" width="256" height="296" rx="6" fill="url(#glass)" stroke="#6b8aa6" stroke-width="2"/>
+    <g stroke="#e9f4fd" stroke-width="5"><line x1="66" y1="178" x2="314" y2="178"/><line x1="66" y1="262" x2="314" y2="262"/><line x1="66" y1="346" x2="314" y2="346"/></g>
+    <g>
+     <rect x="80" y="140" width="40" height="36" rx="4" fill="#f4a261"/><rect x="126" y="146" width="40" height="30" rx="4" fill="#e76f51"/><rect x="172" y="136" width="34" height="40" rx="4" fill="#fefae0" stroke="#c9b98a"/><rect x="212" y="144" width="44" height="32" rx="4" fill="#90be6d"/>
+     <rect x="80" y="220" width="56" height="40" rx="4" fill="#577590"/><rect x="142" y="226" width="56" height="34" rx="4" fill="#f9c74f"/><rect x="204" y="214" width="50" height="46" rx="4" fill="#43aa8b"/>
+     <rect x="80" y="306" width="36" height="38" rx="6" fill="#f28482"/><rect x="122" y="306" width="36" height="38" rx="6" fill="#84a59d"/><rect x="164" y="306" width="36" height="38" rx="6" fill="#f6bd60"/><rect x="206" y="306" width="36" height="38" rx="6" fill="#f5cac3"/>
+    </g>
+    <path id="frost" d="M62 94 h256 v18 q-30 10 -60 0 t-60 2 t-70 -2 t-66 4z M62 390 v-30 q14 8 26 0 t20 10 v20z M318 390 v-36 q-12 10 -22 0 t-18 12 v24z" fill="#fff" opacity=".7"/>
+    <rect x="44" y="400" width="292" height="66" rx="8" fill="#b9c5d1"/>
+    <g fill="#8796a6"><rect x="190" y="412" width="130" height="5" rx="2"/><rect x="190" y="424" width="130" height="5" rx="2"/><rect x="190" y="436" width="130" height="5" rx="2"/><rect x="190" y="448" width="130" height="5" rx="2"/></g>
+   </g>
+   <g class="hot" data-part="fan" tabindex="0" role="button" aria-label="Compressor fan">
+    <circle cx="110" cy="433" r="27" fill="#2b3a4a" class="hl" stroke="#2b3a4a" stroke-width="2"/>
+    <g id="fan"><path d="M110 433 q-4 -20 6 -22 q6 10 -6 22z M110 433 q20 -4 22 6 q-10 6 -22 -6z M110 433 q4 20 -6 22 q-6 -10 6 -22z M110 433 q-20 4 -22 -6 q10 -6 22 6z" fill="#cfd8e1"/><circle cx="110" cy="433" r="4" fill="#2b3a4a"/></g>
+    <text x="110" y="392" text-anchor="middle" class="sub" fill="#2b3a4a" font-weight="600">Fan</text>
+   </g>
+   <g class="hot" data-part="heater" tabindex="0" role="button" aria-label="Defrost heater">
+    <rect id="heatGlow" x="74" y="98" width="232" height="26" rx="10" fill="var(--red)" opacity="0"/>
+    <rect x="80" y="102" width="220" height="18" rx="4" fill="none" stroke="transparent" stroke-width="2" class="hl"/>
+    <polyline id="coil" points="84,111 94,103 104,119 114,103 124,119 134,103 144,119 154,103 164,119 174,103 184,119 194,103 204,119 214,103 224,119 234,103 244,119 254,103 264,119 274,103 284,119 296,111" fill="none" stroke="#7a5c3e" stroke-width="3"/>
+   </g>
+   <g class="hot" data-part="probe" tabindex="0" role="button" aria-label="Temperature sensor">
+    <rect x="286" y="192" width="22" height="34" rx="6" fill="#30343a" class="hl" stroke="#30343a" stroke-width="2"/>
+    <path d="M308 210 H380 V320 H400" fill="none" stroke="#30343a" stroke-width="3"/>
+   </g>
+
+   <!-- monitor own probe -->
+   <path id="monProbe" d="M610 272 H344" fill="none" stroke="var(--cold)" stroke-width="3" stroke-dasharray="6 6"/>
+
+   <!-- relay and wiring -->
+   <path d="M400 432 H350 V433 H137" fill="none" stroke="#c0392b" stroke-width="3"/>
+   <path d="M400 412 H356 V111 H300" fill="none" stroke="#c0392b" stroke-width="3"/>
+   <g class="hot" data-part="relay" tabindex="0" role="button" aria-label="Relay module">
+    <rect x="400" y="396" width="96" height="50" rx="6" fill="#1f5fa8" class="hl" stroke="#1f5fa8" stroke-width="2"/>
+    <rect x="412" y="406" width="30" height="30" rx="3" fill="#2f80d8"/><rect x="452" y="406" width="30" height="30" rx="3" fill="#2f80d8"/>
+    <circle id="ledFan" cx="427" cy="421" r="5" fill="#334"/><circle id="ledHeat" cx="467" cy="421" r="5" fill="#334"/>
+    <text x="448" y="466" text-anchor="middle" class="sub">Relays</text>
+   </g>
+   <!-- case controller -->
+   <g class="hot" data-part="zero" tabindex="0" role="button" aria-label="Case controller">
+    <rect x="400" y="300" width="152" height="72" rx="8" fill="#1d7a46" class="hl" stroke="#1d7a46" stroke-width="2"/>
+    <rect x="452" y="320" width="34" height="34" rx="3" fill="#20262c"/>
+    <g fill="#e2c044"><circle cx="412" cy="310" r="2.5"/><circle cx="422" cy="310" r="2.5"/><circle cx="432" cy="310" r="2.5"/><circle cx="442" cy="310" r="2.5"/><circle cx="452" cy="310" r="2.5"/><circle cx="462" cy="310" r="2.5"/><circle cx="472" cy="310" r="2.5"/><circle cx="482" cy="310" r="2.5"/><circle cx="492" cy="310" r="2.5"/><circle cx="502" cy="310" r="2.5"/><circle cx="512" cy="310" r="2.5"/><circle cx="522" cy="310" r="2.5"/><circle cx="532" cy="310" r="2.5"/><circle cx="542" cy="310" r="2.5"/></g>
+    <text x="400" y="292" class="lbl">Case controller</text>
+   </g>
+   <!-- supervisor -->
+   <g class="hot" data-part="sup" tabindex="0" role="button" aria-label="Supervisor">
+    <rect x="610" y="40" width="240" height="150" rx="10" fill="#2a3644" class="hl keep" stroke="#2a3644" stroke-width="2"/>
+    <rect x="620" y="50" width="220" height="130" rx="6" fill="url(#scr)" class="keep"/>
+    <text x="632" y="74" fill="#c9daea" font-family="Calibri,Carlito,Segoe UI,sans-serif" font-size="14">Supervisor dashboard</text>
+    <text id="supT" x="632" y="126" fill="#fff" font-family="Calibri,Carlito,Segoe UI,sans-serif" font-weight="700" font-size="44">26.0 °C</text>
+    <text id="supS" x="632" y="160" fill="#5bc0be" font-family="Calibri,Carlito,Segoe UI,sans-serif" font-size="15">All cabinets normal</text>
+    <rect x="712" y="190" width="36" height="12" fill="#2a3644"/>
+    <text x="610" y="226" class="lbl">Supervisor</text>
+    <text id="supIP" x="610" y="244" class="sub">Raspberry Pi 4 · 10.30.2.30</text>
+   </g>
+   <!-- independent monitor -->
+   <g class="hot" data-part="mon" tabindex="0" role="button" aria-label="Independent monitor">
+    <rect x="610" y="262" width="240" height="80" rx="10" fill="#33424f" class="hl keep" stroke="#33424f" stroke-width="2"/>
+    <rect x="622" y="274" width="120" height="56" rx="6" fill="#0a1522" class="keep"/>
+    <text id="monT" x="634" y="312" fill="#5bc0be" font-family="Calibri,Carlito,Segoe UI,sans-serif" font-weight="700" font-size="28">26.0 °C</text>
+    <circle id="buzz" cx="800" cy="302" r="20" fill="#556270"/>
+    <circle cx="800" cy="302" r="8" fill="#20262c"/>
+    <text x="610" y="364" class="lbl">Independent monitor</text>
+    <text x="610" y="382" class="sub">Own sensor · buzzer · alerts to the SOC</text>
+   </g>
+   <!-- network row -->
+   <g class="hot" data-part="inet" tabindex="0" role="button" aria-label="Internet">
+    <path d="M52 560 a22 22 0 0 1 8 -40 a28 28 0 0 1 52 -6 a22 22 0 0 1 20 36 a14 14 0 0 1 -10 10z" fill="#c7d3df" class="hl" stroke="#9aa9b8" stroke-width="2"/>
+    <text x="88" y="598" text-anchor="middle" class="sub">Internet</text>
+   </g>
+   <g class="hot" data-part="fw" tabindex="0" role="button" aria-label="City firewall">
+    <rect x="230" y="515" width="100" height="54" rx="6" fill="#b5482f" class="hl" stroke="#b5482f" stroke-width="2"/>
+    <g stroke="#e9a090" stroke-width="2"><line x1="230" y1="533" x2="330" y2="533"/><line x1="230" y1="551" x2="330" y2="551"/><line x1="263" y1="515" x2="263" y2="533"/><line x1="297" y1="515" x2="297" y2="533"/><line x1="247" y1="533" x2="247" y2="551"/><line x1="280" y1="533" x2="280" y2="551"/><line x1="313" y1="533" x2="313" y2="551"/><line x1="263" y1="551" x2="263" y2="569"/><line x1="297" y1="551" x2="297" y2="569"/></g>
+    <text x="280" y="598" text-anchor="middle" class="sub">City firewall</text>
+   </g>
+   <g id="pfTag">
+    <rect x="196" y="470" width="168" height="30" rx="15" fill="var(--red)"/>
+    <text x="280" y="490" text-anchor="middle" fill="#fff" font-family="Calibri,Carlito,Segoe UI,sans-serif" font-weight="600" font-size="14">Port 8081 forwarded in</text>
+   </g>
+   <g id="jump" class="hot" data-part="jump" tabindex="0" role="button" aria-label="Vendor jump host">
+    <rect x="200" y="462" width="160" height="40" rx="8" fill="var(--ok)" class="hl" stroke="var(--ok)" stroke-width="2"/>
+    <text x="280" y="487" text-anchor="middle" fill="#fff" font-family="Calibri,Carlito,Segoe UI,sans-serif" font-weight="600" font-size="14">Vendor jump host, MFA</text>
+   </g>
+   <g class="hot" data-part="sw" tabindex="0" role="button" aria-label="Core switch">
+    <rect x="430" y="520" width="160" height="40" rx="6" fill="#3d4a57" class="hl" stroke="#3d4a57" stroke-width="2"/>
+    <g fill="#5bc0be"><circle cx="448" cy="540" r="3"/><circle cx="462" cy="540" r="3"/><circle cx="476" cy="540" r="3"/><circle cx="490" cy="540" r="3"/><circle cx="504" cy="540" r="3"/><circle cx="518" cy="540" r="3"/></g>
+    <text x="510" y="598" text-anchor="middle" class="sub">Core switch</text>
+   </g>
+   <g class="hot" data-part="pos" tabindex="0" role="button" aria-label="Checkout tills">
+    <rect x="860" y="512" width="100" height="56" rx="8" fill="#5b6b7b" class="hl" stroke="#5b6b7b" stroke-width="2"/>
+    <rect x="872" y="522" width="76" height="26" rx="3" fill="#a8d5ff"/>
+    <text x="910" y="598" text-anchor="middle" class="sub">Checkout tills</text>
+   </g>
+   <text id="vSup" x="568" y="250" text-anchor="end" class="sub" font-weight="600">VLAN 302</text>
+   <text id="vZero" x="512" y="490" text-anchor="end" class="sub" font-weight="600">VLAN 302</text>
+   <text x="700" y="540" class="sub" font-weight="600" fill="var(--retail)">VLAN 302 retail</text>
+   <circle id="pkt" r="9" fill="var(--red)" stroke="#fff" stroke-width="3" opacity="0"/>
+  </svg>
+  <div class="tip" id="tip" hidden><button type="button" id="tipX" aria-label="Close">&times;</button><h3 id="tipH"></h3><p id="tipP"></p></div>
+  </div>
+  <p class="hint">Tap any part of the model to find out what it does. Prototype: readings are simulated in the browser, and time runs fast (1 minute of freezer time takes about 6 seconds).</p>
+
+  <div class="reads">
+   <div class="rd" id="rT"><span>Cabinet (real sensor)</span><b id="vT">26.0 °C</b></div>
+   <div class="rd" id="rD"><span>Dashboard shows</span><b id="vD">26.0 °C</b></div>
+   <div class="rd"><span>Compressor fan</span><b id="vF">Off</b></div>
+   <div class="rd"><span>Defrost heater</span><b id="vH">Off</b></div>
+   <div class="rd" id="rS"><span>Frozen stock</span><b id="vS">Safe</b></div>
+  </div>
+  <div class="chart">
+   <div class="cap"><span>Cabinet temperature, last 60 seconds</span><span>Model runs at 26 °C to stand in for a real freezer at minus 18 °C</span></div>
+   <svg id="chart" aria-label="Temperature chart"></svg>
+  </div>
+ </section>
+
+ <aside class="panel" aria-live="polite">
+  <div><h2 id="sTitle"></h2><p class="lead" id="sLead"></p></div>
+  <div class="body" id="sBody"></div>
+  <div class="try" id="sTry"></div>
+  <div class="code" id="sCodeWrap"><div class="bar"><span id="sCodeCap">Try it yourself</span><button type="button" id="copy">Copy</button></div><pre id="sCode"></pre></div>
+  <div class="log"><div class="bar"><span>Network monitor</span><span id="logState">Listening</span></div><ul id="log"></ul></div>
+  <div class="nav2"><button class="btn alt" id="prev" type="button">Previous</button><button class="btn" id="next" type="button">Next step</button></div>
+ </aside>
+</div>
+
+<footer>
+ <span>Last updated 22 December 2026. Cyber City Darwin, a tabletop critical infrastructure model for cyber security teaching.</span>
+ <span><a href="../index.html">Back to the Casuarina shopping centre station</a> &nbsp; <a href="../../index.html">Cyber City hub</a></span>
+</footer>
+
+<dialog id="dlg"><div class="in"><button class="x" type="button" id="dlgX" aria-label="Close">&times;</button><h2>Technical terms and acronyms used on this screen</h2><dl id="terms"></dl></div></dialog>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+const PARTS={
+ cabinet:['Display freezer','A glass-door supermarket freezer. A real one holds frozen food at about minus 18 °C. The model cannot get that cold, so it works at room temperature and treats 26 °C as "frozen".'],
+ fan:['Compressor fan','In a real freezer the compressor pumps heat out of the cabinet. On the model a small 5 V fan stands in for it. A relay switches it on and off.'],
+ heater:['Defrost heater','Ice slowly builds up on the cooling coil. A heater melts it a few times a day. On the model a resistor warms up when power flows through it, and an LED can show when defrost is running instead.'],
+ probe:['Temperature sensor (DS18B20)','A small digital thermometer. It sends its reading to the case controller over one data wire.'],
+ relay:['Relays','Electrically controlled switches. A tiny signal from the Pi turns a bigger circuit on or off: one relay for the fan, one for the heater.'],
+ zero:['Case controller (Raspberry Pi Zero 2 WH)','The small computer fixed to the freezer. It reads the sensor, runs the fan to hold temperature, and runs defrost using two settings stored in its Modbus registers.'],
+ sup:['Supervisor (Raspberry Pi 4)','The store manager\'s dashboard. It reads every freezer and can change their settings over the network using Modbus. Before hardening it sits on the retail network at 10.30.2.30.'],
+ mon:['Independent monitor','A separate device with its own sensor. It accepts no incoming connections at all, so an attacker cannot talk to it. If the cabinet warms up it sounds a buzzer and sends an alert to the security operations centre (SOC).'],
+ inet:['Internet','Anyone in the world. Attackers scan public addresses looking for services that should not be open.'],
+ fw:['City firewall','Decides which traffic may cross between the internet and the shop. Its public address on the model is 203.0.113.2.'],
+ jump:['Vendor jump host with MFA','After hardening, the refrigeration contractor reaches the freezers only through this one server, and must pass multi-factor authentication first.'],
+ sw:['Core switch','Connects every device in the shopping centre. It separates traffic into VLANs, so devices in one group cannot reach another group unless a rule allows it.'],
+ pos:['Checkout tills','The point of sale (POS) terminals on the retail VLAN 302. Lots of staff and contractors touch this network, which is why the freezers should not share it.']
+};
+
+const TERMS=[
+ ['Cold chain','Keeping food at a safe temperature at every point from the factory to the shopper.'],
+ ['Defrost cycle','A short period where a heater melts ice off the cooling coil.'],
+ ['DS18B20','A low-cost digital temperature sensor that talks over a single data wire (1-Wire).'],
+ ['GPIO','General purpose input/output: the pins on a Raspberry Pi that switch or read electrical signals.'],
+ ['Relay','A switch worked by electricity, so a small signal can control a bigger circuit.'],
+ ['Modbus TCP','An industrial protocol for reading and writing numbered settings (registers) on a device. It has no passwords. It normally uses port 502.'],
+ ['Register','A numbered memory slot on a controller that holds one setting or reading.'],
+ ['IP address','A device\'s address on a network, for example 10.30.2.30.'],
+ ['Port','A numbered doorway on a device for one kind of service, for example 502 for Modbus.'],
+ ['DNAT, port forward','Destination network address translation: the firewall takes traffic arriving at a public port and sends it to a device inside.'],
+ ['VLAN','Virtual local area network: a way to split one physical network into separate groups.'],
+ ['nftables','The firewall built into Linux. Rules are listed and deleted by their handle number.'],
+ ['PLC','Programmable logic controller: an industrial computer that runs machines. The case controller plays this role.'],
+ ['Firmware bounds','Safety limits written into the controller itself, so it refuses settings outside a safe range.'],
+ ['MFA','Multi-factor authentication: proving who you are with two or more things, such as a password and a phone code.'],
+ ['SOC','Security operations centre: the team that watches alerts and responds to attacks.'],
+ ['Syslog','A standard way for devices to send log messages to a central server.'],
+ ['Suricata','Open-source software that watches network traffic and raises alerts on suspicious patterns.'],
+ ['POS','Point of sale: the checkout tills.']
+];
+
+/* ---------- simulation state ---------- */
+const S0=()=>({t:26,fan:false,heat:false,door:false,defLeft:0,reg2:2,reg3:300,pf:true,vlan:false,clamp:false,spoof:false,hot:0,alarm:false,hist:[],busy:false});
+let S=S0();
+let step=0;const seen=new Set([0]);
+
+/* ---------- log ---------- */
+const clock=()=>{const d=new Date();return d.toTimeString().slice(0,8)};
+function log(msg,cls=''){const li=document.createElement('li');li.className=cls;li.innerHTML='<span class="t">'+clock()+'</span>  '+esc(msg);const ul=$('log');ul.appendChild(li);while(ul.children.length>80)ul.firstChild.remove();ul.scrollTop=ul.scrollHeight}
+
+/* ---------- steps ---------- */
+const STEPS=[
+{t:'Meet the freezer',lead:'Every supermarket depends on freezers that run day and night without anyone watching them.',
+ body:'<p>This corner of Cyber City is the supermarket in the Casuarina shopping centre. One display freezer is wired to three small computers: a case controller on the freezer, a supervisor dashboard in the office, and an independent monitor that keeps its own watch.</p><p>The scenario is based on attacks on supermarket refrigeration systems reported in Europe in 2026. Food supply is easy to overlook as critical infrastructure, until a weekend of spoiled stock empties the shelves.</p>',
+ try:'<h3>Explore</h3><p>Tap each part of the model. Each one shows what it does.</p><div class="row"><button class="btn" data-act="tour">Show me each part</button></div>',
+ cap:'What is connected',code:'Case controller   Raspberry Pi Zero 2 WH\n  reads  DS18B20 temperature sensor\n  drives relay 1  compressor fan (5 V)\n  drives relay 2  defrost heater (resistor or LED)\n\nSupervisor        Raspberry Pi 4\n  reads and writes the controller over Modbus TCP\n\nIndependent monitor\n  own sensor, local buzzer, alerts to the SOC\n  accepts no incoming connections',focus:null},
+{t:'Keeping it cold',lead:'The case controller is a thermostat: it switches the fan on when the cabinet drifts warm and off when it is cold enough.',
+ body:'<p>Leaving the door open lets heat in. Watch the fan start as the temperature climbs past the top of its band, then stop once the cabinet recovers. The small gap between "on" and "off" stops the fan clicking on and off every second.</p>',
+ try:'<h3>Try it</h3><div class="stack2"><button class="tg" data-act="door" aria-pressed="false"><span class="sw"></span><span>Freezer door open<small>Lets warm shop air in</small></span></button></div>',
+ cap:'thermostat.py',code:'<span class="c"># Hold the cabinet near its set point</span>\nSET_POINT = 26.0   <span class="c"># 26 °C on the model stands in for -18 °C</span>\nBAND = 0.4         <span class="c"># how far it may drift before we act</span>\n\nwhile True:\n    t = read_temperature()          <span class="c"># ask the DS18B20</span>\n    if t > SET_POINT + BAND:\n        fan_relay.on()              <span class="c"># too warm: run the fan</span>\n    elif t < SET_POINT - BAND:\n        fan_relay.off()             <span class="c"># cold enough: rest the fan</span>\n    sleep(1)                        <span class="c"># check again in one second</span>',focus:['cabinet','fan','relay','zero','probe']},
+{t:'Measuring temperature',lead:'The controller can only act on what it measures, so the sensor is the most trusted part of the system.',
+ body:'<p>The DS18B20 sends a digital reading over a single data wire, using the Pi\'s 1-Wire interface (GPIO 4 by default). Linux shows each sensor as a small text file that the program reads.</p><p>Keep this in mind for later: whoever controls the readings controls what the humans believe.</p>',
+ try:'<h3>Try it</h3><div class="row"><button class="btn" data-act="read">Read the sensor now</button></div>',
+ cap:'read_sensor.py',code:'<span class="c"># Each DS18B20 appears as a folder starting with 28-</span>\nfrom glob import glob\n\ndef read_temperature():\n    path = glob("/sys/bus/w1/devices/28-*/temperature")[0]\n    with open(path) as f:\n        millideg = int(f.read())    <span class="c"># e.g. 26062 means 26.062 °C</span>\n    return millideg / 1000',focus:['probe','zero','cabinet']},
+{t:'Defrost cycles',lead:'Ice on the cooling coil makes a freezer work harder, so a heater melts it off a few times a day.',
+ body:'<p>Two settings control defrost. Register 2 is how long the heater may run, from 1 to 3 minutes on the model. Register 3 is the temperature at which defrost ends early, from 28.0 to 32.0 °C. It is stored multiplied by 10, so 320 means 32.0 °C.</p><p>During defrost the fan rests and the heater runs. When either limit is reached, normal cooling takes over again.</p>',
+ try:'<h3>Try it</h3><div class="row"><button class="btn" data-act="defrost">Start a defrost</button></div>',
+ cap:'defrost.py',code:'<span class="c"># Run the heater until time is up OR the coil is warm enough</span>\ndef defrost(registers):\n    minutes  = registers[2]          <span class="c"># e.g. 2</span>\n    end_temp = registers[3] / 10     <span class="c"># e.g. 300 means 30.0 °C</span>\n    fan_relay.off()\n    heater_relay.on()\n    start = time()\n    while time() - start < minutes * 60:\n        if read_temperature() >= end_temp:\n            break                    <span class="c"># ice is gone, stop early</span>\n        sleep(1)\n    heater_relay.off()               <span class="c"># back to normal cooling</span>',focus:['heater','relay','zero','cabinet']},
+{t:'Talking Modbus',lead:'The supervisor changes the controller\'s settings by writing numbers into its registers over the network.',
+ body:'<p>Modbus TCP is decades old and still everywhere in industry. It has no passwords and no encryption: any device that can reach port 502 on the controller can read or write its registers.</p><p>Adjust the settings below as the store manager would, and watch the messages appear in the network monitor.</p>',
+ try:'<h3>Controller registers</h3><table class="reg"><tr><th>Register</th><th>Meaning</th><th>Value</th></tr><tr><td>2</td><td>Defrost time (minutes)</td><td id="r2v"></td></tr><tr><td>3</td><td>Defrost end temp (x10)</td><td id="r3v"></td></tr></table><label class="sl">Register 2, defrost time: <output id="o2"></output><input type="range" id="s2" min="1" max="3" step="1"></label><label class="sl">Register 3, end temperature: <output id="o3"></output><input type="range" id="s3" min="280" max="320" step="5"></label><div class="row" style="margin-top:8px"><button class="btn" data-act="write">Write to controller</button></div>',
+ cap:'supervisor_write.py',code:'<span class="c"># The supervisor writes new defrost settings</span>\nfrom pymodbus.client import ModbusTcpClient\n\nclient = ModbusTcpClient("10.30.2.20", port=502)\nclient.connect()\nclient.write_register(2, 2)      <span class="c"># defrost time: 2 minutes</span>\nclient.write_register(3, 300)    <span class="c"># end temp: 30.0 °C</span>\nclient.close()\n<span class="c"># Notice: no username, no password</span>',focus:['sup','zero','sw'],modbus:true},
+{t:'The shop network',lead:'Before hardening, the freezer equipment shares a flat network with the checkout tills, and one firewall rule points straight at it from the internet.',
+ body:'<p>Years ago a refrigeration contractor asked for remote access so they could check the freezers from home. The quick answer was a port forward: traffic arriving at the shop\'s public address on port 8081 is passed straight to the supervisor at 10.30.2.30.</p><p>The supervisor and case controller also sit on VLAN 302 with the tills, so anything that gets onto the retail network can reach them too.</p>',
+ try:'<h3>Spot the weaknesses</h3><p>Find the red tag on the firewall and the orange VLAN 302 labels on the freezer wiring. Tap them to learn what each device is.</p>',
+ cap:'Firewall rule (before)',code:'<span class="c"># nftables: forward public port 8081 to the supervisor</span>\ntable ip nat {\n  chain prerouting {\n    type nat hook prerouting priority -100;\n    tcp dport 8081 dnat to 10.30.2.30   <span class="c"># the risky rule</span>\n  }\n}',focus:['inet','fw','sw','sup','zero','pos']},
+{t:'The attack',lead:'An attacker scans the shop\'s public address, finds port 8081 open, and uses the supervisor to rewrite the defrost settings.',
+ body:'<p>The attacker sets defrost to run for 600 minutes and end at 50.0 °C, then makes the dashboard keep showing a normal temperature. The heater runs on while the manager sees nothing wrong.</p><p>Watch the two readings: the dashboard and the real sensor. Only the independent monitor, which the attacker cannot reach, tells the truth.</p>',
+ try:'<h3>Red team</h3><div class="row"><button class="btn red" data-act="attack">Run the attack</button><button class="btn alt" data-act="recover">Restore safe settings</button></div>',
+ cap:'Attacker\'s view',code:'<span class="c"># 1. Look for open doors on the shop\'s public address</span>\nnmap -p 8000-8100 203.0.113.2\n<span class="c">#    8081/tcp open</span>\n\n<span class="c"># 2. Through the forward, tell the controller to overheat</span>\nwrite_register(3, 500)   <span class="c"># end defrost at 50.0 °C</span>\nwrite_register(2, 600)   <span class="c"># run for 600 minutes</span>\n\n<span class="c"># 3. Replay a normal reading to the dashboard</span>',focus:['inet','fw','sw','sup','zero','heater','mon'],modbus:true},
+{t:'Fix it',lead:'No single control is perfect, so defenders stack them. Switch on each defence, then run the attack again and see where it stops.',
+ body:'<p>The independent monitor is already in place. It cannot prevent the attack, but it makes sure someone finds out.</p>',
+ try:'<h3>Blue team defences</h3><div class="stack2"><button class="tg" data-act="pf" aria-pressed="false"><span class="sw"></span><span>Remove the port forward<small>Delete the 8081 rule. The contractor uses a jump host with MFA instead.</small></span></button><button class="tg" data-act="vlan" aria-pressed="false"><span class="sw"></span><span>Move freezers to VLAN 303<small>Supervisor and controller leave the till network. Only the supervisor may reach port 502.</small></span></button><button class="tg" data-act="clamp" aria-pressed="false"><span class="sw"></span><span>Firmware bounds on the controller<small>Refuse anything above 3 minutes or 32.0 °C, whoever asks.</small></span></button></div><div class="row" style="margin-top:12px"><button class="btn red" data-act="attack">Run the attack again</button><button class="btn alt" data-act="recover">Restore safe settings</button></div>',
+ cap:'hardening',code:'<span class="c"># Firewall: list rules with handle numbers, delete the forward</span>\nsudo nft -a list chain ip nat prerouting\nsudo nft delete rule ip nat prerouting handle 7\n\n<span class="c"># Firewall: only the supervisor may talk Modbus</span>\nip saddr != 10.30.3.10 tcp dport 502 drop\n\n<span class="c"># Controller firmware: clamp every request</span>\ndef clamp(value, low, high):\n    return max(low, min(value, high))\n\nregisters[2] = clamp(requested_minutes, 1, 3)\nregisters[3] = clamp(requested_temp, 280, 320)',focus:['fw','jump','sw','sup','zero','mon']},
+{t:'Check yourself',lead:'Three questions to see what stuck.',
+ body:'',try:'<div id="quiz"></div>',cap:'Why it matters',code:'Defence in depth:\n  remove exposure      the attacker cannot get in\n  segment the network  a foothold elsewhere is not enough\n  limit the device     even a valid command cannot cause harm\n  monitor separately   someone finds out either way',focus:null}
+];
+
+const QUIZ=[
+ ['Why did the manager\'s dashboard keep showing a normal temperature during the attack?',['The sensor was broken','The attacker replayed a fake normal reading','The freezer was actually fine'],1,'The attacker controlled what the dashboard displayed. That is why the independent monitor, with its own sensor and no incoming connections, matters.'],
+ ['Which defence still protects the stock even if an attacker sends a valid Modbus command?',['Firmware bounds on the controller','Removing the port forward','Moving to VLAN 303'],0,'Firmware bounds sit on the device itself, so a command of 50.0 °C is cut back to 32.0 °C no matter who sends it.'],
+ ['Why is Modbus TCP risky on a shared network?',['It is too slow','It uses too much power','It has no passwords, so anyone who can reach port 502 can change settings'],2,'Modbus was designed for closed factory networks. Network design has to supply the protection the protocol lacks.']
+];
+
+/* ---------- render rail ---------- */
+function rail(){$('steps').innerHTML=STEPS.map((s,i)=>'<li><button type="button" data-step="'+i+'" class="'+(seen.has(i)?'seen':'')+'"'+(i===step?' aria-current="step"':'')+'><span class="n">'+(i+1)+'</span>'+esc(s.t)+'</button></li>').join('');
+ $('prog').textContent='Steps visited '+seen.size+' of '+STEPS.length;
+ const cur=$('steps').querySelector('[aria-current]');if(cur&&cur.scrollIntoView&&innerWidth<1180)cur.scrollIntoView({block:'nearest',inline:'center',behavior:reduce?'auto':'smooth'})}
+
+function go(i){step=Math.max(0,Math.min(STEPS.length-1,i));seen.add(step);const s=STEPS[step];
+ $('sTitle').textContent=s.t;$('sLead').textContent=s.lead;$('sBody').innerHTML=s.body;$('sTry').innerHTML=s.try;
+ $('sCodeCap').textContent=s.cap;$('sCode').innerHTML=s.code;
+ $('prev').disabled=step===0;$('next').textContent=step===STEPS.length-1?'Back to start':'Next step';
+ rail();focus(s.focus);$('tip').hidden=true;
+ if(step===4)syncRegs();
+ if(step===7)syncToggles();
+ if(step===8)quiz();
+ if(step===1)$('sTry').querySelector('[data-act=door]').setAttribute('aria-pressed',S.door);
+ try{localStorage.setItem('cc-casuarina-step',step)}catch(e){}
+}
+
+function focus(list){document.querySelectorAll('#stage .hot').forEach(g=>g.classList.toggle('dim',!!list&&!list.includes(g.dataset.part)))}
+
+/* ---------- registers ---------- */
+function syncRegs(){if(!$('s2'))return;$('s2').value=Math.min(3,S.reg2);$('s3').value=Math.min(320,Math.max(280,S.reg3));showRegs()}
+function showRegs(){if(!$('s2'))return;$('o2').textContent=$('s2').value+' min';$('o3').textContent=($('s3').value/10).toFixed(1)+' °C';$('r2v').textContent=S.reg2;$('r3v').textContent=S.reg3}
+function syncToggles(){['pf','vlan','clamp'].forEach(k=>{const b=$('sTry').querySelector('[data-act='+k+']');if(b)b.setAttribute('aria-pressed',k==='pf'?!S.pf:S[k])})}
+
+/* ---------- quiz ---------- */
+function quiz(){$('quiz').innerHTML=QUIZ.map((q,i)=>'<div class="q"><p>'+esc(q[0])+'</p><div class="row">'+q[1].map((a,j)=>'<button type="button" data-q="'+i+'" data-a="'+j+'">'+esc(a)+'</button>').join('')+'</div><p class="fb" id="fb'+i+'" hidden></p></div>').join('')}
+
+/* ---------- network drawing ---------- */
+function net(){
+ const c=S.vlan?'var(--cold)':'var(--retail)';const lab=S.vlan?'VLAN 303':'VLAN 302';
+ $('wSup').setAttribute('stroke',c);$('wZero').setAttribute('stroke',c);
+ $('vSup').textContent=lab;$('vZero').textContent=lab;$('vSup').setAttribute('fill',c);$('vZero').setAttribute('fill',c);
+ $('supIP').textContent='Raspberry Pi 4 · '+(S.vlan?'10.30.3.10':'10.30.2.30');
+ $('pfTag').style.display=S.pf?'':'none';$('jump').style.display=S.pf?'none':'';
+ $('wInet').setAttribute('stroke',S.pf?'var(--red)':'#8a99a8');
+}
+
+/* ---------- packet animation ---------- */
+function travel(id,ms){return new Promise(res=>{const p=$(id),L=p.getTotalLength(),k=$('pkt');if(reduce){res();return}
+ k.setAttribute('opacity',1);const t0=performance.now();
+ function f(now){const u=Math.min(1,(now-t0)/ms),pt=p.getPointAtLength(L*u);k.setAttribute('cx',pt.x);k.setAttribute('cy',pt.y);if(u<1)requestAnimationFrame(f);else{k.setAttribute('opacity',0);res()}}
+ requestAnimationFrame(f)})}
+const wait=ms=>new Promise(r=>setTimeout(r,reduce?ms/3:ms));
+function stopAt(id,ms){return new Promise(res=>{if(reduce){res();return}const p=$(id),k=$('pkt'),L=p.getTotalLength();k.setAttribute('opacity',1);const t0=performance.now();
+ function f(now){const u=Math.min(1,(now-t0)/ms),pt=p.getPointAtLength(L*0.22*u);k.setAttribute('cx',pt.x);k.setAttribute('cy',pt.y);if(u<1)requestAnimationFrame(f);else setTimeout(()=>{k.setAttribute('opacity',0);res()},500)}
+ requestAnimationFrame(f)})}
+
+async function attack(){if(S.busy)return;S.busy=true;$('logState').textContent='Attack in progress';
+ log('attacker: scanning 203.0.113.2 ports 8000-8100','atk');await wait(900);
+ if(!S.pf){await stopAt('atkPath',900);log('attacker: no open ports found. Attack stopped at the firewall.','def');log('firewall: scan from unknown address logged','sys');done();return}
+ log('attacker: 8081/tcp open, forwarded inside','atk');
+ if(S.vlan){await stopAt('atkPath',900);log('attacker: forward points to 10.30.2.30, nothing answers there now. Connection timed out.','def');done();return}
+ await travel('atkPath',1600);
+ log('attacker: logged in to supervisor 10.30.2.30 (no authentication)','atk');await travel('atkPath2',1100);
+ log('modbus: write register 3 = 500 (50.0 °C)','atk');log('modbus: write register 2 = 600 (minutes)','atk');
+ if(S.clamp){S.reg3=320;S.reg2=3;log('controller: request 500 out of range, clamped to 320 (32.0 °C)','def');log('controller: request 600 out of range, clamped to 3 minutes','def')}
+ else{S.reg3=500;S.reg2=600}
+ S.spoof=true;log('attacker: dashboard now replays 26.0 °C','atk');
+ startDefrost(true);done()}
+function done(){S.busy=false;$('logState').textContent='Listening'}
+
+function startDefrost(quiet){S.defLeft=S.reg2*6;S.heat=true;S.fan=false;if(!quiet)log('controller: defrost started ('+S.reg2+' min, end at '+(S.reg3/10).toFixed(1)+' °C)','sys')}
+function recover(){S.reg2=2;S.reg3=300;S.defLeft=0;S.heat=false;S.spoof=false;log('supervisor: safe settings restored, register 2 = 2, register 3 = 300','def');if(step===4)syncRegs()}
+
+/* ---------- tick ---------- */
+let tickN=0;
+function tick(){const dt=.2;tickN++;
+ S.t+=0.012+(S.door?0.05:0)+(S.fan?-0.07:0)+(S.heat?0.1:0);S.t=Math.max(23.5,Math.min(55,S.t));
+ if(S.defLeft>0){S.defLeft-=dt;S.fan=false;
+  if(S.defLeft<=0||S.t>=S.reg3/10){S.defLeft=0;S.heat=false;log('controller: defrost ended at '+S.t.toFixed(1)+' °C','sys')}}
+ else{S.heat=false;if(S.t>26.4)S.fan=true;else if(S.t<25.6)S.fan=false}
+ if(S.t>30.5)S.hot+=dt;else S.hot=Math.max(0,S.hot-dt*0.2);
+ const al=S.t>30.5;if(al&&!S.alarm)log('monitor: cabinet at '+S.t.toFixed(1)+' °C, buzzer on, syslog alert sent to SOC','sys');if(!al&&S.alarm)log('monitor: temperature back in range','def');S.alarm=al;
+ if(tickN%15===0){const shown=S.spoof?26+Math.sin(tickN)/10:S.t;if(step===4||step===6)log('supervisor: read temperature '+shown.toFixed(1)+' °C')}
+ if(tickN%5===0){S.hist.push(S.t);if(S.hist.length>60)S.hist.shift();draw()}
+ paint()}
+
+function paint(){
+ const shown=S.spoof?26+Math.sin(tickN/7)/10:S.t;
+ $('vT').textContent=S.t.toFixed(1)+' °C';$('vD').textContent=shown.toFixed(1)+' °C';
+ $('vF').textContent=S.fan?'On':'Off';$('vH').textContent=S.heat?'On':'Off';
+ const stock=S.hot>40?'Spoiled':S.hot>6?'At risk':'Safe';$('vS').textContent=stock;
+ $('rS').className='rd'+(stock==='Safe'?'':' bad');$('rT').className='rd'+(S.t>30.5?' bad':'');
+ $('rD').className='rd'+(S.spoof&&Math.abs(shown-S.t)>1?' warn':'');
+ $('supT').textContent=shown.toFixed(1)+' °C';
+ const supWarn=!S.spoof&&S.t>30.5;$('supS').textContent=supWarn?'Cabinet 1 too warm':'All cabinets normal';$('supS').setAttribute('fill',supWarn?'#d49a9a':'#5bc0be');
+ $('monT').textContent=S.t.toFixed(1)+' °C';$('monT').setAttribute('fill',S.alarm?'#d49a9a':'#5bc0be');
+ $('buzz').setAttribute('fill',S.alarm?'#d49a9a':'#556270');$('buzz').classList.toggle('pulse',S.alarm);
+ $('fan').classList.toggle('spin',S.fan);
+ $('heatGlow').setAttribute('opacity',S.heat?.75:0);$('coil').setAttribute('stroke',S.heat?'#ffb703':'#7a5c3e');
+ $('ledFan').setAttribute('fill',S.fan?'#ff4d4d':'#334');$('ledHeat').setAttribute('fill',S.heat?'#ff4d4d':'#334');
+ $('frost').setAttribute('opacity',Math.max(0,Math.min(.8,(29-S.t)/4)).toFixed(2));
+ $('wModbus').setAttribute('stroke',S.spoof?'var(--red)':(step===4?'var(--blue2)':'transparent'));
+}
+
+function draw(){const svg=$('chart'),w=svg.clientWidth||600,h=110,lo=22,hi=52;
+ const y=v=>h-8-(v-lo)/(hi-lo)*(h-16),x=i=>i/59*(w-40)+34;
+ const pts=S.hist.map((v,i)=>x(i+60-S.hist.length).toFixed(1)+','+y(v).toFixed(1)).join(' ');
+ svg.setAttribute('viewBox','0 0 '+w+' '+h);
+ svg.innerHTML=[26,30.5,50].map(v=>'<line x1="34" x2="'+w+'" y1="'+y(v)+'" y2="'+y(v)+'" stroke="'+(v===30.5?'#aa5e7a':'currentColor')+'" stroke-opacity="'+(v===30.5?.7:.2)+'" stroke-dasharray="4 4"/><text x="0" y="'+(y(v)+4)+'" font-size="13" fill="currentColor" opacity=".7">'+(v===30.5?'':v+'°')+'</text>').join('')+'<polyline points="'+pts+'" fill="none" stroke="var(--cold)" stroke-width="3" stroke-linejoin="round"/>'}
+const ro=new ResizeObserver(draw);ro.observe($('chart'));
+
+/* ---------- tip ---------- */
+function tip(k){const p=PARTS[k];if(!p)return;$('tipH').textContent=p[0];$('tipP').textContent=p[1];$('tip').hidden=false}
+
+/* ---------- events ---------- */
+$('steps').addEventListener('click',e=>{const b=e.target.closest('[data-step]');if(b)go(+b.dataset.step)});
+$('prev').onclick=()=>go(step-1);
+$('next').onclick=()=>go(step===STEPS.length-1?0:step+1);
+addEventListener('keydown',e=>{if(e.target.matches('input,textarea'))return;if(e.key==='ArrowRight')go(step+1);if(e.key==='ArrowLeft')go(step-1)});
+$('stage').addEventListener('click',e=>{const g=e.target.closest('.hot');if(g)tip(g.dataset.part)});
+$('stage').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){const g=e.target.closest('.hot');if(g){e.preventDefault();tip(g.dataset.part)}}});
+$('tipX').onclick=()=>$('tip').hidden=true;
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('sCode').textContent);$('copy').textContent='Copied'}catch(e){$('copy').textContent='Copy failed'}setTimeout(()=>$('copy').textContent='Copy',1500)};
+$('gloss').onclick=()=>{$('terms').innerHTML=TERMS.map(t=>'<dt>'+esc(t[0])+'</dt><dd>'+esc(t[1])+'</dd>').join('');$('dlg').showModal()};
+$('dlgX').onclick=()=>$('dlg').close();
+$('dlg').addEventListener('click',e=>{if(e.target===$('dlg'))$('dlg').close()});
+$('reset').onclick=()=>{S=S0();$('log').innerHTML='';log('model reset','sys');net();go(0)};
+
+let tourT=null;
+$('sTry').addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act;
+ if(a==='tour'){clearTimeout(tourT);const keys=['cabinet','probe','fan','heater','relay','zero','sup','mon','sw','fw','inet','pos'];let i=0;const nx=()=>{if(i<keys.length&&step===0){focus([keys[i]]);tip(keys[i]);i++;tourT=setTimeout(nx,3200)}else if(step===0)focus(null)};nx()}
+ if(a==='door'){S.door=!S.door;b.setAttribute('aria-pressed',S.door);log('door sensor: door '+(S.door?'opened':'closed'),'sys')}
+ if(a==='read')log('controller: DS18B20 reads '+Math.round(S.t*1000)+' millidegrees ('+S.t.toFixed(3)+' °C)');
+ if(a==='defrost'){if(S.defLeft>0)log('controller: defrost already running','sys');else startDefrost()}
+ if(a==='write'){const v2=+$('s2').value,v3=+$('s3').value;await travel('atkPath2',900);S.reg2=v2;S.reg3=v3;log('modbus: supervisor '+(S.vlan?'10.30.3.10':'10.30.2.30')+' → controller '+(S.vlan?'10.30.3.20':'10.30.2.20')+' port 502, write register 2 = '+v2);log('modbus: supervisor → controller, write register 3 = '+v3+' ('+(v3/10).toFixed(1)+' °C)');showRegs()}
+ if(a==='attack')attack();
+ if(a==='recover')recover();
+ if(a==='pf'||a==='vlan'||a==='clamp'){if(a==='pf'){S.pf=!S.pf;log(S.pf?'firewall: port 8081 forward restored':'firewall: nft delete rule handle 7, port 8081 forward removed',S.pf?'atk':'def')}
+  if(a==='vlan'){S.vlan=!S.vlan;log(S.vlan?'switch: supervisor and controller moved to VLAN 303, port 502 limited to 10.30.3.10':'switch: freezers back on VLAN 302','def')}
+  if(a==='clamp'){S.clamp=!S.clamp;log(S.clamp?'controller: firmware bounds on (1 to 3 min, 28.0 to 32.0 °C)':'controller: firmware bounds off','def')}
+  syncToggles();net()}
+});
+$('sTry').addEventListener('input',e=>{if(e.target.type==='range')showRegs()});
+$('sTry').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(!b)return;const q=QUIZ[+b.dataset.q],ok=+b.dataset.a===q[2];
+ b.parentNode.querySelectorAll('button').forEach(x=>x.classList.remove('right','wrong'));b.classList.add(ok?'right':'wrong');
+ const fb=$('fb'+b.dataset.q);fb.hidden=false;fb.textContent=(ok?'Correct. ':'Not quite. ')+q[3]});
+
+let start=0;try{start=+localStorage.getItem('cc-casuarina-step')||0}catch(e){}
+for(let i=0;i<60;i++){S.hist.push(26+Math.sin(i/5)*.35)}
+try{if(localStorage.getItem('cc-casuarina-intro')==='0')$('intro').open=false}catch(e){}
+$('intro').addEventListener('toggle',()=>{try{localStorage.setItem('cc-casuarina-intro',$('intro').open?'1':'0')}catch(e){}});
+net();go(start);log('network monitor started, watching VLAN 302 and 303','sys');
+setInterval(tick,200);
+}
+</script>
+</body>
+</html>

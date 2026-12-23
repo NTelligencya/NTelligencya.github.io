@@ -689,6 +689,13 @@ Signal, program and circuit panel on the carousel figure (10 December 2026). `/c
   - Source: `https://api.autonomylogic.com/vpp-catalog/v1/packages/com.openplc.raspberry-pi-2.3.1.vpp` (`manifest.json`, `defaultDin` and `defaultDout`), SHA-256 `e95fd4e3d31dab3900c9de1bbc099f8219274025002879ad58eb1abd371468c0`. The full lists are in the build notes.
 - The Port, Hospital, Defence, Power and Water and Casuarina wiring pages are generated from `ntworldink-LIVE/cyber-city-wiring-figures-build/` (`sh build.sh`), not from the vault's `Website figures/`. The vault copies are the older, fuller builds; rebuilding from them would undo these changes.
 
+### Added 22 December 2026: Casuarina supermarket interactive explainer
+
+- `/cyber-city/casuarina-and-supermarket/explainer/index.html`: a touch-screen explainer for Year 10+ visitors, modelled on the Learn Arduino course layout. Nine steps (freezer, thermostat, DS18B20, defrost, Modbus registers, shop network, attack, fixes, quiz), an SVG cutaway with tappable parts, simulated readings, a network monitor log, a fold-up "For teachers" read-aloud introduction and a glossary. Self-contained single file like the figures (inline CSS and JS, Google Fonts link only, noindex), an EIGHTH deliberate exception. Not generated: edit it directly. Look chosen by SD: Calibri Light (Carlito fallback), light grey ground, always light even in dark mode, navy and teal with maroon accents, title banner in the supervisor dashboard colours.
+- Linked from a new `#explainer` section on the Casuarina station page (before the cut sheet) and a fifth card in the hub's How it works shelf. Thumbnails `exhibit-casuarina-explainer.jpg` and `.webp` sit beside the page.
+- Assumptions on the page for SD to check: case controller at 10.30.2.20 before the VLAN 303 move; sensor on GPIO 4 (the Pi's default 1-Wire pin); nftables handle 7 is a sample.
+- Checked in headless Chrome from `file://` at 1280 px. Not checked on the live site. Not committed.
+
 ## Raspberry Pi course (5 December 2026)
 
 `/raspberry-pi/` is SD's own how-to for the Raspberry Pi 4, built from her first weekend with the kit (kit notes in `Raspberry Pi/Raspberry Pi kit parts labelled.docx`, which is the source of truth for the part descriptions). Brief: vault `Cyber City Trotec Project/Handoffs/Handoff - Raspberry Pi course on ntworldink.md`.
